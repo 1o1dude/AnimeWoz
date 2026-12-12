@@ -259,6 +259,13 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 
 .watch-cover { position:relative; overflow:hidden; }
 .watch-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.catalog-watch .watch-cover { background:#252b23; }
+.catalog-watch .watch-placeholder { background:#171b15; }
+.catalog-watch .watch-feature { background:var(--panel); border-color:var(--line); }
+.catalog-watch .watch-episodes { max-height:clamp(240px,55vh,520px); overflow:auto; align-content:start; }
+#watch-back { display:inline-flex; margin-top:10px; }
+.watch-catalog-link[aria-current="page"], nav .watch-catalog-link { color:var(--lime); }
+@media (max-width:720px) { .favorites-mobile { flex-wrap:wrap; gap:7px 16px; } }
 
 .support-link { display:inline-block; margin-top:7px; color:var(--muted); font-size:.875rem; text-decoration:underline; text-underline-offset:3px; }
 .support-link:hover { color:var(--lime); }
@@ -277,36 +284,37 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
   <header class="top">
     <div class="shell top-inner">
       <a class="brand" href="#" aria-label="AnimeWoz, главная"><span class="mark" aria-hidden="true"></span>Anime<span>Woz</span></a>
-      <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#premieres">Премьеры</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a><a href="#project">О проекте</a></nav>
+      <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#watch-catalog" class="watch-catalog-link">Уже можно смотреть на AnimeWoz</a><a href="#premieres">Премьеры</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a><a href="#project">О проекте</a></nav>
       <button class="saved quiet" id="saved" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Мой список <span id="saved-count" class="count">0</span></button>
     </div>
-    <div class="shell favorites-mobile"><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a></div>
+    <div class="shell favorites-mobile"><a href="#watch-catalog" class="watch-catalog-link">Уже можно смотреть на AnimeWoz</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a></div>
   </header>
   <main>
     <section id="admin-favorites" class="shell favorites-view" aria-labelledby="favorites-title" hidden>
       <div class="favorites-head">
-        <p class="eyebrow">ПОДБОРКА ANIMEWOZ</p>
+        <p class="eyebrow" id="watch-section-label">ПОДБОРКА ANIMEWOZ</p>
         <h1 id="favorites-title" tabindex="-1">Любимые аниме админа</h1>
-        <p>Выбери сезон и серию «Ванпанчмена».</p>
+        <p id="watch-intro">Выбери сезон и серию «Ванпанчмена».</p>
+        <a id="watch-back" class="quiet" href="#watch-catalog" hidden>Вернуться к тайтлам с сериями</a>
       </div>
       <article class="watch-feature" aria-labelledby="one-punch-title">
-        <div class="watch-cover" id="watch-cover" role="img" aria-label="Официальный промоарт One Punch Man"><img id="watch-cover-image" alt="" referrerpolicy="no-referrer" hidden></div>
+        <div class="watch-cover" id="watch-cover" role="img" aria-label="Постер аниме"><span class="catalog-art" aria-hidden="true"></span><img id="watch-cover-image" alt="" referrerpolicy="no-referrer" hidden></div>
         <div class="watch-overview">
-          <p class="eyebrow">ВЫБОР АДМИНА</p>
+          <p class="eyebrow" id="watch-admin-pick">ВЫБОР АДМИНА</p>
           <h2 id="one-punch-title">Ванпанчмен</h2>
-          <p class="watch-alt">One Punch Man <span>·</span> 2015 <span>·</span> Экшен, комедия</p>
-          <p>Сайтама стал героем ради развлечения. Теперь любой бой заканчивается одним ударом, и ему отчаянно нужен соперник, с которым было бы интересно сражаться. Вместе с киборгом Геносом он вступает в Ассоциацию героев.</p>
+          <p class="watch-alt" id="watch-alt">One Punch Man · 2015 · Экшен, комедия</p>
+          <p id="watch-description"></p>
           <div class="actions">
             <button type="button" class="primary" id="start-one-punch"><span class="play" aria-hidden="true"></span> К сериям</button>
             <button type="button" class="quiet" id="save-one-punch" aria-pressed="false">♡ В список</button>
           </div>
-          <p class="watch-meta">3 сезона · 36 вышедших основных серий</p>
+          <p class="watch-meta" id="watch-meta">3 сезона · 36 вышедших основных серий</p>
         </div>
       </article>
       <section id="one-punch-player" class="watch-panel" aria-labelledby="episode-selection-title">
         <div class="watch-panel-heading">
-          <div><h2 id="episode-selection-title" tabindex="-1">Сезоны и серии</h2><p id="episode-copy" class="availability"></p></div>
-
+          <div><h2 id="episode-selection-title" tabindex="-1">Сезоны и серии</h2><p id="episode-copy" class="availability" role="status"></p></div>
+          <button type="button" class="quiet" id="watch-list-retry" hidden>Обновить список серий</button>
         </div>
         <div id="one-punch-seasons" class="watch-seasons" role="group" aria-label="Сезон"></div>
         <div class="watch-layout" id="watch-layout">
@@ -334,7 +342,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
         </div>
         <div id="watch-upcoming" class="watch-upcoming" hidden><h3>Третий сезон · часть 2</h3><p>Премьера в Японии объявлена на <time datetime="2027-01-09">9 января 2027 года</time>. Для этого сезона пока нет подключённых серий.</p><a class="quiet" href="https://onepunchman-anime.net/news/archives/7997" target="_blank" rel="noopener noreferrer">Официальный анонс</a></div>
       </section>
-      <p class="favorites-next">Следующие два тайтла появятся, когда админ их выберет.</p>
+      <p class="favorites-next" id="watch-admin-next">Следующие два тайтла появятся, когда админ их выберет.</p>
     </section>
     <div id="home-view">
     <section class="hero shell" id="premieres" aria-roledescription="карусель" aria-label="Премьеры и важные анонсы">
@@ -356,10 +364,10 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
     </section>
     <aside class="update shell" aria-labelledby="update-heading">
       <div>
-        <h2 id="update-heading">Ванпанчмен</h2>
-        <p>36 серий в озвучке AniLibria. Выбери сезон и серию на AnimeWoz.</p>
+        <h2 id="update-heading">Смотреть на AnimeWoz</h2>
+        <p>Выбирай аниме с сериями в каталоге и смотри в озвучке AniLibria.</p>
       </div>
-      <a class="primary" href="#admin-favorites"><span class="play" aria-hidden="true"></span> Смотреть «Ванпанчмена»</a>
+      <a class="primary watch-catalog-link" href="#watch-catalog"><span class="play" aria-hidden="true"></span> Аниме с сериями</a>
     </aside>
     <section class="shell catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="section-top">
@@ -374,6 +382,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
       <div class="filter-row">
         <div class="availability-filters" role="group" aria-label="Подборки">
           <button class="view-filter" type="button" aria-pressed="true" data-view="all">Все тайтлы</button>
+          <button class="view-filter" type="button" aria-pressed="false" data-view="watch">С сериями</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="classic">Классика</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="popular">Популярное</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="recent">Новинки</button>
@@ -2090,6 +2099,47 @@ const titles = [
 const highlights = [{"titleId":"sakamoto-2"},{"titleId":"one-piece-remake"},{"titleId":"dandadan-3"},{"titleId":"frieren-3"},{"titleId":"witch-watch-2"},{"titleId":"black-clover-2"},{"titleId":"apothecary-3"}];
 const snapshotDate = "2026-12-12";
 
+// Confirmed AniLiberty releases by AnimeWoz catalog ID.
+const catalogPlayback = {
+  "aoashi-2": [{"alias":"aoashi-season-2","name":"Аой Ашито 2"}],
+  "frieren": [{"alias":"sousou-no-frieren","name":"Сезон 1"},{"alias":"sousou-no-frieren-2nd-season","name":"Сезон 2"}],
+  "spy-family": [{"alias":"spy-x-family","name":"Сезон 1 · часть 1"},{"alias":"spy-x-family-2nd-cour","name":"Сезон 1 · часть 2"},{"alias":"spy-x-family-season-2","name":"Сезон 2"},{"alias":"spy-x-family-season-3","name":"Сезон 3"}],
+  "dandadan": [{"alias":"dandadan","name":"Дандадан"}],
+  "kaiju": [{"alias":"kaijuu-8-gou","name":"Сезон 1"},{"alias":"kaijuu-8-gou-2nd-season","name":"Сезон 2"}],
+  "mob": [{"alias":"mob-psycho-100","name":"Сезон 1"},{"alias":"mob-psycho-100-2","name":"Сезон 2"},{"alias":"mob-psycho-100-iii","name":"Сезон 3"}],
+  "gundam": [{"alias":"mobile-suit-gundam-suisei-no-majo","name":"Мобильный воин Гандам: Ведьма с Меркурия"}],
+  "one-piece": [{"alias":"one-piece","name":"Ван-Пис"}],
+  "naruto-shippuden": [{"alias":"naruto-shippuuden-naruto-uragannye-khroniki","name":"Наруто Ураганные хроники"}],
+  "bleach": [{"alias":"bleach","name":"Блич"}],
+  "fmab": [{"alias":"fullmetal-alchemist-brotherhood","name":"Стальной алхимик: Братство"}],
+  "hunter": [{"alias":"hunter-x-hunter","name":"Хантер х Хантер"}],
+  "cowboy": [{"alias":"cowboy-bebop","name":"Ковбой Бибоп"}],
+  "ghost": [{"alias":"koukaku-kidoutai","name":"Фильм","film":true}],
+  "code-geass": [{"alias":"codegeass1","name":"Код Гиасс: Восстание Лелуша R1 — новый дубляж"}],
+  "steins": [{"alias":"steinsgate","name":"Врата Штейна"}],
+  "kenshin": [{"alias":"rurouni-kenshin-meiji-kenkaku-romantan","name":"Бродяга Кэншин"}],
+  "trigun": [{"alias":"trigun","name":"Триган"}],
+  "haikyu": [{"alias":"haikyuu","name":"Волейбол!!"}],
+  "your-name": [{"alias":"kimi-no-na-wa-tvoye-imya","name":"Фильм","film":true}],
+  "jjk": [{"alias":"jujutsu-kaisen-season-2","name":"Магическая битва 2"},{"alias":"jujutsu-kaisen-shimetsu-kaiyuu-zenpen","name":"Магическая битва 3"}],
+  "demon-slayer": [{"alias":"kimetsu-no-yaiba-mugen-ressha-hen-tv","name":"Поезд «Бесконечный»"},{"alias":"kimetsu-no-yaiba-yuukaku-hen","name":"Квартал красных фонарей"},{"alias":"kimetsu-no-yaiba-katanakaji-no-sato-hen","name":"Деревня кузнецов"},{"alias":"kimetsu-no-yaiba-hashira-geiko-hen","name":"Тренировка столпов"}],
+  "solo-leveling": [{"alias":"ore-dake-level-up-na-ken-season-2-arise-from-the-shadow","name":"Поднятие уровня в одиночку 2: Восстаньте из тени"}],
+  "mha": [{"alias":"boku-no-hero-academia","name":"Сезон 1"},{"alias":"boku-no-hero-academia-2","name":"Сезон 2"},{"alias":"boku-no-hero-academia-3","name":"Сезон 3"},{"alias":"boku-no-hero-academia-4th-season","name":"Сезон 4"},{"alias":"boku-no-hero-academia-5th-season","name":"Сезон 5"}],
+  "vinland": [{"alias":"vinland-saga","name":"Сага о Винланде"}],
+  "sakamoto": [{"alias":"sakamoto-days","name":"Дни Сакамото"}],
+  "dungeon": [{"alias":"dungeon-meshi","name":"Подземелье вкусностей"}],
+  "oshi": [{"alias":"oshi-no-ko","name":"Звёздное дитя"}],
+  "blue-box": [{"alias":"ao-no-hako","name":"Голубая шкатулка"}],
+  "wind-breaker": [{"alias":"wind-breaker","name":"Ветролом"}],
+  "shangri-la": [{"alias":"shangri-la-frontier","name":"Сезон 1"},{"alias":"shangri-la-frontier-kusoge-hunter-kamige-ni-idoman-to-su-2nd-season","name":"Сезон 2"}],
+  "mashle": [{"alias":"mashle","name":"МЭШЛ: Магия и мускулы"}],
+  "orb": [{"alias":"chi-chikyuu-no-undou-ni-tsuite","name":"О движении Земли"}],
+  "tengoku": [{"alias":"tengoku-daimakyou","name":"Великая небесная стена"}],
+  "golden-kamuy": [{"alias":"golden-kamuy","name":"Золотое божество"}],
+  "mob2": [{"alias":"mob-psycho-100-2","name":"Моб Психо 100 2"}],
+  "kaguya": [{"alias":"kaguya-sama-wa-kokurasetai-tensai-tachi-no-renai-zunousen","name":"Сезон 1"},{"alias":"kaguya-sama-wa-kokurasetai-tensai-tachi-no-renai-zunousen-2nd-season","name":"Сезон 2"},{"alias":"kaguya-sama-wa-kokurasetai-ultra-romantic","name":"Сезон 3"}]
+};
+
 
 'use strict';
 
@@ -2158,6 +2208,7 @@ function status(title) {
   return title.status || title.section;
 }
 function freeEpisode(title) { return Boolean(title.video && title.id !== 'frieren'); }
+function hasWatchPage(title) { return Boolean(title.watchPage || catalogPlayback[title.id]); }
 function badge(title) {
   return {upcoming:'Скоро', airing:'Сезон в эфире', recent:'Недавний релиз', classic:'Классика'}[status(title)] || '';
 }
@@ -2258,15 +2309,16 @@ function card(title) {
   const poster = tree.querySelector('.poster');
   const name = tree.querySelector('.card-title');
   const heart = tree.querySelector('.heart');
-  poster.setAttribute('aria-label','Открыть карточку: ' + title.name);
-  if (title.watchPage) poster.querySelector('.card-open').textContent = 'Сезоны и серии';
+  const playable = hasWatchPage(title);
+  poster.setAttribute('aria-label',(playable ? 'Смотреть: ' : 'Открыть карточку: ') + title.name);
+  if (playable) poster.querySelector('.card-open').textContent = 'Смотреть';
   poster.querySelector('.poster-label').textContent = title.name;
   artTile(poster, title);
   cover(poster.querySelector('img'), title);
   name.textContent = title.name;
   name.addEventListener('click', () => openTitle(title));
   poster.addEventListener('click', () => {
-    if (title.watchPage === 'admin-favorites') openFavoriteRoute();
+    if (playable) openWatchRoute(title);
     else openTitle(title);
   });
   heart.dataset.favorite = title.id;
@@ -2274,11 +2326,13 @@ function card(title) {
   heart.addEventListener('click', () => toggleFavorite(title, heart, true));
   const meta = tree.querySelector('.card-meta');
   meta.append(node('span',[title.format,title.year,title.genres[0]].filter(Boolean).join(' · ')));
+  if (playable) meta.append(node('span','Есть серии','card-category'));
   if (badge(title) && status(title) !== 'classic') meta.append(node('span',badge(title),'card-category'));
   return tree;
 }
 function matchesView(title) {
   if (state.view === 'all') return true;
+  if (state.view === 'watch') return hasWatchPage(title);
   if (state.view === 'free') return freeEpisode(title);
   if (state.view === 'recent') return ['recent','airing'].includes(status(title));
   return status(title) === state.view;
@@ -2296,7 +2350,8 @@ function renderCatalog() {
   const visible = filtered.slice(0,state.visible);
   artObserver?.disconnect();
   $('grid').replaceChildren(...visible.map(card));
-  $('catalog-title').textContent = state.savedOnly ? 'Мой список' : 'Каталог аниме';
+  $('catalog-title').textContent = state.savedOnly ? 'Мой список'
+    : state.view === 'watch' ? 'Уже можно смотреть на AnimeWoz' : 'Каталог аниме';
   $('results').textContent = filtered.length ? 'Показано ' + visible.length + ' из ' + filtered.length : 'Ничего не найдено';
   $('saved').setAttribute('aria-pressed',String(state.savedOnly));
   $('saved-count').textContent = favorites.size;
@@ -2319,10 +2374,10 @@ function watchOptions(title) {
   const upcoming = status(title) === 'upcoming';
   wrap.append(node('h3',upcoming ? 'Премьера' : 'Где смотреть','detail-heading'));
   const providers = node('div','','providers');
-  if (title.watchPage === 'admin-favorites') {
-    const action = node('button','Открыть сезоны и серии','primary');
+  if (hasWatchPage(title)) {
+    const action = node('button','Смотреть на AnimeWoz','primary');
     action.type = 'button';
-    action.addEventListener('click',() => { $('details').close(); openFavoriteRoute(); });
+    action.addEventListener('click',() => { $('details').close(); openWatchRoute(title); });
     providers.append(action);
     wrap.append(providers);
     return wrap;
@@ -2497,6 +2552,15 @@ function restartCarousel() {
 }
 function updateCatalog() { state.visible = pageSize; renderCatalog(); }
 
+function showWatchCatalog() {
+  state.savedOnly = false;
+  state.view = 'watch';
+  state.genre = 'Все';
+  $('search').value = '';
+  updateCatalog();
+  $('catalog').scrollIntoView();
+}
+
 const genres = ['Все',...new Set(titles.flatMap((title) => title.genres))];
 for (const genre of genres) {
   const button = node('button',genre,'chip');
@@ -2508,6 +2572,11 @@ document.querySelectorAll('.view-filter').forEach((button) => button.addEventLis
   state.view = button.dataset.view;
   updateCatalog();
 }));
+document.querySelectorAll('.watch-catalog-link').forEach(button => {
+  button.addEventListener('click',() => {
+    if (location.hash === '#watch-catalog') showWatchCatalog();
+  });
+});
 $('search-form').addEventListener('submit',(event) => event.preventDefault());
 $('search').addEventListener('input',updateCatalog);
 $('sort').addEventListener('change',updateCatalog);
@@ -2516,7 +2585,11 @@ $('saved').addEventListener('click',() => {
   state.savedOnly = !state.savedOnly; state.view = 'all'; state.genre = 'Все'; $('search').value = '';
   updateCatalog(); $('catalog').scrollIntoView();
 });
-document.querySelector('nav a[href="#catalog"]').addEventListener('click',() => { state.savedOnly = false; updateCatalog(); });
+document.querySelector('nav a[href="#catalog"]').addEventListener('click',() => {
+  state.savedOnly = false;
+  if (state.view === 'watch') state.view = 'all';
+  updateCatalog();
+});
 $('reset').addEventListener('click',() => {
   state.savedOnly = false; state.view = 'all'; state.genre = 'Все'; $('search').value = ''; $('sort').value = 'featured';
   updateCatalog(); $('search').focus();
@@ -2563,7 +2636,7 @@ if (location.protocol !== 'file:') {
 
 'use strict';
 
-const watchSeasons = [
+const favoriteSeasons = [
   {name:'Сезон 1',count:12,alias:'one-punch-man',kodik:'5377/34501152256ee747275cc4ca697ed795'},
   {name:'Сезон 2',count:12,alias:'one-punch-man-2nd-season',kodik:'16299/aaf59d562cc2db019f8a0f6da6348f72'},
   {name:'Сезон 3 · часть 1',count:12,alias:'one-punch-man-3nd-season',kodik:'70616/0b85167f7a88ca8a2bf59c69149d22ec'},
@@ -2572,15 +2645,14 @@ const watchSeasons = [
 const watchSources = {kodik:'Kodik',aniliberty:'AniLiberty',alloha:'Alloha'};
 const libriaApis = ['https://aniliberty.top/api/v1','https://anilibria.top/api/v1'];
 const libriaEpisodes = new Map();
-const watchState = {season:0,episode:1,source:primaryWatchSource()};
-const watchTitle = byId.get('one-punch-man');
+const watchState = {season:0,episode:1,source:'aniliberty',episodeNumbers:null,listError:false};
+const favoriteTitle = byId.get('one-punch-man');
 const favoriteLinks = [...document.querySelectorAll('.favorites-link')];
-const coverImage = $('watch-cover-image');
+let watchTitle = favoriteTitle;
+let watchSeasons = favoriteSeasons;
+let episodeRequest = null;
 let activePlayback = null;
 let hlsLibrary = null;
-
-coverImage.addEventListener('load', () => { coverImage.hidden = false; });
-coverImage.addEventListener('error', () => { coverImage.hidden = true; });
 
 function watchStatus(text) {
   $('watch-status').textContent = text;
@@ -2610,7 +2682,8 @@ function isWatchPreview() {
 }
 
 function primaryWatchSource() {
-  return isWatchPreview() || window.origin === 'null' || !/^https?:$/.test(location.protocol)
+  return watchTitle !== favoriteTitle || isWatchPreview() ||
+      window.origin === 'null' || !/^https?:$/.test(location.protocol)
     ? 'aniliberty' : 'kodik';
 }
 
@@ -2676,7 +2749,8 @@ function loadHls() {
 }
 
 async function getLibriaEpisodes(alias, signal) {
-  if (libriaEpisodes.has(alias)) return libriaEpisodes.get(alias);
+  const cached = libriaEpisodes.get(alias);
+  if (cached && Date.now() - cached.checkedAt < 300000) return cached.episodes;
   for (const origin of libriaApis) {
     try {
       const response = await fetch(origin + '/anime/releases/' + encodeURIComponent(alias), {
@@ -2685,9 +2759,11 @@ async function getLibriaEpisodes(alias, signal) {
       });
       if (!response.ok) continue;
       const release = await response.json();
-      if (release.alias !== alias || !release.episodes?.length) continue;
-      libriaEpisodes.set(alias,release.episodes);
-      return release.episodes;
+      if (release.alias !== alias || !Array.isArray(release.episodes)) continue;
+      const episodes = release.is_blocked_by_geo || release.is_blocked_by_copyrights
+        ? [] : release.episodes;
+      libriaEpisodes.set(alias,{episodes,checkedAt:Date.now()});
+      return episodes;
     } catch (error) {
       if (signal.aborted) throw error;
     }
@@ -2695,18 +2771,22 @@ async function getLibriaEpisodes(alias, signal) {
   throw new Error('AniLiberty API unavailable');
 }
 
+function episodeStream(entry) {
+  return webUrl(entry?.hls_720) || webUrl(entry?.hls_480) || webUrl(entry?.hls_1080);
+}
+
 async function mountLibriaPlayer(current, season, episode, label) {
   const episodes = await getLibriaEpisodes(season.alias,current.controller.signal);
   if (activePlayback !== current) return;
   const entry = episodes.find(item => Number(item.ordinal) === episode);
-  const source = entry?.hls_720 || entry?.hls_480 || entry?.hls_1080;
-  if (!source || new URL(source).protocol !== 'https:') throw new Error('Episode unavailable');
+  const source = episodeStream(entry);
+  if (!source) throw new Error('Episode unavailable');
 
   const video = document.createElement('video');
   video.controls = true;
   video.playsInline = true;
   video.preload = 'auto';
-  video.setAttribute('aria-label','Ванпанчмен · ' + label);
+  video.setAttribute('aria-label',watchTitle.name + ' · ' + label);
   current.video = video;
   video.addEventListener('loadedmetadata',() => {
     if (activePlayback !== current) return;
@@ -2750,7 +2830,7 @@ function mountEmbed(current, season, episode, label) {
   }
 
   const frame = document.createElement('iframe');
-  frame.title = 'Ванпанчмен · ' + label;
+  frame.title = watchTitle.name + ' · ' + label;
   frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
   frame.setAttribute('allow','autoplay; fullscreen; picture-in-picture; encrypted-media');
   frame.allowFullscreen = true;
@@ -2777,12 +2857,14 @@ document.addEventListener('securitypolicyviolation', event => {
 async function playSelectedEpisode() {
   const season = watchSeasons[watchState.season];
   const {episode,source} = watchState;
-  if (episode < 1 || episode > season.count || sourceAvailability(season)) return;
+  const available = watchTitle === favoriteTitle ? episode >= 1 && episode <= season.count
+    : watchState.episodeNumbers?.includes(episode);
+  if (!available || sourceAvailability(season)) return;
 
   stopWatch();
   const provider = watchSources[source];
   const dub = $('watch-voice').selectedOptions[0].textContent;
-  const label = provider + ' · ' + dub + ' · ' + season.name + ' · серия ' + episode;
+  const label = [provider,dub,season.name,season.film ? '' : 'серия ' + episode].filter(Boolean).join(' · ');
   const current = {source,controller:new AbortController()};
   activePlayback = current;
   $('watch-placeholder').hidden = true;
@@ -2802,21 +2884,29 @@ async function playSelectedEpisode() {
 
 function renderWatch() {
   const season = watchSeasons[watchState.season];
-  const released = Boolean(season.count);
+  const favorite = watchTitle === favoriteTitle;
+  const numbers = favorite ? Array.from({length:season.count},(_,i) => i+1) : watchState.episodeNumbers;
+  const released = Boolean(numbers?.length);
   $('watch-layout').hidden = !released;
-  $('watch-upcoming').hidden = released;
-  $('episode-copy').textContent = released ? 'Выбери серию и источник видео.' : 'Премьера ещё не состоялась.';
-  $('watch-play-label').textContent = 'Смотреть серию ' + watchState.episode;
+  $('watch-upcoming').hidden = !favorite || released;
+  $('watch-list-retry').hidden = favorite || Boolean(numbers?.length) || numbers === null && !watchState.listError;
+  $('episode-copy').textContent = released
+    ? season.film ? 'Выбери «Смотреть фильм», чтобы начать.' : 'Выбери серию' + (favorite ? ' и источник видео.' : '.')
+    : favorite ? 'Премьера ещё не состоялась.'
+    : watchState.listError ? 'Не удалось получить список серий.'
+    : numbers ? 'Сейчас у источника нет доступных видео.' : 'Загружаю список серий…';
+  $('watch-play-label').textContent = season.film ? 'Смотреть фильм' : 'Смотреть серию ' + watchState.episode;
   showWatchMessage(released ? sourceAvailability(season) : '');
 
   for (const button of $('watch-sources').children) {
+    button.hidden = !favorite && button.dataset.source !== 'aniliberty';
     button.setAttribute('aria-pressed',String(button.dataset.source === watchState.source));
   }
   [...$('one-punch-seasons').children].forEach((button,index) =>
     button.setAttribute('aria-pressed',String(index === watchState.season)));
   const options = [];
-  for (let episode=1; episode<=season.count; episode++) {
-    const button = node('button','Серия ' + episode,'quiet');
+  for (const [index,episode] of (numbers || []).entries()) {
+    const button = node('button',season.film ? 'Фильм' : 'Серия ' + episode,'quiet');
     button.type = 'button';
     button.setAttribute('aria-pressed',String(episode === watchState.episode));
     button.dataset.episode = String(episode);
@@ -2827,7 +2917,7 @@ function renderWatch() {
       watchStatus('');
       renderWatch();
       playSelectedEpisode();
-      $('one-punch-episodes').children[episode - 1]?.focus();
+      $('one-punch-episodes').children[index]?.focus();
     });
     options.push(button);
   }
@@ -2850,52 +2940,127 @@ for (const [source,label] of Object.entries(watchSources)) {
   button.addEventListener('click',() => selectWatchSource(source));
   $('watch-sources').append(button);
 }
-for (const [index,season] of watchSeasons.entries()) {
-  const button = node('button',season.name,'quiet');
-  button.type = 'button';
-  button.addEventListener('click',() => {
-    if (watchState.season === index) return;
-    const wasPlaying = Boolean(activePlayback);
-    stopWatch();
-    watchState.season = index;
-    watchState.episode = 1;
-    watchStatus('');
-    renderWatch();
-    if (wasPlaying && season.count) playSelectedEpisode();
+function renderSeasonOptions() {
+  const options = watchSeasons.map((season,index) => {
+    const button = node('button',season.name,'quiet');
+    button.type = 'button';
+    button.addEventListener('click',() => {
+      if (watchState.season === index) return;
+      const wasPlaying = Boolean(activePlayback);
+      stopWatch();
+      watchState.season = index;
+      watchState.episode = 1;
+      watchStatus('');
+      if (watchTitle === favoriteTitle) {
+        renderWatch();
+        if (wasPlaying && season.count) playSelectedEpisode();
+      } else {
+        loadWatchList(wasPlaying);
+      }
+    });
+    return button;
   });
-  $('one-punch-seasons').append(button);
+  $('one-punch-seasons').hidden = options.length < 2;
+  $('one-punch-seasons').replaceChildren(...options);
 }
 
-function openFavoriteRoute() {
-  if (location.hash === '#admin-favorites') {
-    updateFavoriteRoute();
-    return;
+async function loadWatchList(play = false) {
+  episodeRequest?.abort();
+  const request = new AbortController();
+  episodeRequest = request;
+  const season = watchSeasons[watchState.season];
+  watchState.episodeNumbers = null;
+  watchState.listError = false;
+  renderWatch();
+  try {
+    const episodes = await getLibriaEpisodes(season.alias,request.signal);
+    if (request.signal.aborted) return;
+    const numbers = episodes.filter(episodeStream).map(episode => Number(episode.ordinal))
+      .filter(number => Number.isInteger(number) && number > 0);
+    if (!numbers.length && season.film && episodes.some(episode => Number(episode.ordinal) === 0 && episodeStream(episode))) {
+      numbers.push(0);
+    }
+    watchState.episodeNumbers = [...new Set(numbers)].sort((a,b) => a-b);
+    watchState.episode = watchState.episodeNumbers[0];
+  } catch {
+    if (request.signal.aborted) return;
+    watchState.listError = true;
   }
-  location.hash = 'admin-favorites';
+  renderWatch();
+  if (play && watchState.episodeNumbers?.length) playSelectedEpisode();
 }
 
-function updateFavoriteRoute() {
-  const selected = location.hash === '#admin-favorites';
+function openWatchRoute(title) {
+  const hash = title === favoriteTitle ? 'admin-favorites' : 'watch=' + title.id;
+  if (location.hash !== '#' + hash) location.hash = hash;
+}
+
+function updateWatchRoute() {
+  const favorite = location.hash === '#admin-favorites';
+  const id = /^#watch=([a-z0-9-]+)$/.exec(location.hash)?.[1];
+  const title = favorite ? favoriteTitle : byId.get(id);
+  const seasons = favorite ? favoriteSeasons : catalogPlayback[id];
+  const selected = Boolean(title && seasons);
+  const page = $('admin-favorites');
   $('home-view').hidden = selected;
-  $('admin-favorites').hidden = !selected;
+  page.hidden = !selected;
+  page.classList.toggle('catalog-watch',selected && !favorite);
   for (const link of favoriteLinks) {
-    if (selected) link.setAttribute('aria-current','page');
+    if (favorite) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  for (const link of document.querySelectorAll('.watch-catalog-link')) {
+    if (location.hash === '#watch-catalog') link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  episodeRequest?.abort();
+  stopWatch();
   if (!selected) {
-    stopWatch();
+    if (location.hash === '#watch-catalog') showWatchCatalog();
+    else if (location.hash === '#catalog') $('catalog').scrollIntoView();
     return;
   }
-  if (!coverImage.src) coverImage.src = watchTitle.poster;
-  setFavorite($('save-one-punch'),watchTitle,false);
+
+  watchTitle = title;
+  watchSeasons = seasons;
+  watchState.season = 0;
+  watchState.episode = 1;
+  watchState.source = primaryWatchSource();
+  watchState.episodeNumbers = null;
+  watchState.listError = false;
+  $('watch-section-label').hidden = !favorite;
+  $('watch-admin-pick').hidden = !favorite;
+  $('watch-admin-next').hidden = !favorite;
+  $('watch-back').hidden = favorite;
+  $('watch-intro').hidden = !favorite;
+  $('favorites-title').textContent = favorite ? 'Любимые аниме админа' : 'Смотреть на AnimeWoz';
+  $('one-punch-title').textContent = title.name;
+  $('watch-alt').textContent = [title.english,title.year,title.genres.join(', ')].filter(Boolean).join(' · ');
+  $('watch-description').textContent = title.summary;
+  $('watch-meta').hidden = !favorite;
+  const watchCover = $('watch-cover');
+  watchCover.className = 'watch-cover';
+  watchCover.setAttribute('aria-label','Постер «' + title.name + '»');
+  artTile(watchCover,title);
+  const previous = $('watch-cover-image');
+  const image = previous.cloneNode();
+  image.removeAttribute('src');
+  image.hidden = true;
+  previous.replaceWith(image);
+  cover(image,title,true);
+  setFavorite($('save-one-punch'),title,false);
+  $('episode-selection-title').textContent = seasons[0].film && seasons.length === 1 ? 'Просмотр' : 'Сезоны и серии';
   watchStatus('');
-  renderWatch();
+  renderSeasonOptions();
+  if (favorite) renderWatch();
+  else loadWatchList();
   $('favorites-title').focus({preventScroll:true});
-  $('admin-favorites').scrollIntoView();
+  page.scrollIntoView();
 }
 
 $('watch-play').addEventListener('click',playSelectedEpisode);
 $('watch-retry').addEventListener('click',playSelectedEpisode);
+$('watch-list-retry').addEventListener('click',() => loadWatchList());
 $('watch-fallback').addEventListener('click',event => selectWatchSource(event.currentTarget.dataset.source));
 $('start-one-punch').addEventListener('click',() => {
   $('one-punch-player').scrollIntoView();
@@ -2904,8 +3069,8 @@ $('start-one-punch').addEventListener('click',() => {
 });
 $('save-one-punch').addEventListener('click',() => toggleFavorite(watchTitle,$('save-one-punch'),false));
 $('saved').addEventListener('click',() => { if (!$('admin-favorites').hidden) location.hash = 'catalog'; });
-window.addEventListener('hashchange',updateFavoriteRoute);
-updateFavoriteRoute();
+window.addEventListener('hashchange',updateWatchRoute);
+updateWatchRoute();
 
 
 </script>
