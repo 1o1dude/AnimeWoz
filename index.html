@@ -354,9 +354,152 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 .watch-feedback .watch-status { margin-top:0; }
 .watch-feedback .quiet { padding:5px 9px; font-size:.8rem; }
 
+/* Winter decorations stay clear of playback and never capture input. */
+.winter-snow, .winter-scene { display:none; pointer-events:none; }
+:root[data-theme="winter"] .winter-snow {
+  display:block;
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:5;
+}
+:root[data-theme="winter"] body:has(#admin-favorites:not([hidden])) .winter-snow { display:none; }
+.winter-snow i {
+  position:absolute;
+  top:-12px;
+  left:var(--left);
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background:#e9f4ff;
+  opacity:0;
+  animation:winter-fall var(--fall) var(--delay) linear infinite;
+}
+.winter-snow i:nth-child(5n + 1) {
+  border-radius:0;
+  clip-path:polygon(45% 0,55% 0,55% 39%,89% 19%,94% 28%,60% 50%,94% 72%,89% 81%,55% 61%,55% 100%,45% 100%,45% 61%,11% 81%,6% 72%,40% 50%,6% 28%,11% 19%,45% 39%);
+}
+@keyframes winter-fall {
+  0% { opacity:0; transform:translate3d(0,0,0); }
+  12%,85% { opacity:var(--fade); }
+  48% { transform:translate3d(var(--sway),50vh,0); }
+  100% { opacity:0; transform:translate3d(0,calc(100vh + 24px),0); }
+}
+@media (max-width:720px) { .winter-snow i:nth-child(even) { display:none; } }
+@media (prefers-reduced-motion:reduce) {
+  :root[data-theme="winter"] .winter-snow { display:none; }
+}
+
+.catalog-heading { display:flex; align-items:center; gap:clamp(10px,2.4vw,25px); min-width:0; }
+:root[data-theme="winter"] .winter-scene {
+  display:block;
+  position:relative;
+  flex:0 0 auto;
+  width:5.7rem;
+  height:2.9rem;
+  border-radius:45%;
+  background:radial-gradient(ellipse at 42% 65%,#ffd99528,transparent 72%);
+}
+.winter-scene::before {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:17%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#d1e6f4a8 10%,#a7cae375 48%,transparent 73%);
+}
+.winter-tree {
+  position:absolute;
+  bottom:9%;
+  left:14%;
+  width:37%;
+  height:88%;
+  background:
+    radial-gradient(circle at 54% 37%,#ffe8b5 0 3%,transparent 4%),
+    radial-gradient(circle at 38% 59%,#f7b981 0 3%,transparent 4%),
+    radial-gradient(circle at 67% 72%,#ffe4a3 0 3%,transparent 4%),
+    linear-gradient(125deg,#dcecf4 5%,#a2cbce 27%,#619297 42%,#305960 77%);
+  clip-path:polygon(50% 0,73% 33%,64% 33%,86% 59%,75% 59%,100% 89%,58% 88%,58% 100%,42% 100%,42% 88%,0 89%,25% 59%,14% 59%,36% 33%,27% 33%);
+}
+.winter-tree + .winter-tree {
+  left:1%;
+  width:27%;
+  height:66%;
+  opacity:.75;
+}
+.winter-snowman {
+  position:absolute;
+  right:12%;
+  bottom:8%;
+  width:32%;
+  height:48%;
+  border-radius:50% 50% 47% 47%;
+  background:
+    radial-gradient(circle at 52% 72%,#446072 0 5%,transparent 7%),
+    radial-gradient(circle at 52% 55%,#446072 0 5%,transparent 7%),
+    linear-gradient(167deg,transparent 17%,#dd966b 18% 32%,transparent 34%),
+    radial-gradient(ellipse at 30% 25%,#fff,#afcbdf 81%);
+}
+.winter-snowman::before {
+  content:"";
+  position:absolute;
+  inset:-52% 13% 51%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 36% 49%,#38505d 0 6%,transparent 8%),
+    radial-gradient(circle at 67% 49%,#38505d 0 6%,transparent 8%),
+    radial-gradient(ellipse at 54% 73%,#e79659 0 11%,transparent 14%),
+    radial-gradient(ellipse at 29% 26%,#fff,#bcd4e5 81%);
+}
+.winter-snowman::after {
+  content:"";
+  position:absolute;
+  left:16%;
+  top:-57%;
+  width:67%;
+  height:21%;
+  border-radius:80% 65% 18% 25%;
+  background:#815044;
+  transform:rotate(-8deg);
+}
+:root[data-theme="winter"] .hero .winter-scene { display:none; }
+@media (min-width:900px) {
+  :root[data-theme="winter"] .hero .winter-scene {
+    display:block;
+    position:absolute;
+    right:28px;
+    bottom:79px;
+    width:7.3rem;
+    height:3.65rem;
+    opacity:.88;
+  }
+}
+@media (max-width:400px) {
+  :root[data-theme="winter"] .catalog-heading .winter-scene { width:4.65rem; height:2.45rem; }
+}
+
+.watch-screen { position:relative; }
+.watch-skip {
+  position:absolute;
+  z-index:1;
+  top:clamp(7px,2vw,16px);
+  right:clamp(7px,2vw,16px);
+  min-height:40px;
+  max-width:calc(100% - 24px);
+  padding:7px 12px;
+  color:#f8fbff;
+  background:#101722eb;
+  border-color:#eff6ff66;
+  box-shadow:0 2px 12px #080c1580;
+  font-size:.875rem;
+  line-height:1.2;
+}
+.watch-skip:hover, .watch-skip:focus-visible { background:#202f43; }
+
 </style>
 </head>
 <body>
+  <div class="winter-snow" id="winter-snow" aria-hidden="true"></div>
   <header class="top">
     <div class="shell top-inner">
       <a class="brand" href="#" aria-label="AnimeWoz, главная"><span class="mark" aria-hidden="true"></span>Anime<span>Woz</span></a>
@@ -434,6 +577,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
         <p id="hero-description" class="hero-description">Культовые сериалы, новинки и анонсы новых сезонов.</p>
         <div class="actions"><a id="hero-source" class="primary" href="#catalog">Открыть каталог</a><button id="hero-details" class="quiet hero-save" type="button" hidden>Карточка аниме</button></div>
       </div>
+      <div class="winter-scene" aria-hidden="true"><span class="winter-tree"></span><span class="winter-tree"></span><span class="winter-snowman"></span></div>
       <div class="hero-controls" id="hero-controls" hidden>
         <button id="hero-prev" class="hero-control" type="button" aria-label="Предыдущий анонс">‹</button>
         <div id="hero-dots" class="hero-dots"></div>
@@ -450,7 +594,10 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
     </aside>
     <section class="shell catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="section-top">
-        <div><h2 id="catalog-title">Каталог аниме</h2><p id="results" role="status"></p></div>
+        <div class="catalog-heading">
+          <div><h2 id="catalog-title">Каталог аниме</h2><p id="results" role="status"></p></div>
+          <div class="winter-scene" aria-hidden="true"><span class="winter-tree"></span><span class="winter-tree"></span><span class="winter-snowman"></span></div>
+        </div>
         <form id="search-form" role="search" class="search">
           <label for="search" class="sr-only">Название аниме</label>
           <span class="magnifier" aria-hidden="true"></span>
@@ -2339,12 +2486,30 @@ function remember(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
 }
 const themeKey = 'animewoz.theme.v1';
+function fillWinterSnow() {
+  const snow = $('winter-snow');
+  if (snow.childElementCount) return;
+  for (let index = 0; index < 18; index++) {
+    const flake = document.createElement('i');
+    const crystal = index % 5 === 0;
+    flake.style.setProperty('--left', (2 + index * 5.5 + Math.random()) + '%');
+    flake.style.setProperty('--size', (crystal ? 6 + index % 3 : 1.5 + index % 3) + 'px');
+    flake.style.setProperty('--fall', (19 + index % 8 * 2) + 's');
+    flake.style.setProperty('--delay', (-1 - index * 7 % 23) + 's');
+    flake.style.setProperty('--sway', (index % 2 ? 18 + index : -18 - index) + 'px');
+    flake.style.setProperty('--fade', crystal ? '.42' : '.31');
+    snow.append(flake);
+  }
+}
 function applyTheme(winter) {
+  if (winter) fillWinterSnow();
   document.documentElement.dataset.theme = winter ? 'winter' : 'classic';
   document.querySelector('meta[name="theme-color"]').content = winter ? '#101b2c' : '#101211';
   $('theme-toggle').setAttribute('aria-pressed',String(winter));
 }
-applyTheme(read(themeKey,'classic') === 'winter');
+const themeDate = new Date();
+const isHolidaySeason = themeDate.getMonth() === 11 || (themeDate.getMonth() === 0 && themeDate.getDate() <= 14);
+applyTheme(read(themeKey,isHolidaySeason ? 'winter' : 'classic') === 'winter');
 $('theme-toggle').addEventListener('click',() => {
   const winter = document.documentElement.dataset.theme !== 'winter';
   remember(themeKey,winter ? 'winter' : 'classic');
@@ -2857,6 +3022,7 @@ function stopWatch() {
     current.video.remove();
   }
   current.frame?.remove();
+  current.skipButton?.remove();
 }
 
 function isWatchPreview() {
@@ -2975,6 +3141,54 @@ function episodeStream(entry) {
   return webUrl(entry?.hls_720) || webUrl(entry?.hls_480) || webUrl(entry?.hls_1080);
 }
 
+function episodeSkipRanges(entry) {
+  return [
+    {label:'Пропустить опенинг', range:entry?.opening},
+    {label:'Пропустить эндинг', range:entry?.ending},
+  ].flatMap(({label, range}) => {
+    const {start, stop} = range ?? {};
+    if (!Number.isFinite(start) || !Number.isFinite(stop) || start < 0 || stop <= start) return [];
+    return [{label, start, stop}];
+  });
+}
+
+function mountEpisodeSkip(current, entry) {
+  const ranges = episodeSkipRanges(entry);
+  if (!ranges.length) return;
+
+  const {video, controller} = current;
+  const button = node('button','','quiet watch-skip');
+  button.type = 'button';
+  button.hidden = true;
+  current.skipButton = button;
+  video.after(button);
+
+  function activeRange() {
+    if (activePlayback !== current || !Number.isFinite(video.duration) || video.ended) return;
+    return ranges.find(({start, stop}) =>
+      stop <= video.duration + 1 && video.currentTime >= start &&
+      video.currentTime < Math.min(stop, video.duration));
+  }
+
+  function updateSkip() {
+    const range = activeRange();
+    if (range) button.textContent = range.label;
+    button.hidden = !range;
+  }
+
+  for (const event of ['loadedmetadata','durationchange','timeupdate','seeking','seeked','ended','emptied']) {
+    video.addEventListener(event,updateSkip,{signal:controller.signal});
+  }
+  button.addEventListener('click',() => {
+    const range = activeRange();
+    if (!range) return;
+    if (document.activeElement === button) video.focus({preventScroll:true});
+    video.currentTime = Math.min(range.stop,video.duration);
+    updateSkip();
+  },{signal:controller.signal});
+  updateSkip();
+}
+
 async function mountLibriaPlayer(current, season, episode, label) {
   const episodes = await getLibriaEpisodes(season.alias,current.controller.signal);
   if (activePlayback !== current) return;
@@ -2998,6 +3212,7 @@ async function mountLibriaPlayer(current, season, episode, label) {
   },{once:true});
   video.addEventListener('error',() => playbackError(current,'Видео AniLiberty недоступно. Попробуй перезапустить.'));
   $('watch-screen').append(video);
+  mountEpisodeSkip(current,entry);
 
   const Hls = await loadHls().catch(() => null);
   if (activePlayback !== current) return;
