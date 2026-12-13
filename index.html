@@ -533,6 +533,15 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
   .hero-controls { gap:3px; left:10px; }
   .hero-dots { gap:3px; }
 }
+
+.socials{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #ffffff20;padding:26px 0;scroll-margin-top:185px}
+.socials h2{margin:0;font-size:clamp(23px,3vw,34px)}
+.socials a{display:flex;align-items:center;gap:13px;border:1px solid #83caff42;background:#66bcff0e;border-radius:16px;padding:12px 18px;font-size:14px;min-width:min(100%,275px);color:var(--muted)}
+.socials a:hover,.socials a:focus-visible{border-color:#6abfff;background:#66bcff21}
+.socials strong{display:block;color:white;font-size:17px}
+.socials a span:last-child{margin-left:auto;font-size:22px}
+.find-link{white-space:nowrap}
+@media(max-width:720px){.favorites-mobile .find-link{font-size:.84rem;color:#97d7ff}.socials a{width:100%}}
 </style>
 </head>
 <body>
@@ -540,13 +549,13 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
   <header class="top">
     <div class="shell top-inner">
       <a class="brand" href="#" aria-label="AnimeWoz, главная"><span class="mark" aria-hidden="true"></span>Anime<span>Woz</span></a>
-      <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#watch-catalog" class="watch-catalog-link">Уже можно смотреть на AnimeWoz</a><a href="#premieres">Премьеры</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a><a href="#project">О проекте</a></nav>
+      <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#watch-catalog" class="watch-catalog-link">Уже можно смотреть на AnimeWoz</a><a href="#premieres">Премьеры</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a><a class="find-link" href="#find-us">Найти нас</a></nav>
       <div class="top-actions">
         <button class="quiet theme-toggle" id="theme-toggle" type="button" aria-label="Зимняя тема" aria-pressed="false"><span aria-hidden="true">❄</span><span class="theme-label">Зима</span></button>
         <button class="saved quiet" id="saved" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> <span class="saved-label">Мой список</span> <span id="saved-count" class="count">0</span></button>
       </div>
     </div>
-    <div class="shell favorites-mobile"><a href="#watch-catalog" class="watch-catalog-link">Уже можно смотреть на AnimeWoz</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a></div>
+    <div class="shell favorites-mobile"><a href="#watch-catalog" class="watch-catalog-link">Уже можно смотреть на AnimeWoz</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a><a class="find-link" href="#find-us">Найти нас</a></div>
   </header>
   <main>
     <section id="admin-favorites" class="shell favorites-view" aria-labelledby="favorites-title" hidden>
@@ -647,6 +656,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
         <div class="availability-filters" role="group" aria-label="Подборки">
           <button class="view-filter" type="button" aria-pressed="true" data-view="all">Все тайтлы</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="watch">С сериями</button>
+          <button class="view-filter" type="button" aria-pressed="false" data-view="added">Недавно добавлено</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="classic">Классика</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="popular">Популярное</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="recent">Новинки</button>
@@ -664,6 +674,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
     </section>
     </div>
     <footer id="project">
+      <section id="find-us" class="shell socials" aria-labelledby="social-title"><h2 id="social-title">Найти нас</h2><a href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer" aria-label="AnimeWoz в Telegram, откроется в новой вкладке"><svg aria-hidden="true" viewBox="0 0 32 32" width="38" height="38"><circle cx="16" cy="16" r="16" fill="#229ED9"/><path fill="white" d="M6 15.8 25 8l-3.4 16-7-5.3L21 12l-9.2 5.4Z"/></svg><span>Telegram <strong>@AnimeWoz</strong></span><span aria-hidden="true">↗</span></a></section>
       <div class="shell foot">
         <div><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Anime<span>Woz</span></a><p>Независимый аниме-проект, начатый в 2022 году.</p><a class="support-link" href="https://boosty.to/animewoz/donate" target="_blank" rel="noopener noreferrer">Поддержать проект на Boosty</a></div>
         <div class="foot-info"><p id="feed-status"></p><p>Площадки и языки зависят от страны. Учитываем переходы и запуски видео по вкладкам без имён и названий тайтлов. Дополнительные постеры и метаданные: AniZip / TheTVDB.</p></div>
@@ -2360,53 +2371,2944 @@ const titles = [
     "artTile": 12
   }
 ];
+titles.push(...[
+ {
+  "id": "ani-11757",
+  "name": "Мастера меча онлайн",
+  "english": "Sword Art Online",
+  "aliases": "SAO САО Sword Art Online Мастера меча онлайн sword art online i sword art online ii sword art online alicization sword art online alicization  war of underworld part 2 sword art online progressive movie kuraki yuuyami no scherzo",
+  "year": 2012,
+  "genres": [
+   "Фэнтези",
+   "Приключения",
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 11757,
+  "poster": "https://aniliberty.top/storage/releases/posters/4857/3nbHHeAvOFsPJu67L8CuAEmSCKCHiEnh.jpg",
+  "artTile": 9,
+  "summary": "В 2022 году человечество совершило технологический прорыв. Мечты о полном погружении в игру наконец стали реальными. Многопользовательская игра Sword Art Online погружает игрока в красочный мир, полный существ и красот. Однако у этого мира есть и другая сторона. Тысячи игроков в одночасье оказываются запертыми в игре. Выход только один - пройти игру.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-22319",
+  "name": "Токийский Гуль",
+  "english": "Tokyo Ghoul",
+  "aliases": "Токийский Гуль tokyo ghoul tokyo ghoul a tokyo ghoul re",
+  "year": 2014,
+  "genres": [
+   "Экшен",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 22319,
+  "poster": "https://aniliberty.top/storage/releases/posters/432/LpoztaRxyEgwc29nheLdWR5sKVdEAOqS.jpg",
+  "artTile": 0,
+  "summary": "Во вселенной аниме \"Токийский Гуль\", город Токио предстаёт перед нами загадочным и мистическим местом, где в тёмной подворотне тебя может подстерегать не только маньяк с ножом, но также и какой-нибудь злобный упырь, который уже полакомился злобным маньяком с ножом, но всё ещё не наелся. Гули - существа, что скрываются среди людей, но люди для них - пища.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-31043",
+  "name": "Город, в котором меня нет",
+  "english": "Boku dake ga Inai Machi",
+  "aliases": "Erased Город, в котором меня нет boku dake ga inai machi",
+  "year": 2016,
+  "genres": [
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 31043,
+  "poster": "https://aniliberty.top/storage/releases/posters/1749/fn2d030q0hxGs3eob2f7N7uSZwtjIQTr.jpg",
+  "artTile": 5,
+  "summary": "Сатору Фудзинума мангака-неудачник, который работает в пиццерии. На вид он самый обычный парень, но на самом деле у него есть сверхспособность — он умет телепортироваться в то или иное драматическое событие.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-23273",
+  "name": "Твоя апрельская ложь",
+  "english": "Shigatsu wa Kimi no Uso",
+  "aliases": "Твоя апрельская ложь shigatsu wa kimi no uso",
+  "year": 2014,
+  "genres": [
+   "Драма",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 23273,
+  "poster": "https://aniliberty.top/storage/releases/posters/8527/NrpnBw5jnriYTg0qU0VR5dSy7X859A51.jpg",
+  "artTile": 15,
+  "summary": "Косэй Арима — мальчик, профессионально играющий на фортепиано, выигрывал все детские конкурсы, его имя было известно всем начинающим музыкантам. Мать Косэя была его учителем.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-37779",
+  "name": "Обещанный Неверленд",
+  "english": "Yakusoku no Neverland",
+  "aliases": "Обещанный Неверленд Обещанная Страна грёз yakusoku no neverland yakusoku no neverland 2nd season",
+  "year": 2019,
+  "genres": [
+   "Фантастика",
+   "Детектив"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 37779,
+  "poster": "https://aniliberty.top/storage/releases/posters/8040/cOk3JonghQZOHvi1NXAyjWxvyx3PSAgC.jpg",
+  "artTile": 8,
+  "summary": "Э́мма, Но́рман и Рэй — самые смышлённые дети в приюте «Грэйс Филд Хаус». И под заботой женщины, которую они зовут «мамой», все дети наслаждались комфортной жизнью. Вкусная еда, чистая одежда и прекрасное окружение для обучения — что еще нужно сироте? Однако, однажды Э́мма и Но́рман раскрывают тёмную тайну внешнего мира, видеть который им запрещено.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-6547",
+  "name": "Ангельские ритмы!",
+  "english": "Angel Beats!",
+  "aliases": "Ангельские ритмы! angel beats angelskie ritmy",
+  "year": 2010,
+  "genres": [
+   "Драма",
+   "Комедия",
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "classic",
+  "mal": 6547,
+  "poster": "https://aniliberty.top/storage/releases/posters/495/wCAApdq04KSRJx3KbPSImlora0VaacgD.jpg",
+  "artTile": 15,
+  "summary": "Парень по имени Отонаси Юдзиру просыпается в полном беспямятстве и без понятия, что происходит. Казалось бы, обычная школа, но нет, здесь происходит настоящее безумие! Стрельба, взрывы - и всё это прямо на школьной территории. Группа людей ведёт бой против невероятно сильной и неубиваемой девушки, которую они называют Тенси, то есть \"ангелом\".",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-20507",
+  "name": "Бездомный бог",
+  "english": "Noragami",
+  "aliases": "Noragami Бездомный бог noragami bezdomnyy bog noragami aragoto",
+  "year": 2014,
+  "genres": [
+   "Приключения",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 20507,
+  "poster": "https://aniliberty.top/storage/releases/posters/485/CfuraSw2VsByyvQ6IBWukdTDv2iuMYaf.jpg",
+  "artTile": 5,
+  "summary": "История о том, как бездомный бог Ято пытается найти веру в себя. А если точнее, то веру людей в себя. В синтоизме, чем больше людей верит в бога, тем он сильнее и тем лучше его божественная жизнь. А у Ято дела плохи - ни собственного храма, ни даже священного орудия - Маю, что была его мечом, ушла от него к другому богу.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-10620",
+  "name": "Дневник будущего",
+  "english": "Mirai Nikki",
+  "aliases": "Future Diary Дневник будущего mirai nikki",
+  "year": 2011,
+  "genres": [
+   "Экшен",
+   "Детектив"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 10620,
+  "poster": "https://aniliberty.top/storage/releases/posters/8431/IKfbK0lXVCtbHvJYmBuHecQSh5uCTbem.jpg",
+  "artTile": 15,
+  "summary": "Второй класс средней школы: у Юкитэру Амано вечные проблемы в общении со сверстниками, а потому, считая себя сторонним наблюдателем, он записывает всё, что видит, в дневник на мобильный.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-37450",
+  "name": "Этот глупый свин не понимает мечту девочки-зайки",
+  "english": "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai",
+  "aliases": "Этот глупый свин не понимает мечту девочки-зайки seishun buta yarou wa bunny girl senpai no yume wo minai seishun buta yaro wa yumemiru shoujo no yume wo minai",
+  "year": 2018,
+  "genres": [
+   "Комедия",
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 37450,
+  "poster": "https://aniliberty.top/storage/releases/posters/7462/V6Cuk4PoanJFQIlYe79uGca5DllWPBxB.jpg",
+  "artTile": 6,
+  "summary": "Говорят, есть один загадочный феномен. Он называется «синдром половой зрелости». К примеру, старшеклассник Са́кута Азусага́ва однажды увидел рядом с собой девушку с заячьими ушками и хвостиком. Её звали Ма́й Са́кураджима. Знаменитая актриса, взявшая отпуск. А учится в той же школе, что и Са́кута. По какой-то причине никто её не замечает.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-14719",
+  "name": "Невероятные приключения ДжоДжо",
+  "english": "JoJo no Kimyou na Bouken [TV-1]",
+  "aliases": "JoJo Джо Джо Невероятные приключения ДжоДжо JoJo&#039;s Bizarre Adventure jojo no kimyou na bouken tv jojo no kimyou na bouken part 3 stardust crusaders jojo no kimyou na bouken ougon no kaze jojo no kimyou na bouken part 6 stone ocean",
+  "year": 2012,
+  "genres": [
+   "Экшен",
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 14719,
+  "poster": "https://aniliberty.top/storage/releases/posters/8586/KO89JyixsJmZPfp0xf4SyAjg5ZVebF0X.jpg",
+  "artTile": 10,
+  "summary": "Девятнадцатый век, Великобритания. Отец Джонатана Джостара, также известного как ДжоДжо, внезапно приводит в семейный особняк паренька по имени Дио Брандо, который, вместо того чтобы стать новым другом ДжоДжо, становится его серьёзной проблемой. Как не пытается Джонатан понять Дио, его ужасному поведению нет оправдания.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-38691",
+  "name": "Доктор Стоун",
+  "english": "Dr. Stone",
+  "aliases": "Dr Stone Доктор Стоун Доктор Стоун dr stone dr stone stone wars dr stone ryuusui dr stone 3rd season dr stone science future dr stone science future part 2 dr stone science future part 3",
+  "year": 2019,
+  "genres": [
+   "Приключения",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 38691,
+  "poster": "https://aniliberty.top/storage/releases/posters/8398/F1wKA5OXKjB6gItpe1woI8Qj7DCTd5HX.jpg",
+  "artTile": 14,
+  "summary": "Вас ожидает фантастическое приключение, двух друзей которые пытаются возродить человечество после того, как несколько столетий назад все люди на земле превратились в камень. Кто же стоит за таинственным происшествием? Удастся ли Тайджу Оки и его другу Ишигами Сэнку докопаться до сути?",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-35849",
+  "name": "Любимый во Франкcе",
+  "english": "Darling in the FranXX",
+  "aliases": "Милый во Франксе Darling in the Franxx Любимый во Франкcе Милый во Франкcе darling in the franxx",
+  "year": 2018,
+  "genres": [
+   "Романтика",
+   "Драма",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 35849,
+  "poster": "https://aniliberty.top/storage/releases/posters/5692/wtZLOQDaYqASqlzBx5LOithBYgyd1eUd.jpg",
+  "artTile": 12,
+  "summary": "В далёком будущем на опустошенной земле человечество возвело город- крепость «Плантация». В нём находится Мистелтейнн — приют, где детей содержат словно в птичьей клетке и учат пилотировать боевых роботов Франкс. Они не знают ни внешнего мира, ни бескрайних просторов неба, а их жизни — лишь череда сражений с ревущими драконами.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-33352",
+  "name": "Виолетта Эвергарден",
+  "english": "Violet Evergarden",
+  "aliases": "Виолетта Эвергарден Вайолет Эвергарден violet evergarden violet evergarden movie",
+  "year": 2018,
+  "genres": [
+   "Фэнтези",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 33352,
+  "poster": "https://aniliberty.top/storage/releases/posters/5620/l1zmMrzFIrIaSf7qMiukjmPkIkmKm9KU.jpg",
+  "artTile": 4,
+  "summary": "После окончания войны, Виолетта, с детства знавшая только сражения, должна начать новую жизнь. Желая понять, что значили слова, сказанные ей тяжелораненым майором Гилбертом, она становится одной из «автозапоминающих кукол» – девушек, которые пишут за клиентов письма, основываясь на их пожеланиях.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-35790",
+  "name": "Восхождение героя щита",
+  "english": "Tate no Yuusha no Nariagari",
+  "aliases": "Восхождение героя щита Герой Щита tate no yuusha no nariagari tate no yuusha no nariagari season 2 tate no yuusha no nariagari season 3 tate no yuusha no nariagari season 4",
+  "year": 2019,
+  "genres": [
+   "Приключения",
+   "Драма",
+   "Экшен",
+   "Фэнтези"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 35790,
+  "poster": "https://aniliberty.top/storage/releases/posters/8030/r0IbwtHxtNktwDjzaEaViZrGAfHwaL0J.jpg",
+  "artTile": 14,
+  "summary": "Иватани Наофуми затворник. Все свои дни он обычно проводил за играми и мангой. Но внезапно, неожиданно для себя, Иватани оказывается в ином мире! Выясняется, что он стал одним из четырёх героев, обладающих легендарным оружием, которым суждено спасти мир от неминуемой гибели. Для Героя Щита, слабейшего из четвёрки, приключение окажется не таким радостным.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-29803",
+  "name": "Повелитель",
+  "english": "Overlord",
+  "aliases": "Overlord Оверлорд Повелитель Владыка overlord povelitel overlord ii overlord iii overlord iv",
+  "year": 2015,
+  "genres": [
+   "Фэнтези",
+   "Приключения",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 29803,
+  "poster": "https://aniliberty.top/storage/releases/posters/774/aMCFNkitzAKK5yJeTB7A3KlNNxTAeZWf.jpg",
+  "artTile": 6,
+  "summary": "Легендарная онлайн-игра «Иггдрасиль» неожиданно закрывается. Желая остаться в любимом мире подольше, игрок, управляющий персонажем по имени Момонга, решает оставаться в игре до полного отключения серверов. Момонга — лич, глава одной из топовых гильдий, представляющих в игре «тёмную» сторону.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-42897",
+  "name": "Хоримия",
+  "english": "Horimiya",
+  "aliases": "Хоримия horimiya horimiya piece",
+  "year": 2021,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 42897,
+  "poster": "https://aniliberty.top/storage/releases/posters/8862/ePWBk2ZBleH0U5oaMd1wagLGSMVLbQy4.jpg",
+  "artTile": 14,
+  "summary": "В школе Кёко Хори знали, как умную, привлекательную и популярную девушку. Её одноклассника, скучного, мрачного Изуми Миямуру, напротив, описывают как неудачника и отаку. Но когда на пороге Хори неожиданно появляется Миямура, весь татуировках и пирсинге, эти два столь непохожих друг на друга подростка понимают, что у каждой истории есть несколько трактовок...",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-28171",
+  "name": "Повар-боец Сома",
+  "english": "Shokugeki no Souma",
+  "aliases": "Повар-боец Сома: в поисках божественного рецепта shokugeki no souma povar boets soma v poiskakh bozhestvennogo retsepta shokugeki no souma ni no sara shokugeki no souma san no sara shokugeki no souma shin no sara shokugeki no souma gou no sara",
+  "year": 2015,
+  "genres": [
+   "Комедия",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 28171,
+  "poster": "https://aniliberty.top/storage/releases/posters/421/xlNLim9cEGaXyFwoxb1FxVVfbDiQsSlZ.jpg",
+  "artTile": 5,
+  "summary": "Юкихира Сома мечтает стать штатным шеф-поваром в ресторане отца и превзойти своего родителя на профессиональном поприще. Он упорно идет навстречу мечте, но в тот момент, когда средняя школа остается позади, отец, Юкихира Джоичиро, закрывает свое заведение и отправляется на покорение Европы.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-28121",
+  "name": "Может, я встречу тебя в подземелье?",
+  "english": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka",
+  "aliases": "DanMachi Может, я встречу тебя в подземелье? dungeon ni deai wo motomeru no wa machigatteiru darou ka mozhet ya vstrechu tebya v podzemele dungeon ni deai wo motomeru no wa machigatteiru no darou ka ii dungeon ni deai wo motomeru no wa machigatteiru no darou ka iii",
+  "year": 2015,
+  "genres": [
+   "Фэнтези",
+   "Комедия",
+   "Приключения",
+   "Романтика",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 28121,
+  "poster": "https://aniliberty.top/storage/releases/posters/412/uqG62WbIz7x3NhyERFf4R1mFviKOSoIC.jpg",
+  "artTile": 12,
+  "summary": "Боги спустились в мир людей, спрятав дары и сокровища свои в бескрайнем лабирите - \"Подземелье\". Множество азартных молодцов привлекли эти богатства. И у в хода в \"Подземелье\" вырос целый город - Орарио, где вместе живут авантюристы, торговцы и даже...боги! Смелый, но зеленый Белл Кранел тоже захотел испытать судьбу и отправился в этот загадочный город снов и желаний.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-34933",
+  "name": "Безумный азарт",
+  "english": "Kakegurui",
+  "aliases": "Безумный азарт kakegurui kakegurui 2",
+  "year": 2017,
+  "genres": [
+   "Детектив",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 34933,
+  "poster": "https://aniliberty.top/storage/releases/posters/4575/R7jOsr9NrtkoMLh7fU3Nbhi2eWKQg9Co.jpg",
+  "artTile": 15,
+  "summary": "Частная академия Хяккау. Престижное учебное заведение для привилегированных особ с необычной программой обучения. Если ты ребёнок богатейших из богатых, спортивные достижения или образованность не играют роли. Только умение читать своего оппонента или же владение искусством заключения сделок помогут здесь выжить.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-15809",
+  "name": "Сатана на подработке!",
+  "english": "Hataraku Maou-sama!",
+  "aliases": "Сатана на подработке! The Devil is a Part-timer! hataraku maou sama revoiced hataraku maou sama 2nd season hataraku maou sama 2nd season part 2",
+  "year": 2013,
+  "genres": [
+   "Комедия",
+   "Фэнтези",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 15809,
+  "poster": "https://aniliberty.top/storage/releases/posters/9250/6O0pdq5kZcTVvMRaTwtaxP20zhGlbc9j.jpg",
+  "artTile": 2,
+  "summary": "Повелитель тьмы Садао был лишь в одном шаге от завоевания мира, когда его победил Герой — Эмилия. Садао был вынужден бежать в другой мир — современный Токио. «Завоевание мира» — единственный навык, которым он обладает. Вот только это не может ему сейчас ничем помочь. Теперь Сатана во плоти должен работать на пол ставки, чтобы оплатить расходы на проживание!",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-35507",
+  "name": "Добро пожаловать в класс превосходства",
+  "english": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+  "aliases": "Класс превосходства Classroom of the Elite Добро пожаловать в класс превосходства youkoso jitsuryoku shijou shugi no kyoushitsu e youkoso jitsuryoku shijou shugi no kyoushitsu e 2 youkoso jitsuryoku shijou shugi no kyoushitsu e 3rd season",
+  "year": 2017,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 35507,
+  "poster": "https://aniliberty.top/storage/releases/posters/4578/xDkTYKuGs1gmyoCgylboIu8lLR7OR5gp.jpg",
+  "artTile": 2,
+  "summary": "Старшая школа имени Кёдо Икусей - ведущая престижная школа с самыми высокими показателями, из которой практически 100% выпускников поступают в университеты или находят работу. Учащимся разрешается ходить с любыми прическами и приносить из личных вещей в школу всё, что они пожелают. Кёдо Икусей - райская школа, но правда в том, что так обращаются только с лучшими.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-14813",
+  "name": "Как и ожидалось, моя школьная романтическая жизнь не удалась",
+  "english": "OreGairu",
+  "aliases": "Орегаиру Как и ожидалось, моя школьная романтическая жизнь не удалась yahari ore no seishun love comedy wa machigatteiru yahari ore no seishun love comedy wa machigatteiru zoku kak i ozhidalos moya shkolnaya romanticheska oregairu 3",
+  "year": 2013,
+  "genres": [
+   "Комедия",
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 14813,
+  "poster": "https://aniliberty.top/storage/releases/posters/8679/CP6gNGWlDfDJf4tPAw9mmtVfWoGXkVKk.jpg",
+  "artTile": 7,
+  "summary": "Эта история об одном необщительном юноше, Хачимане Хикигае. У него свой искажённый взгляд на жизнь, поэтому не завёл себе парень ни друзей, ни подружки. Всё это, цинично считает он, лживая клоунада, а потому его не касается, ему не нужно.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-3588",
+  "name": "Пожиратель Душ",
+  "english": "Soul Eater",
+  "aliases": "Пожиратель Душ soul eater",
+  "year": 2008,
+  "genres": [
+   "Комедия",
+   "Приключения",
+   "Фэнтези"
+  ],
+  "format": "Сериал",
+  "section": "classic",
+  "mal": 3588,
+  "poster": "https://aniliberty.top/storage/releases/posters/656/A0jhd2zYJOIwwiEEOhcgdXfC2XdQQkyI.jpg",
+  "artTile": 0,
+  "summary": "Почему у супергероев вечные проблемы с освобождением вверенной территории от всяческой нечисти – как в образе человеческом, так и вне него? Все просто – образования не хватает.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-48736",
+  "name": "Эта фарфоровая кукла влюбилась",
+  "english": "Sono Bisque Doll wa Koi wo Suru",
+  "aliases": "My Dress-Up Darling Эта фарфоровая кукла влюбилась sono bisque doll wa koi wo suru sono bisque doll wa koi wo suru season 2",
+  "year": 2022,
+  "genres": [
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 48736,
+  "poster": "https://aniliberty.top/storage/releases/posters/9122/uLnzSiFuP4iVXVSNOuvUNcjwv2Q9yYcp.jpg",
+  "artTile": 2,
+  "summary": "Главный герой Вакана Годжо всегда восхищался своим дедушкой и во всем старался походить на него. Годжо даже перенял любовь к традиционным японским куклам и мечтал однажды стать таким же искусным мастером, как его дед. Однако, как бы Вакана ни старался, а освоить самое сложное и важное — создание кукольных голов — ему никак не удавалось.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-14741",
+  "name": "Чудачества любви не помеха! [ТВ-1]",
+  "english": "Chuunibyou demo Koi ga Shitai!",
+  "aliases": "Чудачества любви не помеха! [ТВ-1] chuunibyou demo koi ga shitai chudachestva lyubvi ne pomekha tv1 chuunibyou demo koi ga shitai ren chudachestva lyubvi ne pomekha 2",
+  "year": 2012,
+  "genres": [
+   "Романтика",
+   "Драма",
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 14741,
+  "poster": "https://aniliberty.top/storage/releases/posters/870/mcvfjEwin2ldtzGax2Ifs4Pehoy6Afvi.jpg",
+  "artTile": 6,
+  "summary": "Знакомы ли вы с таким термином, как «синдром восьмиклассника»? Это такое состояние, в котором подросток воображает себя обладателем каких-то сверх сил, и полностью вживается в роль, забывая о существовании реального мира и его законов. Наш герой - Юта Тогаши знает об этом не понаслышке, ведь во времена средней школы, он был «Повелитель темного пламени».",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-13601",
+  "name": "Психопаспорт",
+  "english": "Psycho-Pass",
+  "aliases": "Психопаспорт psycho pass 1 psycho pass 2 psikho pasport 2 psycho pass 3",
+  "year": 2012,
+  "genres": [
+   "Фантастика",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 13601,
+  "poster": "https://aniliberty.top/storage/releases/posters/9527/rtnBjQktOOq6QTwssNQ2DUi6g4mEujuy.jpg",
+  "artTile": 7,
+  "summary": "\"Сивилла\" - многофункциональная система, пришедшая на замену устаревшего государственного аппарата Японии к 2112 году.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-9756",
+  "name": "Девочка-волшебница Мадока★Магика",
+  "english": "Mahou Shoujo Madoka★Magica",
+  "aliases": "Девочка-волшебница Мадока★Магика mahou shoujo madoka magica",
+  "year": 2011,
+  "genres": [
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 9756,
+  "poster": "https://aniliberty.top/storage/releases/posters/3401/eGQvlYK1Ay773nVbytxwxDJiL1yMg7nk.jpg",
+  "artTile": 9,
+  "summary": "Любящая семья, надежные друзья, радость и печаль, смех и слезы — эти слова делают жизнь 14–летней Мадоки Канамэ, японской ученицы второго класса средней школы города Митакихара, такой, какую люди называют обычной и ничем не выделяющейся.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-33206",
+  "name": "Кобаяши и её горничная-дракон",
+  "english": "Kobayashi-san Chi no Maid Dragon",
+  "aliases": "Кобаяши и её горничная-дракон kobayashi san chi no maid dragon kobayashi san chi no maid dragon s",
+  "year": 2017,
+  "genres": [
+   "Фэнтези",
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 33206,
+  "poster": "https://aniliberty.top/storage/releases/posters/3542/EOGa7S9LQcZLBcC9EPLKSfePEdAlVzJK.jpg",
+  "artTile": 6,
+  "summary": "Все принцессы давно спасены из замков с драконами, но чем теперь заняться скучающим ящеркам? Одним прекрасным днем мисс Кобаяши - рядовой офисной сотруднице - посчастливилось спасти жизнь драконихи по имени Тору, которая может превращаться в очаровательную девушку (с рожками и хвостиком!), и готова сделать все, чтобы отплатить своей спасительнице,…",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-42249",
+  "name": "Токийские мстители",
+  "english": "Tokyo Revengers",
+  "aliases": "Токийские мстители tokyo revengers tokyo revengers seiya kessen hen tokyo revengers tenjiku hen",
+  "year": 2021,
+  "genres": [
+   "Экшен",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 42249,
+  "poster": "https://aniliberty.top/storage/releases/posters/8965/FSGK3fp2gUAXmmrGsuyVp17HGaAJ016Z.jpg",
+  "artTile": 5,
+  "summary": "Такемичи Ханагаки - 26 летний девственник, который в своей жизни дошел до абсолютного отчаяния. Единственным лучиком света в его жизни, была Хината Тачибана - его единственная подруга и девушка, с которой он встречался в средней школе.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-26243",
+  "name": "Последний Серафим",
+  "english": "Owari no Seraph",
+  "aliases": "Последний Серафим owari no seraph posledniy serafim owari no seraph nagoya kessen hen",
+  "year": 2015,
+  "genres": [
+   "Приключения",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 26243,
+  "poster": "https://aniliberty.top/storage/releases/posters/422/SRos3o5SGb3URxDB9GtsRCmrPqjcthAV.jpg",
+  "artTile": 6,
+  "summary": "Однажды на Земле появился таинственный вирус, и возник он будто из ниоткуда. Каждый человек, заразившийся им, умирал, если был старше тринадцати лет. В то же время в мир пришли вампиры, до сих пор скрывавшиеся во тьме, и все человечество пало перед ними. В центре повествования Юичиро Хякуя — мальчик, оставшийся сиротой.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-5081",
+  "name": "Истории Монстров",
+  "english": "Bakemonogatari",
+  "aliases": "Истории Монстров bakemonogatari",
+  "year": 2009,
+  "genres": [
+   "Романтика",
+   "Детектив"
+  ],
+  "format": "Сериал",
+  "section": "classic",
+  "mal": 5081,
+  "poster": "https://aniliberty.top/storage/releases/posters/8896/7PkAqLVyAQ1SNN5JN2UeJIKZcbbW1KC3.jpg",
+  "artTile": 0,
+  "summary": "История о Коёми Арараги, ученике третьего класса старшей школы и бывшем вампире. Однажды он шёл по школьной лестнице, а сверху на него упала девушка. Девушка оказалась одноклассницей Коёми, Хитаги Сэнджёгахарой, красивой, вроде бы застенчивой и абсолютно нелюдимой — за три года совместной учебы Коёми с ней ни разу не заговорил.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-13759",
+  "name": "Кошечка из Сакурасо — новая озвучка",
+  "english": "Sakurasou no Pet na Kanojo",
+  "aliases": "Кошечка из Сакурасо — новая озвучка sakurasou no pet na kanojo",
+  "year": 2012,
+  "genres": [
+   "Комедия",
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 13759,
+  "poster": "https://aniliberty.top/storage/releases/posters/10289/u0zWl384fmjWpRrrj9dx4OAMZH5yQ6tL.jpg",
+  "artTile": 1,
+  "summary": "В старшей школе искусств университета Суймэй есть множество общежитий, а есть доходный дом «Сакура». Если в общежитиях действуют строгие правила, то в «Сакуре» можно все, недаром ее местное прозвище – «сумасшедший дом». Обитатели «вишневого сада» — талантливые и интересные ребята, слишком уж выбивающиеся из «болота».",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-37349",
+  "name": "Убийца Гоблинов",
+  "english": "Goblin Slayer",
+  "aliases": "Убийца Гоблинов goblin slayer goblin slayer ii",
+  "year": 2018,
+  "genres": [
+   "Экшен",
+   "Фэнтези",
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 37349,
+  "poster": "https://aniliberty.top/storage/releases/posters/7440/gcijg6ACa6toPHXmP2WnKkpfQblGR9f1.jpg",
+  "artTile": 0,
+  "summary": "Молодая жрица решилась на свою первую авантюру, собрав подле себя группу единомышленников. Однако, их начинаниям не суждено было сбыться. Когда костлявая смерть уже протянула к ним свою тощую руку, на выручку пришёл Убийца Гоблинов. Это человек, посвятивший всю свою жизнь истреблению злосчастных тварей. Никто не в силах остановить его от исполнения долга всей жизни.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-37520",
+  "name": "Дороро",
+  "english": "Dororo ",
+  "aliases": "Дороро dororo",
+  "year": 2019,
+  "genres": [
+   "Экшен",
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 37520,
+  "poster": "https://aniliberty.top/storage/releases/posters/8034/LVLObfX6XZ8rDWK4ENpakmBLQZNkGPbL.jpg",
+  "artTile": 2,
+  "summary": "Даймё отдал органы своего новорождённого сына 12 демонам ради господства на поле битвы. Однако благодаря лекарю, который установил ему примитивные протезы, брошенный ребёнок смог выжить и решил начать охоту на демонов, дабы однажды восстановить свое тело и бросить вызов отцу.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-38101",
+  "name": "Пять невест",
+  "english": "Gotoubun no Hanayome",
+  "aliases": "Пять невест gotoubun no hanayome go toubun no hanayome 2",
+  "year": 2019,
+  "genres": [
+   "Романтика",
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 38101,
+  "poster": "https://aniliberty.top/storage/releases/posters/8048/WrK5oqE8xrZojknoMCzdmWkGXO8TA3cN.jpg",
+  "artTile": 0,
+  "summary": "Однажды второгодка старшей школы из небогатой семьи Уэсуги Футаро становится частным преподавателем с хорошей ставкой. Но его ученики — его одноклассники! К тому же это пятеро близняшек! И все они настоящие ходячие катастрофы, которые ненавидят учиться и находятся на грани отчисления. Для начала необходимо завоевать доверие сестёр. Теперь ему точно не соскучиться.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-40839",
+  "name": "Девушка на час",
+  "english": "Kanojo, Okarishimasu",
+  "aliases": "Девушка на час kanojo okarishimasu kanojo okarishimasu 2 kanojo okarishimasu 3rd season",
+  "year": 2020,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 40839,
+  "poster": "https://aniliberty.top/storage/releases/posters/8657/9XFPTJ6Um7tHin4eGL6yRkAJJG2xKkbr.jpg",
+  "artTile": 1,
+  "summary": "Киношита Казуя – обычный студент университета, которого только что бросила девушка ради другого парня. Чувствуя себя хуже некуда, он решает воспользоваться приложением «Бриллиант», наняв Мизухару Чизуру, девушку на час, чтобы почувствовать себя лучше.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-18897",
+  "name": "Притворная Любовь",
+  "english": "Nisekoi",
+  "aliases": "Притворная Любовь nisekoi pritvornaya lyubov",
+  "year": 2014,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 18897,
+  "poster": "https://aniliberty.top/storage/releases/posters/482/9PR8esxrO8UxaVxKgFF2aKUyGnbEljoh.jpg",
+  "artTile": 2,
+  "summary": "История рассказывает о Раку Итидзё, который будучи маленьким пообещал жениться на своей тогдашней возлюбленной. В знак памяти об этом обещании, Раку достался замок, а его избраннице — ключик от него. Они договорились встретиться в будущем, чтобы узнать, что же находится внутри него.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-12189",
+  "name": "Хёка",
+  "english": "Hyouka",
+  "aliases": "Хёка hyouka khyeka",
+  "year": 2012,
+  "genres": [
+   "Романтика",
+   "Детектив"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 12189,
+  "poster": "https://aniliberty.top/storage/releases/posters/893/6FzkHfLrnL3QCWJjMLbK2IkhApNKK6Pc.jpg",
+  "artTile": 13,
+  "summary": "Главный герой Хотаро Орэки равнодушный ко всем и вся вступает в клуб классической литературы. Со слов сестры, клубу нужен участник, чтобы спасти его от закрытия, а это означает, что героя никто не будет беспокоить. Но стоило только нашему герою открыть дверь литературого клуба, как его встречает обворажительный силуэт Эру Читанда.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-6746",
+  "name": "Дюрарара!!",
+  "english": "Durarara!!",
+  "aliases": "Дюрарара!! durarara",
+  "year": 2010,
+  "genres": [
+   "Экшен",
+   "Детектив"
+  ],
+  "format": "Сериал",
+  "section": "classic",
+  "mal": 6746,
+  "poster": "https://aniliberty.top/storage/releases/posters/8916/5rPDBzW1k7t6xSd62HHDv1PS6ihYqTaj.jpg",
+  "artTile": 4,
+  "summary": "Икэбукуро — один из районов Токио. Непонятные, волнующие, а порой и опасные события случаются здесь: фармацевтические компании проворачивают тёмные делишки, люди пропадают бесследно, местные банды воюют по одним им понятным причинам, и безголовый мотоциклист на чёрном байке мчится по улицам... Впрочем, последнее — всего-лишь легенда для туристов.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-36098",
+  "name": "Я хочу съесть твою поджелудочную",
+  "english": "Kimi no Suizou wo Tabetai",
+  "aliases": "Я хочу съесть твою поджелудочную kimi no suizou wo tabetai",
+  "year": 2018,
+  "genres": [
+   "Драма"
+  ],
+  "format": "Фильм",
+  "section": "popular",
+  "mal": 36098,
+  "poster": "https://aniliberty.top/storage/releases/posters/8292/q2Zsvap7Fh6cCGBL2MnI493I8Q2r7LTE.jpg",
+  "artTile": 4,
+  "summary": "Одним прекрасным днём ученик старшей школы находит чей-то личный дневник, подписанный как «Дневник болезни». Вскоре выясняется, что дневник этот принадлежит Сакуре Ямаучи, однокласснице главного героя. Прочтя его, Харуки узнаёт, что девушка страдает смертельной болезнью — отказ поджелудочной железы.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-23283",
+  "name": "Токийский террор",
+  "english": "Zankyou no Terror",
+  "aliases": "Токийский террор Эхо террора zankyou no terror tokiyskiy terror",
+  "year": 2014,
+  "genres": [
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 23283,
+  "poster": "https://aniliberty.top/storage/releases/posters/434/fzWuN73IyksROdkuLupUAY3u0ICeIh8z.jpg",
+  "artTile": 2,
+  "summary": "В сердце Токио взорвалась бомба. Террористы — пара подростков, зовущих себя «Сфинкс». Теперь они запустили глобальную игру, частью которой стало все население Японии. Токийский Террор. Другое название: \"Эхо террора\"",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-10793",
+  "name": "Корона греха",
+  "english": "Guilty Crown",
+  "aliases": "Корона греха Венец греха guilty crown",
+  "year": 2011,
+  "genres": [
+   "Экшен",
+   "Драма",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 10793,
+  "poster": "https://aniliberty.top/storage/releases/posters/5325/jt9ob7CypD2aN78w5jifpHdDtNxQMR1t.jpg",
+  "artTile": 13,
+  "summary": "В Токио 2039 года, через десятилетие после охватившего страну вируса, прозванного позже «Апокалипсис», всё находится под контролем мультинациональной организации GHQ, проводящей опыты в области генной инженерии. Сю Ома — обычный школьник в переходном возрасте, с людьми не особо ладит, хотя мечтает завести друзей и перестать быть таким неудачником.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-4898",
+  "name": "Тёмный дворецкий",
+  "english": "Kuroshitsuji",
+  "aliases": "Тёмный дворецкий kuroshitsuji",
+  "year": 2008,
+  "genres": [
+   "Экшен",
+   "Комедия",
+   "Детектив"
+  ],
+  "format": "Сериал",
+  "section": "classic",
+  "mal": 4898,
+  "poster": "https://aniliberty.top/storage/releases/posters/8681/LXX00A3l6gwLj3jOZlLdtiEcyCjf68Fw.jpg",
+  "artTile": 9,
+  "summary": "События происходят в Англии викторианской эпохи. Ребёнок, в одночасье потерявший всех своих близких, находится на грани смерти. В этот момент к нему является демон и предлагает заключить сделку: душа в обмен на возможность отомстить.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-30015",
+  "name": "Повторная жизнь",
+  "english": "Relife",
+  "aliases": "Повторная жизнь relife",
+  "year": 2016,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 30015,
+  "poster": "https://aniliberty.top/storage/releases/posters/2630/XuyL68TmyjvkcFVZdNpndhBDcDrBepMn.jpg",
+  "artTile": 6,
+  "summary": "Эта история об Арате Кайзаки, 27-летнем безработном мужчине, который потерпел неудачу в каждом собеседовании после того, как был уволен с предыдущего места работы.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-20785",
+  "name": "Непутёвый ученик в школе магии",
+  "english": "Mahouka Koukou no Rettousei",
+  "aliases": "Непутёвый ученик в школе магии mahouka koukou no rettousei mahouka koukou no rettousei raihousha hen mahouka koukou no rettousei 3rd season",
+  "year": 2014,
+  "genres": [
+   "Экшен",
+   "Романтика",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 20785,
+  "poster": "https://aniliberty.top/storage/releases/posters/8918/4DlY9JQzxSNQBZ00fuWJLXnBNXrIlDqZ.jpg",
+  "artTile": 6,
+  "summary": "Что для нас магия? Это нечто невообразимое, существующее только в мечтах. Проходят года и... она становится не просто достоянием общества, а наукой. Каждый день учёные делают всё новые открытия в этом искусстве, построенные в основном на знаниях физики будущего. Естественно, не обойтись и без молодых, для которых была открыта старшая школа при университете.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-5680",
+  "name": "Кэйон! Лёгкая музыка!",
+  "english": "K-On!",
+  "aliases": "Кэйон! Лёгкая музыка! k on keyon",
+  "year": 2009,
+  "genres": [
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "classic",
+  "mal": 5680,
+  "poster": "https://aniliberty.top/storage/releases/posters/824/oj9KyiSfw2OYDILxddPMd9pMZZJsRaMS.jpg",
+  "artTile": 8,
+  "summary": "После поступления в старшую школу, Юи Хирасава искала место, где бы могла проявить себя. По совету подруги детства Нодаки, Юи начинает поиски клуба где бы могла проявить себя. Тем временем клуб лёгкой музыки, который находится на грани закрытия, ищет новых участников. Вспомнив свои навыки игры на кастаньетах, наша героиня решается вступить в него.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-17265",
+  "name": "Лог Горизонт",
+  "english": "Log Horizon",
+  "aliases": "Лог Горизонт log horizon log horizon 2 log gorizont 2 log horizon entaku houkai",
+  "year": 2013,
+  "genres": [
+   "Фэнтези",
+   "Приключения",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 17265,
+  "poster": "https://aniliberty.top/storage/releases/posters/8439/Fx6kxl82k8kyulwykUBH1BtjiDk4Pw0u.jpg",
+  "artTile": 7,
+  "summary": "После нового, 12-го, обновления MMORPG Elder Tale игроки со всего мира, которые были в этот момент играли в неё, были заперты в ней в облике своих персонажей. Вроде как игровой мир не изменился, но старые порядки были разрушены, еда потеряла вкус, а НИПы стали живее.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-30296",
+  "name": "Доблесть рыцаря-неудачника",
+  "english": "Rakudai Kishi no Cavalry",
+  "aliases": "Доблесть рыцаря-неудачника rakudai kishi no cavalry",
+  "year": 2015,
+  "genres": [
+   "Романтика",
+   "Фэнтези",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 30296,
+  "poster": "https://aniliberty.top/storage/releases/posters/1243/UaHc9MeHZnKeHy04MbdChjxTHisD607f.jpg",
+  "artTile": 11,
+  "summary": "Представьте мир, в котором человеческая душа может быть преобразована в магическое оружие. Попутно представьте существующих в этом мире людей, так называемых магов-рыцарей, в чьих силах провернуть этакий трюк. Теперь представьте с виду обычного парня, Икки Куроганэ, студента некоего заведения, где мастерству рыцарей обучаются сотни юных магов.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-39195",
+  "name": "Выдающиеся звери",
+  "english": "Beastars",
+  "aliases": "Выдающиеся звери beastars beastars 2nd season",
+  "year": 2019,
+  "genres": [
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 39195,
+  "poster": "https://aniliberty.top/storage/releases/posters/8479/qBitRb0r3Y4yLC3GPFDFpriyFPVbTt8F.jpg",
+  "artTile": 15,
+  "summary": "В мире, населённом антропоморфными животными, травоядные и хищники живут бок о бок. Жизнь молодёжи академии Черритон полна надежд, романтики, недоверия и трудностей. Главный герой волк Легаси играет в театральном кружке. Грозный на вид, но с нежным сердцем. Бо́льшую часть жизни его боялись окружающие, и к такому он привык.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-35968",
+  "name": "Так сложно любить отаку",
+  "english": "Wotaku ni Koi wa Muzukashii",
+  "aliases": "Так сложно любить отаку wotaku ni koi wa muzukashii",
+  "year": 2018,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 35968,
+  "poster": "https://aniliberty.top/storage/releases/posters/6194/g9ydYae5xTj2WuaFMPuJBVf9seMFuEqQ.jpg",
+  "artTile": 2,
+  "summary": "Не видев друг друга со времен средней школы, Наруми Момосэ и Хиротака Нифуджи узнают, что теперь они работают в одной компании. Только вот незадача, Хиротака — заядлый отаку, интересующийся лишь играми и мангой, а Наруми — фудзёси (яойщица), одинокая поклонница мужской любви. После работы они вместе выпивают, после чего начинают встречаться.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-14513",
+  "name": "Маги: Лабиринт магии",
+  "english": "Magi: The Labyrinth of Magic",
+  "aliases": "Маги: Лабиринт магии magi the labyrinth of magic",
+  "year": 2012,
+  "genres": [
+   "Экшен",
+   "Приключения",
+   "Фэнтези"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 14513,
+  "poster": "https://aniliberty.top/storage/releases/posters/9458/99P0fmINEjMHE2g72KICYphUKsNIo3Wq.jpg",
+  "artTile": 2,
+  "summary": "Эта история о судьбе и о том, как непросто сделать правильный выбор. Мальчик по имени Аладдин мало помнит о себе, разве что странную комнату, в которой он, словно в ловушке, ребёнком провёл много времени... Однако теперь он свободен, у него есть лучший друг, джинн Уго, которого можно призвать с помощью флейты, и огромный неизведанный мир впереди.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-18153",
+  "name": "За гранью",
+  "english": "Kyoukai no Kanata",
+  "aliases": "За гранью По ту сторону границы kyoukai no kanata",
+  "year": 2013,
+  "genres": [
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 18153,
+  "poster": "https://aniliberty.top/storage/releases/posters/8295/ny1H3lWqfUZeOxJuxJ4nATsqqGHfCc4P.jpg",
+  "artTile": 7,
+  "summary": "Мир делится на два лагеря - Ёму, чудовища, причиняющие вред всему живому и Потусторонцы, которые сражаются с ними, защищая этот мир. Акихито Канбара находится между этими мирами, он полукровка: наполовину человек, наполовину Ёму, к тому же, наделённый бессмертием. Кажется, это прекрасно, но если бы всё было так просто.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-32615",
+  "name": "Военная хроника маленькой девочки",
+  "english": "Youjo Senki",
+  "aliases": "Военная хроника маленькой девочки youjo senki",
+  "year": 2017,
+  "genres": [
+   "Фэнтези",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 32615,
+  "poster": "https://aniliberty.top/storage/releases/posters/3570/XLURoujDw6DF17VGCk6Fad0Bca6T2PuP.jpg",
+  "artTile": 2,
+  "summary": "В гуще боя на передовой сражается маленькая светловолосая девочка с голубыми глазами и белоснежной кожей, командующая целой армией. Её имя — Таня Дегуршаф. Но на самом деле она некогда часть элиты топ-менеджмента Японии, управляющий, переродившийся маленькой девочкой после того, как разгневал загадочное «Существо Икс», назвавшееся Богом.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-33487",
+  "name": "Месть Масамунэ!",
+  "english": "Masamune-kun no Revenge",
+  "aliases": "Месть Масамунэ! masamune kun no revenge masamune kun no revenge r",
+  "year": 2017,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 33487,
+  "poster": "https://aniliberty.top/storage/releases/posters/3465/rLLpGT4ITcftihnKrf6BK3hj8yP1Kpm6.jpg",
+  "artTile": 9,
+  "summary": "В детстве Макабэ Масамунэ страдал вдвойне: от лишнего веса и от бесконечных измывательств одной девочки - Адагаки Аки. Решив во что бы то ни стало отомстить ей, Макабэ начал усердно работать над собой. Спустя годы, популярный и привлекательный парень - спортсмен и отличник - переводится в школу Аки.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-41353",
+  "name": "Бог старшей школы",
+  "english": "The God of High School",
+  "aliases": "Царь горы (Бог старшей школы) Бог старшей школы the god of high school",
+  "year": 2020,
+  "genres": [
+   "Экшен",
+   "Комедия",
+   "Приключения",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 41353,
+  "poster": "https://aniliberty.top/storage/releases/posters/8666/Ph1RkDFC8m0DwmuaSNp2reeYlwrVS56b.jpg",
+  "artTile": 10,
+  "summary": "Дабы выявить лучшего бойца среди всех старшеклассников, в Корее объявляют об открытии турнира по боевым искусствам. Мори Джин, такой же как и все старшеклассник, а по совместительству ещё и мастер тхэквондо, вскоре узнает, что за сценой турнира кроется нечто гораздо большее, чем просто битва за место под солнцем.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-48926",
+  "name": "У Коми проблемы с общением",
+  "english": "Komi-san wa, Comyushou desu",
+  "aliases": "У Коми проблемы с общением komi san wa comyushou desu komi san wa comyushou desu 2nd season",
+  "year": 2021,
+  "genres": [
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 48926,
+  "poster": "https://aniliberty.top/storage/releases/posters/9060/Ukcv1GvYMRiCi14O1wnlieXOf5qtmwVf.jpg",
+  "artTile": 4,
+  "summary": "Старшеклассница Коми Шоко испытывает проблемы в общении с людьми. Она отчаянно мечтает завести друзей, но в школе все ошибочно принимают её социофобию за хладнокровие. И когда все остальные ученики держатся от неё подальше, а сама Коми и слова не способна сказать, мечта о дружбе начинала казаться ей недостижимой. Пока не появился он...",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-32867",
+  "name": "Великий из бродячих псов",
+  "english": "Bungou Stray Dogs",
+  "aliases": "Бродячие псы Бродячие псы - литературные гении [ТВ-1 / ТВ-2] bungou stray dogs bungou stray dogs 3rd season bungou stray dogs 4th season bungou stray dogs 5th season",
+  "year": 2016,
+  "genres": [
+   "Экшен",
+   "Комедия",
+   "Детектив"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 32867,
+  "poster": "https://aniliberty.top/storage/releases/posters/2122/ckZDOC9fIJR4ianskeazWoY6G0GPww3K.jpg",
+  "artTile": 10,
+  "summary": "Любите аниме в жанре детективы и сверхъестетсвенное? Нравятся захватывающие сюжетные повороты и харизматичные персонажи? Тогда это аниме обязательно вам понравится. Наш главный герой сирота, лишенный крова и крыши над головой, в страхе перед голодной смертью он приходит к выводу, что единственным для него способом выжить является воровство.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-23289",
+  "name": "Нозаки и его сёдзё-манга",
+  "english": "Gekkan Shoujo Nozaki-kun",
+  "aliases": "Нозаки и его сёдзё-манга gekkan shoujo nozaki kun",
+  "year": 2014,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 23289,
+  "poster": "https://aniliberty.top/storage/releases/posters/7309/AL00mpMtmqWqyUm0dNdgZCzkGpCBYHQP.jpg",
+  "artTile": 13,
+  "summary": "Старшеклассница Сакура страстно влюблена в Нозаки. Как-то раз, набравшись смелости, девушка призналась ему в любви, но он принял её за фанатку и просто дал автограф. Когда Сакура сказала, что хочет быть с ним навсегда, он пригласил её к себе домой. Придя в дом Нозаки, девушка узнаёт, что её возлюбленный — мангака.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-40679",
+  "name": "2.43: Волейбольный клуб старшей школы Сэйин",
+  "english": "2.43: Seiin Koukou Danshi Volley-bu",
+  "aliases": "2.43: Волейбольный клуб старшей школы Сэйин 243 seiin koukou danshi volley bu",
+  "year": 2021,
+  "genres": [
+   "Спорт"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 40679,
+  "poster": "https://aniliberty.top/storage/releases/posters/8851/87oIUsEdECwO3Z2hN6IR1AliTB9GN4qz.jpg",
+  "artTile": 3,
+  "summary": "В средней школе Кимичика Хайджима выступал за сильную волейбольную команду, но после одного инцидента ему пришлось отчислиться. В связи с этим он возвращается в родной город Фукуи, где провёл всё своё детство. Вместе с другом детства Юни Куробой он пытается стать настоящим асом...",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-60593",
+  "name": "Моя геройская академия · Вне закона",
+  "english": "Vigilante: Boku no Hero Academia Illegals",
+  "aliases": "Моя геройская академия: Вне закона vigilante boku no hero academia illegals vigilante boku no hero academia illegals 2nd season",
+  "year": 2025,
+  "genres": [
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 60593,
+  "poster": "https://aniliberty.top/storage/releases/posters/9915/PrBtWXhNxlUXtnh5B78y7BXDtm2YTOZB.jpg",
+  "artTile": 11,
+  "summary": "Чтобы бороться за справедливость, лицензия вовсе не обязательна! Общество суперлюдей уже привыкло к злодеям. Герои, обученные и получившие лицензию на право защищать мирных жителей от суперзлодеев, считаются настоящей элитой. Но, поскольку не каждый может стать героем, есть и те, кто использует свои силы для служения людям вне рамок закона.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-32542",
+  "name": "Да, я Сакамото, и что?",
+  "english": "Sakamoto desu ga?",
+  "aliases": "Да, я Сакамото, и что? sakamoto desu ga",
+  "year": 2016,
+  "genres": [
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 32542,
+  "poster": "https://aniliberty.top/storage/releases/posters/2128/1UenCcLEUXVpinYDlfxoRldheylaV4lG.jpg",
+  "artTile": 0,
+  "summary": "Сакамото – первогодка в старшей школе. Он не просто крутой, а самый крутой! Почти сразу после поступления в школу он стал привлекать к себе всеобщее внимание. Девчонки от него без ума, а большинство парней недолюбливают его. В классе даже есть мальчик, который работает моделью, и даже он сдаёт позиции по популярности Сакамото.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-31952",
+  "name": "С этим клубом точно что-то не так!",
+  "english": "Kono Bijutsubu ni wa Mondai ga Aru!",
+  "aliases": "С этим клубом точно что-то не так! kono bijutsubu ni wa mondai ga aru",
+  "year": 2016,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 31952,
+  "poster": "https://aniliberty.top/storage/releases/posters/2633/QhCc7vZgmAkfdIYG4vtWqVM9o0jB0SNz.jpg",
+  "artTile": 9,
+  "summary": "Эта история берёт начало в совершенно обычной школе - Средней школе Цукумори. И в этой школе существует совершенно обычный художественный клуб. Но члены этого клуба далеко не обычные. Представьте довольно талантливого паренька, захваченного идеей создания идеальной аниме-невесты.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-33255",
+  "name": "Ох, уж этот экстрасенс Сайки Кусуо!",
+  "english": "Saiki Kusuo no Psi Nan",
+  "aliases": "Ох, уж этот экстрасенс Сайки Кусуо! saiki kusuo no psi nan",
+  "year": 2016,
+  "genres": [
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 33255,
+  "poster": "https://aniliberty.top/storage/releases/posters/2624/93ONhKNFCOvTIVcounQrLOPjGDNdOnVU.jpg",
+  "artTile": 0,
+  "summary": "Сюжет рассказывает о Кусуо Сайки — школьнике, обладающем множеством сверхспособностей, снова и снова попадающим в раздражающие его ситуации — и о том, как искусно он их порой избегает.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-18679",
+  "name": "Убей или умри",
+  "english": "Kill la Kill",
+  "aliases": "Kill la Kill Крошить-кромсать kill la kill kroshit kromsat",
+  "year": 2013,
+  "genres": [
+   "Комедия",
+   "Приключения",
+   "Фэнтези"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 18679,
+  "poster": "https://aniliberty.top/storage/releases/posters/823/EzItyjWaEuPZpB0sQiWbq9X3licaE4EO.jpg",
+  "artTile": 7,
+  "summary": "Рюко Матой — девушка, путешествующая вместе с гигантской половиной ножниц. Её цель - найти обладателя второй половины ножниц, человека, убившего её отца, Иссина Матой. Рюко поступает в академию Хоннодзи, что находится в Токийском заливе, в постапокалиптической Японии. Академией правит студенческий совет во главе с его президентом, Сацуки Кирюин.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-41457",
+  "name": "86 — Восемьдесят шесть",
+  "english": "86 EIGHTY-SIX",
+  "aliases": "86 Восемьдесят-шесть 86 86 eighty six",
+  "year": 2021,
+  "genres": [
+   "Драма",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 41457,
+  "poster": "https://aniliberty.top/storage/releases/posters/8964/jwzYc2UPxHXiERLhKpQzBnhtzqJ0BIvw.jpg",
+  "artTile": 4,
+  "summary": "Республика Сан-Магнолия уже давно подвергается нападению со стороны Гиади́йской империи, которая создала серию беспилотных военных машин под названием «Легион». После многих лет кропотливых исследований, Республика, наконец, разработала автономные беспилотники, чтобы отразить атаку врага. Сан-Магнолии удалось превратить одностороннюю борьбу в войну без потерь.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-38680",
+  "name": "Корзинка с фруктами",
+  "english": "Fruits Basket (2019)",
+  "aliases": "Корзинка с фруктами fruits basket 2019 fruits basket 2nd season fruits basket the final",
+  "year": 2019,
+  "genres": [
+   "Фэнтези",
+   "Комедия",
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 38680,
+  "poster": "https://aniliberty.top/storage/releases/posters/8315/8ankzSQ2dB5Squzw6srTVhWKKDJQfdxy.jpg",
+  "artTile": 11,
+  "summary": "С тех пор как старшеклассница Тору Хонда потеряла маму, она живёт одна в палатке. Но выясняется, что земля, на которой стоит её скромное убежище, является частью имения знатного рода Сома! Увидев, насколько хороша девушка в уборке Шигурэ, Сома приглашает старшеклассницу в дом, где ей предстоит жить в окружении парней. Юки Сома её одноклассник.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-40052",
+  "name": "Великий притворщик",
+  "english": "Great Pretender",
+  "aliases": "Великий притворщик great pretender",
+  "year": 2020,
+  "genres": [
+   "Экшен",
+   "Комедия",
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 40052,
+  "poster": "https://aniliberty.top/storage/releases/posters/8654/SrXCedH3XzXS9RSjpYSxvEeAS5k9JuHJ.jpg",
+  "artTile": 14,
+  "summary": "Масато Эдамура, вероятно, величайший мошенник Японии. В Асакусе вместе со своим партнёром Кудо он пытается провести Француза, но сам попадает в ловушку, поскольку тот оказывается Лораном Тьерри — жуликом совершенно иного уровня, да ещё под крылом мафии. Эдамуре остаётся только догадываться, какая судьба его ждёт после вмешательства в грязные делишки Француза.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-40938",
+  "name": "Я побрился. Затем привёл домой старшеклассницу",
+  "english": "Hige wo Soru. Soshite Joshikousei wo Hirou",
+  "aliases": "Я побрился. Затем привёл домой старшеклассницу Старшеклассница hige wo soru soshite joshikousei wo hirou",
+  "year": 2021,
+  "genres": [
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 40938,
+  "poster": "https://aniliberty.top/storage/releases/posters/8958/bR5B6heYIP9znfm38hGuWB2KvSV0iw67.jpg",
+  "artTile": 14,
+  "summary": "Ёшида работает в крупной компании и уже как пять лет тайно влюблён в свою коллегу. С огромным трудом он набрался смелости и пригласил даму на свидание. И она даже согласилась. Вечер казался идеальным, но не тут-то было. Парня жестоко и бесповоротно отшили. Убитый горем парень напился в баре.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-45613",
+  "name": "Моя девушка не только милая",
+  "english": "Kawaii dake ja Nai Shikimori-san",
+  "aliases": "Моя девушка не только милая kawaii dake ja nai shikimori san",
+  "year": 2022,
+  "genres": [
+   "Романтика",
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 45613,
+  "poster": "https://aniliberty.top/storage/releases/posters/9163/wuQHTNs8Mu0seKPT3e1nJTpMuthzH6pq.jpg",
+  "artTile": 11,
+  "summary": "Каждый человек мечтает о хорошей жизни. Все мы надеемся, что нам улыбнётся удача. Однако, по нашему главному герою колесо фортуны просто безжалостно проехалось. Трудности и опасности буквально преследуют его по пятам. Изуми Ю уже смирился с этой участью и ничего хорошего уже не ждал! Но как известно, порой судьба, закрыв дверь, распахивает окно.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-48580",
+  "name": "Мемуары Ванитаса",
+  "english": "Vanitas no Carte",
+  "aliases": "Мемуары Ванитаса Vanitas no Karte vanitas no carte",
+  "year": 2021,
+  "genres": [
+   "Фэнтези"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 48580,
+  "poster": "https://aniliberty.top/storage/releases/posters/9028/O7Q9lu4wYl9P8pLh9xRA3R5M9S3MBQFY.jpg",
+  "artTile": 4,
+  "summary": "Согласно легенде, в ночь голубой луны родился вампир Ва́нитас. Но был изгнан, потому что существа, подобные ему, рождаются лишь тогда, когда ночное светило окрашено кровью. В гневе он создал гримуар \"Книга Ва́нитаса\", чтобы отомстить обидчикам. Молодой вампир Ноэ́, путешествуя в на борту дирижабля, услышал легенду о книге и отправился на ее поиски.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-24439",
+  "name": "Фронт кровавой блокады",
+  "english": "Kekkai Sensen",
+  "aliases": "Фронт кровавой блокады kekkai sensen front krovavoy blokady kek sen 2",
+  "year": 2015,
+  "genres": [
+   "Приключения",
+   "Фэнтези",
+   "Экшен"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 24439,
+  "poster": "https://aniliberty.top/storage/releases/posters/438/hYBiJqyQZGNTKD9liinYuk6mNhwIB9f7.jpg",
+  "artTile": 6,
+  "summary": "Однажды небо над Нью-Йорком задрожало, и в нем появился огромный портал в иные миры и реальности. Город оказался заперт внутри сферы, быстро превратившись в серую зону, где люди живут и работают бок о бок с существами из других измерений.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-31798",
+  "name": "Кизнайвер",
+  "english": "Kiznaiver",
+  "aliases": "Кизнайвер Связанные kiznaiver",
+  "year": 2016,
+  "genres": [
+   "Романтика",
+   "Драма",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 31798,
+  "poster": "https://aniliberty.top/storage/releases/posters/2110/CwxXDSB8BxAndFCAEdxGriVKTMCb7fYk.jpg",
+  "artTile": 14,
+  "summary": "Сюжет аниме от студии Триггер разворачивается на просторах альтернативной Японии, в постепенно вымирающем городе Сугомори. Главный герой, как часто бывает, нелюдимый парнишка, которому однажды посчастливилось стать избранным.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-32093",
+  "name": "Всегда вялый Танака",
+  "english": "Tanaka-kun wa Itsumo Kedaruge",
+  "aliases": "Всегда вялый Танака Сонный Танака-кун tanaka kun wa itsumo kedaruge",
+  "year": 2016,
+  "genres": [
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 32093,
+  "poster": "https://aniliberty.top/storage/releases/posters/2115/vLP9r7Trbc5z3Ciw5pGBspD5Ydd4E5Sc.jpg",
+  "artTile": 3,
+  "summary": "Танака — обычный школьник, который не проявляет интереса ни к учебе, ни к спорту, а на уроках всегда спит. Но у юноши есть друг Оота, который во всем проявляет активность и успеваемость. Несмотря на то, что друзья — полные противоположности, они продолжают дружить. К чему эта дружба приведёт?",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-35557",
+  "name": "Страна самоцветов",
+  "english": "Houseki no Kuni",
+  "aliases": "Страна самоцветов houseki no kuni tv",
+  "year": 2017,
+  "genres": [
+   "Фантастика",
+   "Фэнтези"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 35557,
+  "poster": "https://aniliberty.top/storage/releases/posters/5228/0AkMUVPZpVQUtXJJOfVKqI2jYBvlPoNX.jpg",
+  "artTile": 12,
+  "summary": "Далёкое будущее. В этом мире существует новая форма жизни — драгоценные камни. 28 из них должны сражаться с лунными людьми за свою жизнь, так как они хотят захватить их и превратить в украшения. У каждого камня есть своя роль. Однако, самая юная из них ещё не имеет её, но уже хочет помочь. Но всё изменилось, когда девушке поручили заняться книгой истории самоцветов.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-36882",
+  "name": "Арифурэта: Сильнейший ремесленник в мире",
+  "english": "Arifureta Shokugyou de Sekai Saikyou",
+  "aliases": "Арифурэта: Сильнейший ремесленник в мире Арифурэта: Сильнейший ремесленник в мире arifureta",
+  "year": 2019,
+  "genres": [
+   "Экшен",
+   "Фэнтези",
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 36882,
+  "poster": "https://aniliberty.top/storage/releases/posters/8395/NgIuqrZ1Ab6XURcbnZKYDAYttGAeZLCd.jpg",
+  "artTile": 11,
+  "summary": "Семнадцатилетний Хаджимэ Нагумо среднестатистический отаку. Внезапно, его обычная ночная жизнь в играх и сонная повседневность в школе обрываются, когда вместе с остальными учениками их переносят в мир фэнтези! К ним отнеслись, как к героям, и взложили задачу: «Спасти человечество от вымирания».",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-37965",
+  "name": "Почувствуй ветер",
+  "english": "Kaze ga Tsuyoku Fuiteiru",
+  "aliases": "Почувствуй ветер kaze ga tsuyoku fuiteiru",
+  "year": 2018,
+  "genres": [
+   "Драма",
+   "Спорт"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 37965,
+  "poster": "https://aniliberty.top/storage/releases/posters/7454/EdhLX9Lx2HdiEDKGq9F9GYaj0gt46CZc.jpg",
+  "artTile": 14,
+  "summary": "Аниме, основанное на романе Сион Миуры, поведает об одном из самых масштабных спортивных событий Японии — об Экидэн Хаконэ. Эти слова ничего Вам не говорят? Тогда знайте, Экидэн Хаконэ — это крупнейшая эстафетная марафонская гонка среди мужских студенческих команд университетов только определённого региона.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-39533",
+  "name": "Одарённый",
+  "english": "Given",
+  "aliases": "Одарённый given",
+  "year": 2019,
+  "genres": [
+   "Романтика",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 39533,
+  "poster": "https://aniliberty.top/storage/releases/posters/8430/a2pKNI8zBfmqTgooP3PNPK0b3IOekIRc.jpg",
+  "artTile": 14,
+  "summary": "Ри́цука Уэноя́ма неожиданно утратил интерес к своим хобби: игре на гитаре и баскетболу. Но в один прекрасный день он встречает Мафу́ю Са́то с поломанной гитарой в руке. Пока Ри́цука чинит гитару, Мафу́ю всё больше и больше привязывается к своему новому знакомому, а затем начинает петь... Голос Мафу́ю производит огромное впечатление на Ри́цуку и вдохновляет его.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-42625",
+  "name": "Божества Идатэн в мирные времена",
+  "english": "Heion Sedai no Idaten-tachi",
+  "aliases": "Божества Идатэн в мирные времена heion sedai no idaten tachi",
+  "year": 2021,
+  "genres": [
+   "Экшен",
+   "Фэнтези",
+   "Приключения"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 42625,
+  "poster": "https://aniliberty.top/storage/releases/posters/9023/ZtxHwscdeaOaz23vKDRwQlEuing2Iw2u.jpg",
+  "artTile": 15,
+  "summary": "800 лет назад человечество было порабощено демонами. Мир сотрясали жестокие войны, однако отважные божества Идатэн уничтожили захватчиков и освободили людей от гнёта. Время шло, и все менялось. Боги-воители разучились бороться, а демоны перестали о себе заявлять. Но былая вражда не утихла. Чудовища просто ждут удобного момента, чтобы напасть.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-46095",
+  "name": "Виви: Песнь флюоритового глаза",
+  "english": "Vivy: Fluorite Eye&#039;s Song",
+  "aliases": "Виви: Песнь флюоритового глаза vivy fluorite eye039s song",
+  "year": 2021,
+  "genres": [
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 46095,
+  "poster": "https://aniliberty.top/storage/releases/posters/8977/7AlTUMTTWR8Hrlr9f5JZgz7vskhtJ7l8.jpg",
+  "artTile": 1,
+  "summary": "История начинается в парке развлечений «НиаЛэнд», где «мечты, надежда и наука» успешно сосуществуют как тематический парк, основная идея которого это Искусственный интеллект. В НиаЛэнде был создан первый автоматизированный ИИ человеческого типа. Виви поёт на сцене для посетителей парка каждый день, ведь это её основная «программа».",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-47790",
+  "name": "Лучший в мире убийца, переродившийся в другом мире как аристократ",
+  "english": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru",
+  "aliases": "Лучший в мире убийца, переродившийся в другом мире как аристократ sekai saikou no ansatsusha isekai kizoku ni tensei suru",
+  "year": 2021,
+  "genres": [
+   "Экшен",
+   "Фэнтези"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 47790,
+  "poster": "https://aniliberty.top/storage/releases/posters/9012/cRTwGuJpwKXZRwGGXRmpi6EvJn7bziWR.jpg",
+  "artTile": 4,
+  "summary": "Величайший убийца на Земле умел только выполнять заказы своих работодателей, пока они не решили избавиться от него. Однако богиня предложила убийце сделку: он должен устранить сверхсильного героя, из-за которого наступит конец света, если его не остановить.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-48997",
+  "name": "Фантастический мир с обращённым в красавицу мужчиной и…",
+  "english": "Fantasy Bishoujo Juniku Ojisan to",
+  "aliases": "Фантастический мир с обращённым в красавицу мужчиной и… fantasy bishoujo juniku ojisan to",
+  "year": 2022,
+  "genres": [
+   "Фэнтези",
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 48997,
+  "poster": "https://aniliberty.top/storage/releases/posters/9128/S9kitjxptKHBkdqtAs9WpUGTQJinJPOO.jpg",
+  "artTile": 8,
+  "summary": "Скучный офисный работник и его друг-красавчик как-то раз выпили после посещения вечеринки знакомств, где первый безуспешно пытался найти себе пару. В пьяном угаре 32-летний мужик, разочаровавшийся в жизни и девушках, мечтает о том, как бы стать непревзойденной красавицей. В этот момент Небесная канцелярия решает подшутить, и двое друзей попадают в другой мир.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-50273",
+  "name": "Игра друзей",
+  "english": "Tomodachi Game",
+  "aliases": "Игра друзей tomodachi game",
+  "year": 2022,
+  "genres": [
+   "Детектив",
+   "Драма"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 50273,
+  "poster": "https://aniliberty.top/storage/releases/posters/9177/5b9HfjdGTtUkhE1dqVlDWsXJf5xSkQPy.jpg",
+  "artTile": 9,
+  "summary": "Ученик старшей школы Ю́ичи Катаги́ри ценит дружбу превыше всего. Ведь у него есть четыре лучших друга: два парня и две девушки. Узы ребят кажутся нерушимыми, но всё меняется, когда они попадают в руки похитителей. Выясняется, что кто-то из них задолжал крупную сумму, и чтобы покрыть этот долг, школьникам предлагают принять участие в некой «Игре друзей».",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-50739",
+  "name": "Ангел по соседству меня ужасно балует",
+  "english": "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken",
+  "aliases": "Ангел по соседству меня ужасно балует Ангел по соседству меня балует otonari no tenshi sama ni itsunomanika dame ningen ni sareteita ken",
+  "year": 2023,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 50739,
+  "poster": "https://aniliberty.top/storage/releases/posters/9334/hWI3OuJlGyes6Q9DvQUlDRiqDMLDOrNK.jpg",
+  "artTile": 6,
+  "summary": "\"Судьбоносная встреча\" — именно так называют то, что случилось с ними под проливным дождём. Спортсменка, отличница и просто красавица. Она так хороша во всём, что одноклассники прозвали её ангелом. Хлюпик, неряха и тихоня. Он так неопытен во всём, что даже сам это открыто признаёт.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-51417",
+  "name": "Привлекая поцелуй",
+  "english": "Engage Kiss",
+  "aliases": "Привлекая поцелуй engage kiss",
+  "year": 2022,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 51417,
+  "poster": "https://aniliberty.top/storage/releases/posters/9224/egs3THyAbm9Mi9su3Dhs40324sFbk6yr.jpg",
+  "artTile": 8,
+  "summary": "На искусственном городе-острове в Тихом океане, созданном вне юрисдикции какой-либо страны, ведётся извлечение нового энергетического ресурса — оргóниума. Его добыча привлекает демонов, которые нападают на город, а частным военным компаниям поручено разбираться с этими инцидентами.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-52093",
+  "name": "Триган: Ураган",
+  "english": "Trigun Stampede",
+  "aliases": "Триган: Ураган Триган: Бегство trigun stampede",
+  "year": 2023,
+  "genres": [
+   "Экшен",
+   "Приключения",
+   "Фантастика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 52093,
+  "poster": "https://aniliberty.top/storage/releases/posters/9355/13ZG3GrCoq0j2zEBz5XWd2xBoE3Aqgun.jpg",
+  "artTile": 11,
+  "summary": "Вэш Ураган — стрелок, за чью голову назначена награда в 60 миллиардов двойных долларов. Едва ли кто-либо не слышал его имя на планете песков. Вэш — человек-катастрофа. Куда бы он ни приехал, грядут разрушения. Так, однажды с его появлением канул в небытие целый город, Июль.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-52578",
+  "name": "Опасность в моём сердце",
+  "english": "Boku no Kokoro no Yabai Yatsu",
+  "aliases": "Опасность в моём сердце boku no kokoro no yabai yatsu",
+  "year": 2023,
+  "genres": [
+   "Комедия",
+   "Романтика"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 52578,
+  "poster": "https://aniliberty.top/storage/releases/posters/9426/pjxbQ547YtB4JZw6EiNJKdUFwpdRNiOM.jpg",
+  "artTile": 2,
+  "summary": "Кётаро Ичикава — озлобленный и необщительный ученик, который фантазирует об убийстве своих популярных одноклассников. И не просто фантазирует: он даже читает энциклопедию по убийствам и изучает анатомию человека, чтобы воплотить свои извращённые мысли в реальность.",
+  "providers": [],
+  "added": true
+ },
+ {
+  "id": "ani-52990",
+  "name": "История знакомства опытной тебя и неопытного меня",
+  "english": "Keikenzumi na Kimi to, Keiken Zero na Ore ga, Otsukiai suru Hanashi",
+  "aliases": "История знакомства опытной тебя и неопытного меня keikenzumi na kimi to keiken zero na ore ga otsukiai suru hanashi",
+  "year": 2023,
+  "genres": [
+   "Романтика",
+   "Комедия"
+  ],
+  "format": "Сериал",
+  "section": "popular",
+  "mal": 52990,
+  "poster": "https://aniliberty.top/storage/releases/posters/9543/5Ycou3yeeGHX6vfJvaPdozerpcWn7S9B.jpg",
+  "artTile": 7,
+  "summary": "Рюуто Кашима — ничем не примечательный угрюмый старшеклассник. Из-за дурацкого спора он был вынужден предложить встречаться Руне Ширакаве — самой популярной девушке в школе. Но вместо того, чтобы получить вполне ожидаемый отказ, он услышал: \"Я всё равно сейчас свободна, так почему бы и нет\".",
+  "providers": [],
+  "added": true
+ }
+]);
 const highlights = [{"titleId":"sakamoto-2"},{"titleId":"one-piece-remake"},{"titleId":"dandadan-3"},{"titleId":"frieren-3"},{"titleId":"witch-watch-2"},{"titleId":"black-clover-2"},{"titleId":"apothecary-3"}];
 const snapshotDate = "2026-12-12";
 
 // Verified releases and player sources by AnimeWoz catalog ID.
 const catalogPlayback = {
-  "aoashi-2": [{"alias":"aoashi-season-2","name":"Аой Ашито 2"}],
-  "frieren": [{"alias":"sousou-no-frieren","name":"Сезон 1","kodik":"54001/4430312186765754f248dc8c4f8c9313","kodikCount":28},{"alias":"sousou-no-frieren-2nd-season","name":"Сезон 2","kodik":"72943/688835af9d09fc28653a7e99f485cca1","kodikCount":10}],
-  "apothecary": [{"name":"Сезон 1","kodik":"78383/5b1af6dac27f3addd091abd80df07b5a","kodikCount":24}],
-  "spy-family": [{"alias":"spy-x-family","name":"Сезон 1 · часть 1","kodik":"59374/b3e536f5a629e3dc456469b55c428e65","kodikCount":12},{"alias":"spy-x-family-2nd-cour","name":"Сезон 1 · часть 2"},{"alias":"spy-x-family-season-2","name":"Сезон 2"},{"alias":"spy-x-family-season-3","name":"Сезон 3"}],
-  "dandadan": [{"alias":"dandadan","name":"Дандадан","kodik":"62085/a3d1393bb8392002e1ea91fb66d74393","kodikCount":12}],
-  "kaiju": [{"alias":"kaijuu-8-gou","name":"Сезон 1"},{"alias":"kaijuu-8-gou-2nd-season","name":"Сезон 2"}],
-  "blue-lock": [{"name":"Сезон 1","kodik":"46244/c8c760744327e1aa00206e91c53ebe02","kodikCount":24}],
-  "chainsaw": [{"name":"Сезон 1","kodik":"46303/c9379f2229d672a0e88298775712e358","kodikCount":12}],
-  "mob": [{"alias":"mob-psycho-100","name":"Сезон 1"},{"alias":"mob-psycho-100-2","name":"Сезон 2"},{"alias":"mob-psycho-100-iii","name":"Сезон 3"}],
-  "gundam": [{"alias":"mobile-suit-gundam-suisei-no-majo","name":"Мобильный воин Гандам: Ведьма с Меркурия"}],
-  "one-piece": [{"alias":"one-piece","name":"Ван-Пис"}],
-  "naruto-shippuden": [{"alias":"naruto-shippuuden-naruto-uragannye-khroniki","name":"Наруто Ураганные хроники"}],
-  "bleach": [{"alias":"bleach","name":"Блич"}],
-  "death-note": [{"name":"Сезон 1","kodik":"7963/c916cb3061f744693ec4ccabe009bdd0","kodikCount":37,"kodikVoice":"Мега-Аниме"}],
-  "aot": [{"name":"Сезон 1","kodik":"495/2ba6d264a85e940d04d71f78a2f27a7a","kodikCount":25},{"name":"Сезон 2","kodik":"3518/16f9da79c770e40175cf2b48aad60cbe","kodikCount":12},{"name":"Сезон 3 · часть 1","kodik":"11771/7e16622516c64641e5e0988a0439d909","kodikCount":12}],
-  "fmab": [{"alias":"fullmetal-alchemist-brotherhood","name":"Стальной алхимик: Братство"}],
-  "hunter": [{"alias":"hunter-x-hunter","name":"Хантер х Хантер"}],
-  "cowboy": [{"alias":"cowboy-bebop","name":"Ковбой Бибоп"}],
-  "ghost": [{"alias":"koukaku-kidoutai","name":"Фильм","film":true}],
-  "code-geass": [{"alias":"codegeass1","name":"Код Гиасс: Восстание Лелуша R1 — новый дубляж"}],
-  "steins": [{"alias":"steinsgate","name":"Врата Штейна"}],
-  "kenshin": [{"alias":"rurouni-kenshin-meiji-kenkaku-romantan","name":"Бродяга Кэншин"}],
-  "trigun": [{"alias":"trigun","name":"Триган"}],
-  "haikyu": [{"alias":"haikyuu","name":"Волейбол!!"}],
-  "your-name": [{"alias":"kimi-no-na-wa-tvoye-imya","name":"Фильм","film":true}],
-  "jjk": [{"name":"Сезон 1","kodik":"29602/0b8ef757e0bf12bc2660f06c698ef4c9","kodikCount":24},{"alias":"jujutsu-kaisen-season-2","name":"Магическая битва 2"},{"alias":"jujutsu-kaisen-shimetsu-kaiyuu-zenpen","name":"Магическая битва 3"}],
-  "demon-slayer": [{"name":"Сезон 1","kodik":"16245/18e7db02606529e85b789048229456ca","kodikCount":26},{"alias":"kimetsu-no-yaiba-mugen-ressha-hen-tv","name":"Поезд «Бесконечный»"},{"alias":"kimetsu-no-yaiba-yuukaku-hen","name":"Квартал красных фонарей"},{"alias":"kimetsu-no-yaiba-katanakaji-no-sato-hen","name":"Деревня кузнецов"},{"alias":"kimetsu-no-yaiba-hashira-geiko-hen","name":"Тренировка столпов"}],
-  "solo-leveling": [{"name":"Сезон 1","kodik":"56409/d2566bdf9c1f487cc5ac9774ca1acbfb","kodikCount":12},{"alias":"ore-dake-level-up-na-ken-season-2-arise-from-the-shadow","name":"Поднятие уровня в одиночку 2: Восстаньте из тени"}],
-  "mha": [{"alias":"boku-no-hero-academia","name":"Сезон 1"},{"alias":"boku-no-hero-academia-2","name":"Сезон 2"},{"alias":"boku-no-hero-academia-3","name":"Сезон 3"},{"alias":"boku-no-hero-academia-4th-season","name":"Сезон 4"},{"alias":"boku-no-hero-academia-5th-season","name":"Сезон 5"}],
-  "vinland": [{"alias":"vinland-saga","name":"Сага о Винланде"}],
-  "sakamoto": [{"alias":"sakamoto-days","name":"Дни Сакамото"}],
-  "dungeon": [{"alias":"dungeon-meshi","name":"Подземелье вкусностей"}],
-  "oshi": [{"alias":"oshi-no-ko","name":"Звёздное дитя"}],
-  "blue-box": [{"alias":"ao-no-hako","name":"Голубая шкатулка"}],
-  "wind-breaker": [{"alias":"wind-breaker","name":"Ветролом"}],
-  "shangri-la": [{"alias":"shangri-la-frontier","name":"Сезон 1"},{"alias":"shangri-la-frontier-kusoge-hunter-kamige-ni-idoman-to-su-2nd-season","name":"Сезон 2"}],
-  "mashle": [{"alias":"mashle","name":"МЭШЛ: Магия и мускулы"}],
-  "orb": [{"alias":"chi-chikyuu-no-undou-ni-tsuite","name":"О движении Земли"}],
-  "tengoku": [{"alias":"tengoku-daimakyou","name":"Великая небесная стена"}],
-  "golden-kamuy": [{"alias":"golden-kamuy","name":"Золотое божество"}],
-  "mob2": [{"alias":"mob-psycho-100-2","name":"Моб Психо 100 2"}],
-  "kaguya": [{"alias":"kaguya-sama-wa-kokurasetai-tensai-tachi-no-renai-zunousen","name":"Сезон 1"},{"alias":"kaguya-sama-wa-kokurasetai-tensai-tachi-no-renai-zunousen-2nd-season","name":"Сезон 2"},{"alias":"kaguya-sama-wa-kokurasetai-ultra-romantic","name":"Сезон 3"}]
+ "aoashi-2": [
+  {
+   "alias": "aoashi-season-2",
+   "name": "Аой Ашито 2"
+  }
+ ],
+ "frieren": [
+  {
+   "alias": "sousou-no-frieren",
+   "name": "Сезон 1",
+   "kodik": "54001/4430312186765754f248dc8c4f8c9313",
+   "kodikCount": 28
+  },
+  {
+   "alias": "sousou-no-frieren-2nd-season",
+   "name": "Сезон 2",
+   "kodik": "72943/688835af9d09fc28653a7e99f485cca1",
+   "kodikCount": 10
+  }
+ ],
+ "apothecary": [
+  {
+   "name": "Сезон 1",
+   "kodik": "78383/5b1af6dac27f3addd091abd80df07b5a",
+   "kodikCount": 24
+  }
+ ],
+ "spy-family": [
+  {
+   "alias": "spy-x-family",
+   "name": "Сезон 1 · часть 1",
+   "kodik": "59374/b3e536f5a629e3dc456469b55c428e65",
+   "kodikCount": 12
+  },
+  {
+   "alias": "spy-x-family-2nd-cour",
+   "name": "Сезон 1 · часть 2"
+  },
+  {
+   "alias": "spy-x-family-season-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "spy-x-family-season-3",
+   "name": "Сезон 3"
+  }
+ ],
+ "dandadan": [
+  {
+   "alias": "dandadan",
+   "name": "Дандадан",
+   "kodik": "62085/a3d1393bb8392002e1ea91fb66d74393",
+   "kodikCount": 12
+  }
+ ],
+ "kaiju": [
+  {
+   "alias": "kaijuu-8-gou",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "kaijuu-8-gou-2nd-season",
+   "name": "Сезон 2"
+  }
+ ],
+ "blue-lock": [
+  {
+   "name": "Сезон 1",
+   "kodik": "46244/c8c760744327e1aa00206e91c53ebe02",
+   "kodikCount": 24
+  }
+ ],
+ "chainsaw": [
+  {
+   "name": "Сезон 1",
+   "kodik": "46303/c9379f2229d672a0e88298775712e358",
+   "kodikCount": 12
+  }
+ ],
+ "mob": [
+  {
+   "alias": "mob-psycho-100",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "mob-psycho-100-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "mob-psycho-100-iii",
+   "name": "Сезон 3"
+  }
+ ],
+ "gundam": [
+  {
+   "alias": "mobile-suit-gundam-suisei-no-majo",
+   "name": "Мобильный воин Гандам: Ведьма с Меркурия"
+  },
+  {
+   "alias": "kidou-senshi-gundam-suisei-no-majo-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "one-piece": [
+  {
+   "alias": "one-piece",
+   "name": "Ван-Пис"
+  }
+ ],
+ "naruto-shippuden": [
+  {
+   "alias": "naruto-shippuuden-naruto-uragannye-khroniki",
+   "name": "Наруто Ураганные хроники"
+  }
+ ],
+ "bleach": [
+  {
+   "alias": "bleach",
+   "name": "Блич"
+  }
+ ],
+ "death-note": [
+  {
+   "name": "Сезон 1",
+   "kodik": "7963/c916cb3061f744693ec4ccabe009bdd0",
+   "kodikCount": 37,
+   "kodikVoice": "Мега-Аниме"
+  }
+ ],
+ "aot": [
+  {
+   "name": "Сезон 1",
+   "kodik": "495/2ba6d264a85e940d04d71f78a2f27a7a",
+   "kodikCount": 25
+  },
+  {
+   "name": "Сезон 2",
+   "kodik": "3518/16f9da79c770e40175cf2b48aad60cbe",
+   "kodikCount": 12
+  },
+  {
+   "name": "Сезон 3 · часть 1",
+   "kodik": "11771/7e16622516c64641e5e0988a0439d909",
+   "kodikCount": 12
+  }
+ ],
+ "fmab": [
+  {
+   "alias": "fullmetal-alchemist-brotherhood",
+   "name": "Стальной алхимик: Братство"
+  }
+ ],
+ "hunter": [
+  {
+   "alias": "hunter-x-hunter",
+   "name": "Хантер х Хантер"
+  }
+ ],
+ "cowboy": [
+  {
+   "alias": "cowboy-bebop",
+   "name": "Ковбой Бибоп"
+  }
+ ],
+ "ghost": [
+  {
+   "alias": "koukaku-kidoutai",
+   "name": "Фильм",
+   "film": true
+  }
+ ],
+ "code-geass": [
+  {
+   "alias": "codegeass1",
+   "name": "Код Гиасс: Восстание Лелуша R1 — новый дубляж"
+  },
+  {
+   "alias": "codegeass-r2",
+   "name": "Сезон 2 · R2"
+  }
+ ],
+ "steins": [
+  {
+   "alias": "steinsgate",
+   "name": "Врата Штейна"
+  },
+  {
+   "alias": "steins-gate-zero",
+   "name": "Врата Штейна 0"
+  }
+ ],
+ "kenshin": [
+  {
+   "alias": "rurouni-kenshin-meiji-kenkaku-romantan",
+   "name": "Бродяга Кэншин"
+  },
+  {
+   "alias": "rurouni-kenshin-meiji-kenkaku-romantan-kyoto-douran",
+   "name": "Беспорядки в Киото"
+  }
+ ],
+ "trigun": [
+  {
+   "alias": "trigun",
+   "name": "Триган"
+  }
+ ],
+ "haikyu": [
+  {
+   "alias": "haikyuu",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "haikyuu-second-season",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "haikyuu-karasuno-koukou-vs-shiratorizawa-gakuen-koukou",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "haikyuu-riku-vs-kuu",
+   "name": "OVA · Земля против воздуха"
+  },
+  {
+   "alias": "haikyuu-to-the-top",
+   "name": "Сезон 4 · К вершине"
+  },
+  {
+   "alias": "haikyuu-movie-gomisuteba-no-kessen",
+   "name": "Фильм · Решающая игра на свалке",
+   "film": true
+  }
+ ],
+ "your-name": [
+  {
+   "alias": "kimi-no-na-wa-tvoye-imya",
+   "name": "Фильм",
+   "film": true
+  }
+ ],
+ "jjk": [
+  {
+   "name": "Сезон 1",
+   "kodik": "29602/0b8ef757e0bf12bc2660f06c698ef4c9",
+   "kodikCount": 24
+  },
+  {
+   "alias": "jujutsu-kaisen-season-2",
+   "name": "Магическая битва 2"
+  },
+  {
+   "alias": "jujutsu-kaisen-shimetsu-kaiyuu-zenpen",
+   "name": "Магическая битва 3"
+  },
+  {
+   "alias": "jujutsu-kaisen-0-movie",
+   "name": "Фильм · Магическая битва 0",
+   "film": true
+  }
+ ],
+ "demon-slayer": [
+  {
+   "name": "Сезон 1",
+   "kodik": "16245/18e7db02606529e85b789048229456ca",
+   "kodikCount": 26
+  },
+  {
+   "alias": "kimetsu-no-yaiba-mugen-ressha-hen-tv",
+   "name": "Поезд «Бесконечный»"
+  },
+  {
+   "alias": "kimetsu-no-yaiba-yuukaku-hen",
+   "name": "Квартал красных фонарей"
+  },
+  {
+   "alias": "kimetsu-no-yaiba-katanakaji-no-sato-hen",
+   "name": "Деревня кузнецов"
+  },
+  {
+   "alias": "kimetsu-no-yaiba-hashira-geiko-hen",
+   "name": "Тренировка столпов"
+  }
+ ],
+ "solo-leveling": [
+  {
+   "name": "Сезон 1",
+   "kodik": "56409/d2566bdf9c1f487cc5ac9774ca1acbfb",
+   "kodikCount": 12
+  },
+  {
+   "alias": "ore-dake-level-up-na-ken-season-2-arise-from-the-shadow",
+   "name": "Поднятие уровня в одиночку 2: Восстаньте из тени"
+  }
+ ],
+ "mha": [
+  {
+   "alias": "boku-no-hero-academia",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "boku-no-hero-academia-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "boku-no-hero-academia-3",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "boku-no-hero-academia-4th-season",
+   "name": "Сезон 4"
+  },
+  {
+   "alias": "boku-no-hero-academia-5th-season",
+   "name": "Сезон 5"
+  },
+  {
+   "alias": "boku-no-hero-academia-6th-season",
+   "name": "Сезон 6"
+  },
+  {
+   "alias": "boku-no-hero-academia-7th-season",
+   "name": "Сезон 7"
+  },
+  {
+   "alias": "boku-no-hero-academia-final-season",
+   "name": "Сезон 8 · Финал"
+  }
+ ],
+ "vinland": [
+  {
+   "alias": "vinland-saga",
+   "name": "Сага о Винланде"
+  },
+  {
+   "alias": "vinland-saga-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "sakamoto": [
+  {
+   "alias": "sakamoto-days",
+   "name": "Сезон 1 · Часть 1"
+  },
+  {
+   "alias": "sakamoto-days-part-2",
+   "name": "Сезон 1 · Часть 2"
+  }
+ ],
+ "dungeon": [
+  {
+   "alias": "dungeon-meshi",
+   "name": "Подземелье вкусностей"
+  }
+ ],
+ "oshi": [
+  {
+   "alias": "oshi-no-ko",
+   "name": "Звёздное дитя"
+  },
+  {
+   "alias": "oshi-no-ko-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "oshi-no-ko-3rd-season",
+   "name": "Сезон 3"
+  }
+ ],
+ "blue-box": [
+  {
+   "alias": "ao-no-hako",
+   "name": "Голубая шкатулка"
+  }
+ ],
+ "wind-breaker": [
+  {
+   "alias": "wind-breaker",
+   "name": "Ветролом"
+  },
+  {
+   "alias": "wind-breaker-season-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "shangri-la": [
+  {
+   "alias": "shangri-la-frontier",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "shangri-la-frontier-kusoge-hunter-kamige-ni-idoman-to-su-2nd-season",
+   "name": "Сезон 2"
+  }
+ ],
+ "mashle": [
+  {
+   "alias": "mashle",
+   "name": "МЭШЛ: Магия и мускулы"
+  },
+  {
+   "alias": "mashle-2nd-season",
+   "name": "Сезон 2"
+  }
+ ],
+ "orb": [
+  {
+   "alias": "chi-chikyuu-no-undou-ni-tsuite",
+   "name": "О движении Земли"
+  }
+ ],
+ "tengoku": [
+  {
+   "alias": "tengoku-daimakyou",
+   "name": "Великая небесная стена"
+  }
+ ],
+ "golden-kamuy": [
+  {
+   "alias": "golden-kamuy",
+   "name": "Золотое божество"
+  },
+  {
+   "alias": "golden-kamuy-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "golden-kamuy-3",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "golden-kamuy-4th-season",
+   "name": "Сезон 4"
+  },
+  {
+   "alias": "golden-kamuy-saishuushou",
+   "name": "Финал"
+  }
+ ],
+ "mob2": [
+  {
+   "alias": "mob-psycho-100-2",
+   "name": "Моб Психо 100 2"
+  }
+ ],
+ "kaguya": [
+  {
+   "alias": "kaguya-sama-wa-kokurasetai-tensai-tachi-no-renai-zunousen",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "kaguya-sama-wa-kokurasetai-tensai-tachi-no-renai-zunousen-2nd-season",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "kaguya-sama-wa-kokurasetai-ultra-romantic",
+   "name": "Сезон 3"
+  }
+ ],
+ "cyberpunk": [
+  {
+   "alias": "cyberpunk-edgerunners",
+   "name": "Сезон 1"
+  }
+ ],
+ "bocchi": [
+  {
+   "alias": "bocchi-the-rock",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-11757": [
+  {
+   "alias": "sword-art-online-i",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "sword-art-online-ii",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "sword-art-online-alicization",
+   "name": "Алисизация"
+  },
+  {
+   "alias": "sword-art-online-alicization---war-of-underworld-part-2",
+   "name": "Война в Подмирье · Финал"
+  },
+  {
+   "alias": "sword-art-online-progressive-movie-kuraki-yuuyami-no-scherzo",
+   "name": "Фильм · Прогрессив",
+   "film": true
+  }
+ ],
+ "ani-22319": [
+  {
+   "alias": "tokyo-ghoul",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "tokyo-ghoul-a",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "tokyo-ghoul-re",
+   "name": "Перерождение"
+  }
+ ],
+ "ani-31043": [
+  {
+   "alias": "boku-dake-ga-inai-machi",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-23273": [
+  {
+   "alias": "shigatsu-wa-kimi-no-uso",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-37779": [
+  {
+   "alias": "yakusoku-no-neverland",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "yakusoku-no-neverland-2nd-season",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-6547": [
+  {
+   "alias": "angel-beats-angelskie-ritmy",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-20507": [
+  {
+   "alias": "noragami-bezdomnyy-bog",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "noragami-aragoto",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-10620": [
+  {
+   "alias": "mirai-nikki",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-37450": [
+  {
+   "alias": "seishun-buta-yarou-wa-bunny-girl-senpai-no-yume-wo-minai",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "seishun-buta-yaro-wa-yumemiru-shoujo-no-yume-wo-minai",
+   "name": "Фильм · Девушка из снов",
+   "film": true
+  }
+ ],
+ "ani-14719": [
+  {
+   "alias": "jojo-no-kimyou-na-bouken-tv",
+   "name": "Части 1–2"
+  },
+  {
+   "alias": "jojo-no-kimyou-na-bouken-part-3-stardust-crusaders",
+   "name": "Часть 3 · Крестоносцы"
+  },
+  {
+   "alias": "jojo-no-kimyou-na-bouken-ougon-no-kaze",
+   "name": "Часть 5 · Золотой ветер"
+  },
+  {
+   "alias": "jojo-no-kimyou-na-bouken-part-6-stone-ocean",
+   "name": "Часть 6 · Каменный океан"
+  }
+ ],
+ "ani-38691": [
+  {
+   "alias": "dr-stone",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "dr-stone-stone-wars",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "dr-stone-ryuusui",
+   "name": "Спецвыпуск · Рюсуй",
+   "film": true
+  },
+  {
+   "alias": "dr-stone-3rd-season",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "dr-stone-science-future",
+   "name": "Сезон 4 · Часть 1"
+  },
+  {
+   "alias": "dr-stone-science-future-part-2",
+   "name": "Сезон 4 · Часть 2"
+  },
+  {
+   "alias": "dr-stone-science-future-part-3",
+   "name": "Сезон 4 · Часть 3"
+  }
+ ],
+ "ani-35849": [
+  {
+   "alias": "darling-in-the-franxx",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-33352": [
+  {
+   "alias": "violet-evergarden",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "violet-evergarden-movie",
+   "name": "Фильм · Вечность и призрак пера",
+   "film": true
+  }
+ ],
+ "ani-35790": [
+  {
+   "alias": "tate-no-yuusha-no-nariagari",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "tate-no-yuusha-no-nariagari-season-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "tate-no-yuusha-no-nariagari-season-3",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "tate-no-yuusha-no-nariagari-season-4",
+   "name": "Сезон 4"
+  }
+ ],
+ "ani-29803": [
+  {
+   "alias": "overlord-povelitel",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "overlord-ii",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "overlord-iii",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "overlord-iv",
+   "name": "Сезон 4"
+  }
+ ],
+ "ani-42897": [
+  {
+   "alias": "horimiya",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "horimiya-piece",
+   "name": "Кусочек"
+  }
+ ],
+ "ani-28171": [
+  {
+   "alias": "shokugeki-no-souma-povar-boets-soma-v-poiskakh-bozhestvennogo-retsepta",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "shokugeki-no-souma-ni-no-sara",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "shokugeki-no-souma-san-no-sara",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "shokugeki-no-souma-shin-no-sara",
+   "name": "Сезон 5"
+  },
+  {
+   "alias": "shokugeki-no-souma-gou-no-sara",
+   "name": "Сезон 6"
+  }
+ ],
+ "ani-28121": [
+  {
+   "alias": "dungeon-ni-deai-wo-motomeru-no-wa-machigatteiru-darou-ka-mozhet-ya-vstrechu-tebya-v-podzemele",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "dungeon-ni-deai-wo-motomeru-no-wa-machigatteiru-no-darou-ka-ii",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "dungeon-ni-deai-wo-motomeru-no-wa-machigatteiru-no-darou-ka-iii",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-34933": [
+  {
+   "alias": "kakegurui",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "kakegurui-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-15809": [
+  {
+   "alias": "hataraku-maou-sama-revoiced",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "hataraku-maou-sama-2nd-season",
+   "name": "Сезон 2 · Часть 1"
+  },
+  {
+   "alias": "hataraku-maou-sama-2nd-season-part-2",
+   "name": "Сезон 2 · Часть 2"
+  }
+ ],
+ "ani-35507": [
+  {
+   "alias": "youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "youkoso-jitsuryoku-shijou-shugi-no-kyoushitsu-e-3rd-season",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-14813": [
+  {
+   "alias": "yahari-ore-no-seishun-love-comedy-wa-machigatteiru",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "yahari-ore-no-seishun-love-comedy-wa-machigatteiru-zoku-kak-i-ozhidalos-moya-shkolnaya-romanticheska",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "oregairu-3",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-3588": [
+  {
+   "alias": "soul-eater",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-48736": [
+  {
+   "alias": "sono-bisque-doll-wa-koi-wo-suru",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "sono-bisque-doll-wa-koi-wo-suru-season-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-14741": [
+  {
+   "alias": "chuunibyou-demo-koi-ga-shitai-chudachestva-lyubvi-ne-pomekha-tv1",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "chuunibyou-demo-koi-ga-shitai-ren-chudachestva-lyubvi-ne-pomekha-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-13601": [
+  {
+   "alias": "psycho-pass-1",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "psycho-pass-2-psikho-pasport-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "psycho-pass-3",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-9756": [
+  {
+   "alias": "mahou-shoujo-madoka-magica",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-33206": [
+  {
+   "alias": "kobayashi-san-chi-no-maid-dragon",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "kobayashi-san-chi-no-maid-dragon-s",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-42249": [
+  {
+   "alias": "tokyo-revengers",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "tokyo-revengers-seiya-kessen-hen",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "tokyo-revengers-tenjiku-hen",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-26243": [
+  {
+   "alias": "owari-no-seraph-posledniy-serafim",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "owari-no-seraph-nagoya-kessen-hen",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-5081": [
+  {
+   "alias": "bakemonogatari",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-13759": [
+  {
+   "alias": "sakurasou-no-pet-na-kanojo",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-37349": [
+  {
+   "alias": "goblin-slayer",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "goblin-slayer-ii",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-37520": [
+  {
+   "alias": "dororo",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-38101": [
+  {
+   "alias": "gotoubun-no-hanayome",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "go-toubun-no-hanayome-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-40839": [
+  {
+   "alias": "kanojo-okarishimasu",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "kanojo-okarishimasu-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "kanojo-okarishimasu-3rd-season",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-18897": [
+  {
+   "alias": "nisekoi-pritvornaya-lyubov",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-12189": [
+  {
+   "alias": "hyouka-khyeka",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-6746": [
+  {
+   "alias": "durarara",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-36098": [
+  {
+   "alias": "kimi-no-suizou-wo-tabetai",
+   "name": "Фильм",
+   "film": true
+  }
+ ],
+ "ani-23283": [
+  {
+   "alias": "zankyou-no-terror-tokiyskiy-terror",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-10793": [
+  {
+   "alias": "guilty-crown",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-4898": [
+  {
+   "alias": "kuroshitsuji",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-30015": [
+  {
+   "alias": "relife",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-20785": [
+  {
+   "alias": "mahouka-koukou-no-rettousei",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "mahouka-koukou-no-rettousei-raihousha-hen",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "mahouka-koukou-no-rettousei-3rd-season",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-5680": [
+  {
+   "alias": "k-on-keyon",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-17265": [
+  {
+   "alias": "log-horizon",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "log-horizon-2-log-gorizont-2",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "log-horizon-entaku-houkai",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-30296": [
+  {
+   "alias": "rakudai-kishi-no-cavalry",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-39195": [
+  {
+   "alias": "beastars",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "beastars-2nd-season",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-35968": [
+  {
+   "alias": "wotaku-ni-koi-wa-muzukashii",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-14513": [
+  {
+   "alias": "magi-the-labyrinth-of-magic",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-18153": [
+  {
+   "alias": "kyoukai-no-kanata",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-32615": [
+  {
+   "alias": "youjo-senki",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-33487": [
+  {
+   "alias": "masamune-kun-no-revenge",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "masamune-kun-no-revenge-r",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-41353": [
+  {
+   "alias": "the-god-of-high-school",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-48926": [
+  {
+   "alias": "komi-san-wa-comyushou-desu",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "komi-san-wa-comyushou-desu-2nd-season",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-32867": [
+  {
+   "alias": "bungou-stray-dogs",
+   "name": "Сезоны 1–2"
+  },
+  {
+   "alias": "bungou-stray-dogs-3rd-season",
+   "name": "Сезон 3"
+  },
+  {
+   "alias": "bungou-stray-dogs-4th-season",
+   "name": "Сезон 4"
+  },
+  {
+   "alias": "bungou-stray-dogs-5th-season",
+   "name": "Сезон 5"
+  }
+ ],
+ "ani-23289": [
+  {
+   "alias": "gekkan-shoujo-nozaki-kun",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-40679": [
+  {
+   "alias": "243-seiin-koukou-danshi-volley-bu",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-60593": [
+  {
+   "alias": "vigilante-boku-no-hero-academia-illegals",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "vigilante-boku-no-hero-academia-illegals-2nd-season",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-32542": [
+  {
+   "alias": "sakamoto-desu-ga",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-31952": [
+  {
+   "alias": "kono-bijutsubu-ni-wa-mondai-ga-aru",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-33255": [
+  {
+   "alias": "saiki-kusuo-no-psi-nan",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-18679": [
+  {
+   "alias": "kill-la-kill-kroshit-kromsat",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-41457": [
+  {
+   "alias": "86-eighty-six",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-38680": [
+  {
+   "alias": "fruits-basket-2019",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "fruits-basket-2nd-season",
+   "name": "Сезон 2"
+  },
+  {
+   "alias": "fruits-basket-the-final",
+   "name": "Сезон 3"
+  }
+ ],
+ "ani-40052": [
+  {
+   "alias": "great-pretender",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-40938": [
+  {
+   "alias": "hige-wo-soru-soshite-joshikousei-wo-hirou",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-45613": [
+  {
+   "alias": "kawaii-dake-ja-nai-shikimori-san",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-48580": [
+  {
+   "alias": "vanitas-no-carte",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-24439": [
+  {
+   "alias": "kekkai-sensen-front-krovavoy-blokady",
+   "name": "Сезон 1"
+  },
+  {
+   "alias": "kek-sen-2",
+   "name": "Сезон 2"
+  }
+ ],
+ "ani-31798": [
+  {
+   "alias": "kiznaiver",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-32093": [
+  {
+   "alias": "tanaka-kun-wa-itsumo-kedaruge",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-35557": [
+  {
+   "alias": "houseki-no-kuni-tv",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-36882": [
+  {
+   "alias": "arifureta",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-37965": [
+  {
+   "alias": "kaze-ga-tsuyoku-fuiteiru",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-39533": [
+  {
+   "alias": "given",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-42625": [
+  {
+   "alias": "heion-sedai-no-idaten-tachi",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-46095": [
+  {
+   "alias": "vivy-fluorite-eye039s-song",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-47790": [
+  {
+   "alias": "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tensei-suru",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-48997": [
+  {
+   "alias": "fantasy-bishoujo-juniku-ojisan-to",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-50273": [
+  {
+   "alias": "tomodachi-game",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-50739": [
+  {
+   "alias": "otonari-no-tenshi-sama-ni-itsunomanika-dame-ningen-ni-sareteita-ken",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-51417": [
+  {
+   "alias": "engage-kiss",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-52093": [
+  {
+   "alias": "trigun-stampede",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-52578": [
+  {
+   "alias": "boku-no-kokoro-no-yabai-yatsu",
+   "name": "Сезон 1"
+  }
+ ],
+ "ani-52990": [
+  {
+   "alias": "keikenzumi-na-kimi-to-keiken-zero-na-ore-ga-otsukiai-suru-hanashi",
+   "name": "Сезон 1"
+  }
+ ]
 };
 
 // Published key visuals matched to catalog entries.
@@ -2713,12 +5615,13 @@ function card(title) {
   heart.addEventListener('click', () => toggleFavorite(title, heart, true));
   const meta = tree.querySelector('.card-meta');
   meta.append(node('span',[title.format,title.year,title.genres[0]].filter(Boolean).join(' · ')));
-  if (playable) meta.append(node('span','Есть серии','card-category'));
+  if (playable) meta.append(node('span',title.format==='Фильм'?'Смотреть фильм':catalogPlayback[title.id]?.length>1?'Есть продолжение':'Есть серии','card-category'));
   if (badge(title) && status(title) !== 'classic') meta.append(node('span',badge(title),'card-category'));
   return tree;
 }
 function matchesView(title) {
   if (state.view === 'all') return true;
+  if (state.view === 'added') return title.added || ["haikyu","mha","vinland","oshi","wind-breaker","mashle","sakamoto","golden-kamuy","code-geass","steins","cyberpunk","bocchi","gundam","kenshin","jjk"].includes(title.id);
   if (state.view === 'watch') return hasWatchPage(title);
   if (state.view === 'free') return freeEpisode(title);
   if (state.view === 'recent') return ['recent','airing'].includes(status(title));
@@ -2972,7 +5875,7 @@ $('saved').addEventListener('click',() => {
 });
 document.querySelector('nav a[href="#catalog"]').addEventListener('click',() => {
   state.savedOnly = false;
-  if (state.view === 'watch') state.view = 'all';
+  if (['watch','added'].includes(state.view)) state.view = 'all';
   updateCatalog();
 });
 $('reset').addEventListener('click',() => {
@@ -3582,6 +6485,7 @@ function updateWatchRoute() {
   if (!selected) {
     document.title = 'AnimeWoz — каталог аниме и премьеры';
     if (location.hash === '#watch-catalog') showWatchCatalog();
+    else if (location.hash === '#find-us') $('find-us').scrollIntoView();
     else if (location.hash === '#catalog') $('catalog').scrollIntoView();
     return;
   }
