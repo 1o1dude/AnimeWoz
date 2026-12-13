@@ -14,6 +14,7 @@
   <meta property="og:locale" content="ru_RU">
   <link rel="canonical" href="https://1o1dude.github.io/AnimeWoz/">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iI2M5ZmM3NSIvPjxwYXRoIGQ9Ik0yNSAxNnYzMmwyNC0xNloiIGZpbGw9IiMxOTIzMTIiLz48L3N2Zz4NCg==" type="image/svg+xml">
+  <script defer src="app.js"></script>
   <script>
     if (/^#(watch=|admin-favorites)/.test(location.hash)) {
       const connection = document.createElement('link');
@@ -21,10 +22,15 @@
       connection.href = 'https://aniliberty.top';
       connection.crossOrigin = 'anonymous';
       document.head.append(connection);
+    } else if (!location.hash && !navigator.connection?.saveData) {
+      const hero = document.createElement('link');
+      hero.rel = 'preload';
+      hero.as = 'image';
+      hero.href = 'art/bg-hero.webp';
+      document.head.append(hero);
     }
   </script>
   <link rel="stylesheet" href="site.css">
-  <script defer src="app.js"></script>
 </head>
 <body>
   <div class="winter-snow" id="winter-snow" aria-hidden="true"></div>

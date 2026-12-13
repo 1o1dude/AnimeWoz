@@ -213,11 +213,27 @@ function configureQuality(entry) {
   return streams;
 }
 
+// Restrict automatic selection to useful resolutions. Explicit choices always win.
+function updateStreamLimit(current) {
+  if (!current.adaptive || activePlayback !== current) return;
+  const {video, hls, streams} = current;
+  const width = video.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+  const expanded = document.fullscreenElement || video.webkitDisplayingFullscreen;
+  const hd = streams.findIndex(s=>s.height===720);
+  let cap = -1;
+  if (qualitySelect.value === 'auto') {
+    if (limitedData()) cap = 0;
+    else if (!expanded && width > 0 && width <= 1280 && hd >= 0) cap = hd;
+  }
+  if (hls.autoLevelCapping !== cap) hls.autoLevelCapping = cap;
+}
+
 function applyQuality(current) {
   const hls = current.hls;
   const level = current.streams.findIndex(s=>String(s.height)===qualitySelect.value);
   if (hls && current.adaptive) {
-    hls.autoLevelCapping = level < 0 && limitedData() ? 0 : -1;
+    updateStreamLimit(current);
+    if (level < 0) hls.loadLevel = -1;
     hls.nextLevel = level;
     return;
   }
@@ -259,16 +275,27 @@ function attachStream(current, Hls) {
   }
   const adaptive = streams.length > 1;
   const hls = new Hls({
-    enableWorker:true, backBufferLength:30, maxBufferLength:25, maxMaxBufferLength:40,
+    enableWorker:true, backBufferLength:30, maxBufferLength:20, maxMaxBufferLength:30,
     startLevel:adaptive && fixed >= 0 ? fixed : 0,
     capLevelToPlayerSize:false
   });
   current.hls = hls;
   current.adaptive = adaptive;
+  if (adaptive) {
+    const adjust = () => updateStreamLimit(current);
+    const {signal} = current.controller;
+    document.addEventListener('fullscreenchange',adjust,{signal});
+    network?.addEventListener?.('change',adjust,{signal});
+    if (window.ResizeObserver) {
+      const resize = new ResizeObserver(adjust);
+      resize.observe(video);
+      signal.addEventListener('abort',()=>resize.disconnect(),{once:true});
+    }
+  }
   hls.on(Hls.Events.MANIFEST_PARSED,()=>{
     if (!current.adaptive) return;
     if (fixed >= 0) hls.loadLevel = fixed;
-    else if (limitedData()) hls.autoLevelCapping = 0;
+    updateStreamLimit(current);
   });
   hls.on(Hls.Events.ERROR,(_event,data)=>{
     if (!data.fatal || current !== activePlayback) return;

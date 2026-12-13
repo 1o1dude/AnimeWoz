@@ -48,7 +48,7 @@ ${seasons.length>1?'<h2>Сезоны и выпуски</h2><div class="links">'+
 }
 const index='<details class="shell" id="anime-index"><summary style="cursor:pointer;padding:18px 0">Все аниме по алфавиту · '+titles.length+'</summary><div style="columns:240px;line-height:1.6">'+titles.sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(t=>'<div style="break-inside:avoid;padding:5px 0">'+link(t)+'</div>').join('')+'</div></details>';
 if(!html.includes('<!--anime-index-->'))throw Error('Missing index slot');
-fs.writeFileSync(home,html.replace('src="app.js"','src="app.js?v='+jsHash+'"').replace('href="site.css"','href="site.css?v='+cssHash+'"').replace('<!--anime-index-->',()=>index));
+fs.writeFileSync(home,html.replace('art/bg-hero.webp',images['bg-hero']).replace('src="app.js"','src="app.js?v='+jsHash+'"').replace('href="site.css"','href="site.css?v='+cssHash+'"').replace('<!--anime-index-->',()=>index));
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+map.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
 const homeText=fs.readFileSync(home,'utf8');
 if (!homeText.includes('app.js?v=') || !homeText.includes('site.css?v=') ||
