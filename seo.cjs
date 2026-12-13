@@ -4,11 +4,10 @@ const out=process.argv[2];
 const base='https://1o1dude.github.io/AnimeWoz/';
 const home=path.join(out,'index.html');
 const html=fs.readFileSync(home,'utf8');
-const read=name=>JSON.parse(html.split('const '+name+' = ')[1].split(/;\r?\n/)[0]);
-const titles=read('titles');
-for(const m of html.matchAll(/titles\.push\(\.\.\.(\[[\s\S]*?\])\);/g)) titles.push(...JSON.parse(m[1]));
-const playback=read('catalogPlayback'), posters=read('catalogPosters');
-playback['one-punch-man']=[...html.split('const favoriteSeasons = [')[1].split('];')[0].matchAll(/name:'([^']+)',count:([1-9]\d*)/g)].map(m=>({name:m[1]}));
+const {titles,catalogPlayback:playback,catalogPosters:posters}=require('./catalog.json');
+const {images, jsHash, cssHash}=require('./assets.cjs')(out);
+const player=fs.readFileSync(path.join(__dirname,'player.js'),'utf8');
+playback['one-punch-man']=[...player.split('const favoriteSeasons = [')[1].split('];')[0].matchAll(/name:'([^']+)',count:([1-9]\d*)/g)].map(m=>({name:m[1]}));
 if(new Set(titles.map(t=>t.id)).size!==titles.length || Object.keys(playback).some(id=>!titles.some(t=>t.id===id))) throw Error('Catalog mismatch');
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
@@ -22,7 +21,7 @@ for(const t of titles){
  if(!/^[a-z0-9-]+$/.test(t.id)||!t.summary||!t.name)throw Error(t.id);
  const seasons=playback[t.id]||[];
  const player=base+'#'+(t.watchPage||'watch='+t.id);
- const art=[...(posters[t.id]||[]),t.poster].find(p=>/^https:\/\//.test(p));
+ const art=images[t.id]?base+images[t.id]:[...(posters[t.id]||[]),t.poster].find(p=>/^https:\/\//.test(p));
  const name=t.name+(t.year?' ('+t.year+')':'');
  const title=name+(seasons.length?(t.format==='Фильм'?' — смотреть фильм':' — смотреть аниме онлайн'):' — описание аниме')+' | AnimeWoz';
  const summary=t.summary.replace(/\s+/g,' ').trim();
@@ -49,6 +48,10 @@ ${seasons.length>1?'<h2>Сезоны и выпуски</h2><div class="links">'+
 }
 const index='<details class="shell" id="anime-index"><summary style="cursor:pointer;padding:18px 0">Все аниме по алфавиту · '+titles.length+'</summary><div style="columns:240px;line-height:1.6">'+titles.sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(t=>'<div style="break-inside:avoid;padding:5px 0">'+link(t)+'</div>').join('')+'</div></details>';
 if(!html.includes('<!--anime-index-->'))throw Error('Missing index slot');
-fs.writeFileSync(home,html.replace('<!--anime-index-->',()=>index));
+fs.writeFileSync(home,html.replace('src="app.js"','src="app.js?v='+jsHash+'"').replace('href="site.css"','href="site.css?v='+cssHash+'"').replace('<!--anime-index-->',()=>index));
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+map.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
+const homeText=fs.readFileSync(home,'utf8');
+if (!homeText.includes('app.js?v=') || !homeText.includes('site.css?v=') ||
+    map.length!==titles.length+1 || new Set(map).size!==map.length ||
+    !titles.every(t=>homeText.includes(url(t)))) throw Error('Incomplete release');
 console.log('Generated',map.length,'URLs');

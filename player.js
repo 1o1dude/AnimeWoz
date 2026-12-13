@@ -1,0 +1,726 @@
+function measurePlayback(current) {
+  let previous, elapsed = 0;
+  function progress(time) {
+    if (current !== activePlayback || !Number.isFinite(time) || time < 0) return;
+    const delta = time - previous;
+    previous = time;
+    if (delta > 0 && delta <= 3) {
+      trackVisit('play');
+      elapsed += delta;
+      if (elapsed >= 30) trackVisit('watch');
+    }
+  }
+  const signal = current.controller.signal;
+  if (current.video) {
+    const video = current.video;
+    video.addEventListener('playing',() => {
+      previous = video.currentTime;
+      trackVisit('play');
+    },{signal});
+    video.addEventListener('seeking',() => { previous = undefined; },{signal});
+    video.addEventListener('timeupdate',() => {
+      if (!video.paused && !video.seeking) progress(video.currentTime);
+    },{signal});
+  } else if (current.source === 'kodik') {
+    const origin = new URL(current.frame.src).origin;
+    window.addEventListener('message',event => {
+      if (event.source !== current.frame.contentWindow || event.origin !== origin) return;
+      let message = event.data;
+      if (typeof message === 'string') {
+        try { message = JSON.parse(message); } catch { return; }
+      }
+      if (message?.key === 'kodik_player_time_update') progress(Number(message.value));
+    },{signal});
+  }
+}
+
+const favoriteSeasons = [
+  {name:'Сезон 1',count:12,alias:'one-punch-man',kodik:'5377/34501152256ee747275cc4ca697ed795'},
+  {name:'Сезон 2',count:12,alias:'one-punch-man-2nd-season',kodik:'16299/aaf59d562cc2db019f8a0f6da6348f72'},
+  {name:'Сезон 3 · часть 1',count:12,alias:'one-punch-man-3nd-season',kodik:'70616/0b85167f7a88ca8a2bf59c69149d22ec'},
+  {name:'Сезон 3 · часть 2',count:0},
+];
+const watchSources = {kodik:'Kodik',aniliberty:'AniLiberty',alloha:'Alloha'};
+const libriaApis = ['https://aniliberty.top/api/v1','https://anilibria.top/api/v1'];
+const libriaEpisodes = new Map();
+const watchState = {season:0,episode:1,source:'aniliberty',episodeNumbers:null,listError:false};
+const favoriteTitle = byId.get('one-punch-man');
+const favoriteLinks = [...document.querySelectorAll('.favorites-link')];
+let watchTitle = favoriteTitle;
+let watchSeasons = favoriteSeasons;
+let episodeRequest = null;
+let activePlayback = null;
+let hlsLibrary = null;
+
+function watchStatus(text) {
+  $('watch-status').textContent = text;
+}
+
+function stopWatch() {
+  const current = activePlayback;
+  activePlayback = null;
+  $('watch-placeholder').hidden = false;
+  $('watch-retry').hidden = true;
+  $('watch-fallback').hidden = true;
+  if (!current) return;
+  current.controller.abort();
+  clearTimeout(current.timer);
+  current.hls?.destroy();
+  if (current.master) URL.revokeObjectURL(current.master);
+  if (current.video) {
+    current.video.pause();
+    current.video.removeAttribute('src');
+    current.video.load();
+    current.video.remove();
+  }
+  current.frame?.remove();
+  current.skipButton?.remove();
+}
+
+function isWatchPreview() {
+  return /(?:^|\.)web-sandbox\.oaiusercontent\.com$/.test(location.hostname);
+}
+
+function supportsKodik() {
+  return !isWatchPreview() && window.origin !== 'null' && /^https?:$/.test(location.protocol);
+}
+
+function primaryWatchSource(season) {
+  return season.alias ? 'aniliberty' : 'kodik';
+}
+
+function releaseSources(season) {
+  return [
+    ...(season.kodik ? ['kodik'] : []),
+    ...(season.alias ? ['aniliberty'] : []),
+    ...(season.alloha ? ['alloha'] : []),
+  ];
+}
+
+function availableNumbers(season) {
+  if (watchTitle !== favoriteTitle && watchState.source === 'aniliberty') return watchState.episodeNumbers;
+  const first = season.kodikFirst || 1;
+  return Array.from({length:season.kodikCount || season.count || 0},(_,i) => i+first);
+}
+
+function sourceAvailability(season) {
+  if (watchState.source === 'alloha' && !season.alloha?.[watchState.episode]) {
+    return 'Alloha ожидает подключения AnimeWoz к сервису.';
+  }
+  if (watchState.source === 'kodik' && !supportsKodik()) {
+    return 'Kodik работает на опубликованной странице AnimeWoz.';
+  }
+  return '';
+}
+
+function offerWatchFallback(show) {
+  const fallback = $('watch-fallback');
+  const season = watchSeasons[watchState.season];
+  const alternate = releaseSources(season).find(source => source !== watchState.source &&
+    source !== 'alloha' && (source !== 'kodik' || supportsKodik()));
+  fallback.dataset.source = alternate || '';
+  fallback.textContent = alternate ? 'Смотреть через ' + watchSources[alternate] : '';
+  fallback.hidden = !show || !alternate;
+}
+
+function showWatchMessage(message) {
+  const notice = $('watch-message');
+  notice.textContent = message;
+  notice.hidden = !message;
+  $('watch-play').hidden = Boolean(message);
+  offerWatchFallback(Boolean(message));
+}
+
+function playbackError(current, message) {
+  if (activePlayback !== current) return;
+  trackVisit('error');
+  stopWatch();
+  watchStatus(message);
+  $('watch-retry').hidden = false;
+  offerWatchFallback(true);
+}
+
+function loadHls() {
+  if (window.Hls) return Promise.resolve(window.Hls);
+  if (!hlsLibrary) {
+    hlsLibrary = new Promise((resolve,reject) => {
+      const library = document.createElement('script');
+      const fail = () => {
+        clearTimeout(timer);
+        library.remove();
+        reject(new Error('HLS library unavailable'));
+      };
+      const timer = setTimeout(fail,8000);
+      library.src = 'hls-1.6.13.js';
+      library.onload = () => {
+        if (!window.Hls) return fail();
+        clearTimeout(timer);
+        resolve(window.Hls);
+      };
+      library.onerror = () => {
+        library.onerror = fail;
+        library.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.light.min.js';
+      };
+      document.head.append(library);
+    }).catch(error => {
+      hlsLibrary = null;
+      throw error;
+    });
+  }
+  return hlsLibrary;
+}
+
+async function getLibriaEpisodes(alias, signal) {
+  const cached = libriaEpisodes.get(alias);
+  if (cached && Date.now() - cached.checkedAt < 300000) return cached.episodes;
+  for (const origin of libriaApis) {
+    try {
+      const response = await fetch(origin + '/anime/releases/' + encodeURIComponent(alias), {
+        credentials:'omit', priority:'high',
+        signal:AbortSignal.any([signal,AbortSignal.timeout(origin===libriaApis[0] ? 4000 : 6500)]),
+      });
+      if (!response.ok) continue;
+      const release = await response.json();
+      if (release.alias !== alias || !Array.isArray(release.episodes)) continue;
+      const episodes = release.is_blocked_by_geo || release.is_blocked_by_copyrights
+        ? [] : release.episodes;
+      if (signal.aborted) throw signal.reason;
+      if (libriaEpisodes.size >= 12) libriaEpisodes.delete(libriaEpisodes.keys().next().value);
+      libriaEpisodes.set(alias,{episodes,checkedAt:Date.now()});
+      return episodes;
+    } catch (error) {
+      if (signal.aborted) throw error;
+    }
+  }
+  throw new Error('AniLiberty API unavailable');
+}
+
+const qualitySelect = $('quality');
+const network = navigator.connection;
+const limitedData = () => network?.saveData || /2g/.test(network?.effectiveType || '');
+const nativeHls = Boolean(document.createElement('video').canPlayType('application/vnd.apple.mpegurl'));
+function streamsFor(entry) {
+  return [480,720,1080].map(height=>({height,url:webUrl(entry?.['hls_'+height])}))
+    .filter(stream=>stream.url);
+}
+
+function configureQuality(entry) {
+  const streams = streamsFor(entry);
+  qualitySelect.replaceChildren(new Option('Авто','auto'), ...streams.map(s=>new Option(s.height===480?'Экономия':s.height+'p',String(s.height))));
+  const preference = read('animewoz.quality','auto');
+  qualitySelect.value = streams.some(s=>String(s.height)===preference) ? preference : 'auto';
+  qualitySelect.disabled = streams.length < 2;
+  return streams;
+}
+
+function applyQuality(current) {
+  const hls = current.hls;
+  const level = current.streams.findIndex(s=>String(s.height)===qualitySelect.value);
+  if (hls && current.adaptive) {
+    hls.autoLevelCapping = level < 0 && limitedData() ? 0 : -1;
+    hls.nextLevel = level;
+    return;
+  }
+  const {video,streams} = current;
+  const pick = streams[level] || (limitedData() ? streams[0] : streams.find(s=>s.height===720) || streams[0]);
+  const position = video.currentTime;
+  const paused = video.paused;
+  video.addEventListener('loadedmetadata',()=>{
+    video.currentTime = position;
+    if (!paused) video.play().catch(()=>{});
+  },{once:true,signal:current.controller.signal});
+  if (hls) hls.loadSource(pick.url);
+  else video.src = pick.url;
+}
+qualitySelect.addEventListener('change',()=>{
+  remember('animewoz.quality',qualitySelect.value);
+  if (activePlayback?.streams) applyQuality(activePlayback);
+});
+
+// The provider exposes separate HLS playlists. Combine only renditions of this episode.
+function masterUrl(current) {
+  const rates = {480:1100000,720:2600000,1080:5100000};
+  const rows = ['#EXTM3U','#EXT-X-VERSION:3'];
+  for (const {height,url} of current.streams) {
+    rows.push('#EXT-X-STREAM-INF:BANDWIDTH='+rates[height]+',RESOLUTION='+Math.round(height*16/9)+'x'+height,url);
+  }
+  current.master = URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'application/vnd.apple.mpegurl'}));
+  return current.master;
+}
+
+function attachStream(current, Hls) {
+  const {video, streams} = current;
+  const fixed = streams.findIndex(s=>String(s.height)===qualitySelect.value);
+  const preferred = fixed >= 0 ? fixed : limitedData() ? 0 : Math.max(0,streams.findIndex(s=>s.height===720));
+  if (!Hls?.isSupported()) {
+    if (!nativeHls) throw Error('HLS unavailable');
+    video.src = streams[preferred].url;
+    return;
+  }
+  const adaptive = streams.length > 1;
+  const hls = new Hls({
+    enableWorker:true, backBufferLength:30, maxBufferLength:25, maxMaxBufferLength:40,
+    startLevel:adaptive && fixed >= 0 ? fixed : 0,
+    capLevelToPlayerSize:false
+  });
+  current.hls = hls;
+  current.adaptive = adaptive;
+  hls.on(Hls.Events.MANIFEST_PARSED,()=>{
+    if (!current.adaptive) return;
+    if (fixed >= 0) hls.loadLevel = fixed;
+    else if (limitedData()) hls.autoLevelCapping = 0;
+  });
+  hls.on(Hls.Events.ERROR,(_event,data)=>{
+    if (!data.fatal || current !== activePlayback) return;
+    if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !current.recovered) {
+      current.recovered = true;
+      hls.recoverMediaError();
+      return;
+    }
+    if (current.adaptive) {
+      current.adaptive = false;
+      const position = video.currentTime;
+      const playing = !video.paused;
+      video.addEventListener('loadedmetadata',()=>{
+        if (position) video.currentTime = position;
+        if (playing) video.play().catch(()=>{});
+      },{once:true,signal:current.controller.signal});
+      qualitySelect.value = String(streams[0].height);
+      hls.autoLevelCapping = -1;
+      hls.loadLevel = -1;
+      hls.loadSource(streams[0].url);
+      return;
+    }
+    playbackError(current,'Не удалось загрузить видео AniLiberty. Попробуй перезапустить.');
+  });
+  hls.on(Hls.Events.MEDIA_ATTACHED,()=>{
+    if (!current.started) {
+      current.started = true;
+      hls.loadSource(adaptive ? masterUrl(current) : streams[0].url);
+    }
+  });
+  hls.attachMedia(video);
+}
+
+
+function episodeStream(entry) {
+  return webUrl(entry?.hls_720) || webUrl(entry?.hls_480) || webUrl(entry?.hls_1080);
+}
+
+function episodeSkipRanges(entry) {
+  return [
+    {label:'Пропустить опенинг', range:entry?.opening},
+    {label:'Пропустить эндинг', range:entry?.ending},
+  ].flatMap(({label, range}) => {
+    const {start, stop} = range ?? {};
+    if (!Number.isFinite(start) || !Number.isFinite(stop) || start < 0 || stop <= start) return [];
+    return [{label, start, stop}];
+  });
+}
+
+function mountEpisodeSkip(current, entry) {
+  const ranges = episodeSkipRanges(entry);
+  if (!ranges.length) return;
+
+  const {video, controller} = current;
+  const button = node('button','','quiet watch-skip');
+  button.type = 'button';
+  button.hidden = true;
+  current.skipButton = button;
+  video.after(button);
+
+  function activeRange() {
+    if (activePlayback !== current || !Number.isFinite(video.duration) || video.ended) return;
+    return ranges.find(({start, stop}) =>
+      stop <= video.duration + 1 && video.currentTime >= start &&
+      video.currentTime < Math.min(stop, video.duration));
+  }
+
+  function updateSkip() {
+    const range = activeRange();
+    if (range) button.textContent = range.label;
+    button.hidden = !range;
+  }
+
+  for (const event of ['loadedmetadata','durationchange','timeupdate','seeking','seeked','ended','emptied']) {
+    video.addEventListener(event,updateSkip,{signal:controller.signal});
+  }
+  button.addEventListener('click',() => {
+    const range = activeRange();
+    if (!range) return;
+    if (document.activeElement === button) video.focus({preventScroll:true});
+    video.currentTime = Math.min(range.stop,video.duration);
+    updateSkip();
+  },{signal:controller.signal});
+  updateSkip();
+}
+
+async function mountLibriaPlayer(current, season, episode, label) {
+  const episodes = await getLibriaEpisodes(season.alias,current.controller.signal);
+  if (activePlayback !== current) return;
+  const entry = episodes.find(item => Number(item.ordinal) === episode);
+  const source = episodeStream(entry);
+  if (!source) throw new Error('Episode unavailable');
+
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.setAttribute('aria-label',watchTitle.name + ' · ' + label);
+  current.video = video;
+  current.streams = configureQuality(entry);
+  $('quality-control').hidden = false;
+  measurePlayback(current);
+  video.addEventListener('loadedmetadata',() => {
+    if (activePlayback !== current) return;
+    clearTimeout(current.timer);
+    watchStatus(label);
+    video.play().catch(() => {
+      // The browser may require starting playback from the video controls.
+    });
+  },{once:true});
+  video.addEventListener('error',() => playbackError(current,'Видео AniLiberty недоступно. Попробуй перезапустить.'));
+  $('watch-screen').append(video);
+  mountEpisodeSkip(current,entry);
+
+  const Hls = await loadHls().catch(() => null);
+  if (activePlayback === current) attachStream(current,Hls);
+}
+
+function mountEmbed(current, season, episode, label) {
+  const url = current.source === 'alloha'
+    ? new URL(season.alloha[episode])
+    : new URL('https://kodikplayer.com/serial/' + season.kodik + '/720p');
+  if (url.protocol !== 'https:') throw new Error('HTTPS required');
+  if (current.source === 'kodik') {
+    url.searchParams.set('episode',String(episode));
+    url.searchParams.set('translations','false');
+    url.searchParams.set('hide_selectors','true');
+  }
+
+  const frame = document.createElement('iframe');
+  frame.title = watchTitle.name + ' · ' + label;
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
+  frame.setAttribute('allow','autoplay; fullscreen; picture-in-picture; encrypted-media');
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  frame.src = url.href;
+  current.frame = frame;
+  measurePlayback(current);
+  frame.addEventListener('load',() => {
+    if (activePlayback !== current) return;
+    clearTimeout(current.timer);
+    watchStatus(label);
+  });
+  frame.addEventListener('error',() => playbackError(current,'Встроенный источник недоступен.'));
+  offerWatchFallback(true);
+  $('watch-screen').append(frame);
+}
+
+document.addEventListener('securitypolicyviolation', event => {
+  const current = activePlayback;
+  if (!current?.frame || !['frame-src','child-src'].includes(event.effectiveDirective)) return;
+  if (!event.blockedURI.startsWith(new URL(current.frame.src).origin)) return;
+  playbackError(current,'Предпросмотр блокирует этот плеер.');
+});
+
+async function playSelectedEpisode() {
+  const season = watchSeasons[watchState.season];
+  const {episode,source} = watchState;
+  const available = availableNumbers(season)?.includes(episode);
+  if (!available || sourceAvailability(season)) return;
+
+  stopWatch();
+  const provider = watchSources[source];
+  const dub = $('watch-voice').selectedOptions[0].textContent;
+  const label = [provider,dub,season.name,season.film ? '' : 'серия ' + episode].filter(Boolean).join(' · ');
+  const current = {source,controller:new AbortController()};
+  activePlayback = current;
+  trackVisit('attempt');
+  $('watch-placeholder').hidden = true;
+  $('watch-retry').hidden = false;
+  watchStatus('Загружаю ' + provider + '…');
+  current.timer = setTimeout(() => playbackError(current,provider + ' не ответил. Попробуй перезапустить.'),24000);
+  try {
+    if (source === 'aniliberty') await mountLibriaPlayer(current,season,episode,label);
+    else mountEmbed(current,season,episode,label);
+  } catch {
+    const message = isWatchPreview()
+      ? 'Предпросмотр не загрузил видео. Для проверки скачай HTML и открой его в браузере.'
+      : provider + ' недоступен. Попробуй перезапустить.';
+    playbackError(current,message);
+  }
+}
+
+function renderWatch() {
+  const season = watchSeasons[watchState.season];
+  const favorite = watchTitle === favoriteTitle;
+  const numbers = availableNumbers(season);
+  const released = Boolean(numbers?.length);
+  $('watch-layout').hidden = favorite && !released;
+  $('watch-screen').hidden = !released;
+  $('one-punch-episodes').hidden = !released;
+  $('watch-upcoming').hidden = !favorite || released;
+  $('watch-list-retry').hidden = favorite || watchState.source !== 'aniliberty' ||
+    released || numbers === null && !watchState.listError;
+  $('episode-copy').textContent = released
+    ? season.film ? 'Выбери «Смотреть фильм», чтобы начать.' : 'Выбери серию' + (releaseSources(season).length > 1 ? ' и источник видео.' : '.')
+    : favorite ? 'Премьера ещё не состоялась.'
+    : watchState.listError ? 'Не удалось получить список серий.'
+    : numbers ? 'Сейчас у источника нет доступных видео.' : 'Загружаю список серий…';
+  $('watch-play-label').textContent = season.film ? 'Смотреть фильм' : 'Смотреть серию ' + watchState.episode;
+  showWatchMessage(released ? sourceAvailability(season) : '');
+  const dub = watchState.source === 'kodik' ? season.kodikVoice || 'AniLibria' : 'AniLibria';
+  $('watch-voice').options[0].textContent = dub;
+  const entry = libriaEpisodes.get(season.alias)?.episodes.find(e=>Number(e.ordinal)===watchState.episode);
+  $('quality-control').hidden = !released || watchState.source !== 'aniliberty' || !entry;
+  if (entry && !activePlayback) configureQuality(entry);
+  if (released && watchState.source === 'aniliberty' && !limitedData()) {
+    loadHls().catch(()=>{});
+  }
+
+  for (const button of $('watch-sources').children) {
+    button.hidden = !releaseSources(season).includes(button.dataset.source);
+    button.setAttribute('aria-pressed',String(button.dataset.source === watchState.source));
+  }
+  [...$('one-punch-seasons').children].forEach((button,index) =>
+    button.setAttribute('aria-pressed',String(index === watchState.season)));
+  const options = [];
+  for (const [index,episode] of (numbers || []).entries()) {
+    const button = node('button',season.film ? 'Фильм' : 'Серия ' + episode,'quiet');
+    button.type = 'button';
+    button.setAttribute('aria-pressed',String(episode === watchState.episode));
+    button.dataset.episode = String(episode);
+    button.addEventListener('click',() => {
+      if (watchState.episode === episode && activePlayback) return;
+      stopWatch();
+      watchState.episode = episode;
+      watchStatus('');
+      renderWatch();
+      playSelectedEpisode();
+      $('one-punch-episodes').children[index]?.focus();
+    });
+    options.push(button);
+  }
+  $('one-punch-episodes').replaceChildren(...options);
+}
+
+function selectWatchSource(source) {
+  const season = watchSeasons[watchState.season];
+  if (watchState.source === source || !releaseSources(season).includes(source)) return;
+  episodeRequest?.abort();
+  stopWatch();
+  watchState.source = source;
+  watchStatus('');
+  if (watchTitle !== favoriteTitle && source === 'aniliberty' && !watchState.episodeNumbers?.length) {
+    loadWatchList(true);
+    return;
+  }
+  const numbers = availableNumbers(season);
+  if (!numbers?.includes(watchState.episode)) watchState.episode = numbers?.[0] ?? 1;
+  renderWatch();
+  playSelectedEpisode();
+}
+
+for (const [source,label] of Object.entries(watchSources)) {
+  const button = node('button',label,'quiet');
+  button.type = 'button';
+  button.dataset.source = source;
+  button.addEventListener('click',() => selectWatchSource(source));
+  $('watch-sources').append(button);
+}
+function renderSeasonOptions() {
+  const options = watchSeasons.map((season,index) => {
+    const button = node('button',season.name,'quiet');
+    button.type = 'button';
+    button.addEventListener('click',() => {
+      if (watchState.season === index) return;
+      const wasPlaying = Boolean(activePlayback);
+      stopWatch();
+      watchState.season = index;
+      watchState.episode = 1;
+      history.replaceState(null,'',location.hash.split('&season=')[0]+'&season='+index);
+      watchState.episodeNumbers = null;
+      watchState.listError = false;
+      episodeRequest?.abort();
+      watchStatus('');
+      if (!releaseSources(season).includes(watchState.source)) watchState.source = primaryWatchSource(season);
+      prepareWatchSeason(wasPlaying);
+    });
+    return button;
+  });
+  $('one-punch-seasons').hidden = options.length < 2;
+  $('one-punch-seasons').replaceChildren(...options);
+}
+
+function prepareWatchSeason(play = false) {
+  const season = watchSeasons[watchState.season];
+  if (watchTitle !== favoriteTitle && watchState.source === 'aniliberty') {
+    loadWatchList(play);
+    return;
+  }
+  watchState.episode = availableNumbers(season)?.[0] ?? 1;
+  renderWatch();
+  if (play) playSelectedEpisode();
+}
+
+async function loadWatchList(play = false) {
+  episodeRequest?.abort();
+  const request = new AbortController();
+  episodeRequest = request;
+  const season = watchSeasons[watchState.season];
+  watchState.episodeNumbers = null;
+  watchState.listError = false;
+  renderWatch();
+  try {
+    const episodes = await getLibriaEpisodes(season.alias,request.signal);
+    if (request.signal.aborted) return;
+    const firstStream = episodes.find(episodeStream);
+    if (firstStream) {
+      const host = new URL(episodeStream(firstStream)).origin;
+      const hint = $('stream-connect') || document.createElement('link');
+      if (hint.href !== host+'/') {
+        hint.id = 'stream-connect';
+        hint.rel = 'preconnect';
+        hint.crossOrigin = 'anonymous';
+        hint.href = host;
+        document.head.append(hint);
+      }
+    }
+    const numbers = episodes.filter(episodeStream).map(episode => Number(episode.ordinal))
+      .filter(number => Number.isInteger(number) && number > 0);
+    if (!numbers.length && season.film && episodes.some(episode => Number(episode.ordinal) === 0 && episodeStream(episode))) {
+      numbers.push(0);
+    }
+    watchState.episodeNumbers = [...new Set(numbers)].sort((a,b) => a-b);
+    if (!watchState.episodeNumbers.includes(watchState.episode)) watchState.episode = watchState.episodeNumbers[0];
+  } catch {
+    if (request.signal.aborted) return;
+    watchState.listError = true;
+    trackVisit('error');
+  }
+  if (!watchState.episodeNumbers?.length && season.kodik && supportsKodik()) {
+    watchState.source = 'kodik';
+    const available = availableNumbers(season);
+    if (!available.includes(watchState.episode)) watchState.episode = available[0];
+    watchStatus('Список AniLiberty недоступен. Выбран Kodik.');
+    renderWatch();
+    if (play) playSelectedEpisode();
+    return;
+  }
+  renderWatch();
+  if (play && watchState.episodeNumbers?.length) playSelectedEpisode();
+}
+
+function openWatchRoute(title) {
+  const hash = title === favoriteTitle ? 'admin-favorites' : 'watch=' + title.id;
+  if (location.hash !== '#' + hash) location.hash = hash;
+}
+
+function updateWatchRoute() {
+  const [route, seasonParam] = location.hash.split('&season=');
+  const favorite = route === '#admin-favorites';
+  const id = /^#watch=([a-z0-9-]+)$/.exec(route)?.[1];
+  const title = favorite ? favoriteTitle : byId.get(id);
+  const seasons = favorite ? favoriteSeasons : catalogPlayback[id];
+  const selected = Boolean(title && seasons);
+  const page = $('admin-favorites');
+  $('home-view').hidden = selected;
+  page.hidden = !selected;
+  page.classList.toggle('catalog-watch',selected && !favorite);
+  for (const link of favoriteLinks) {
+    if (favorite) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of document.querySelectorAll('.watch-catalog-link')) {
+    if (location.hash === '#watch-catalog') link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  episodeRequest?.abort();
+  stopWatch();
+  if (!selected) {
+    document.title = 'AnimeWoz — каталог аниме и премьеры';
+    showHome();
+    const info = byId.get(/^#info=([a-z0-9-]+)$/.exec(route)?.[1]);
+    if (info) openTitle(info);
+    else if (route === '#anime-index') {
+      const index = $('anime-index');
+      if (index) { index.open = true; index.scrollIntoView(); }
+    }
+    else if (location.hash === '#watch-catalog') showWatchCatalog();
+    else if (location.hash === '#find-us') $('find-us').scrollIntoView();
+    else if (location.hash === '#catalog') $('catalog').scrollIntoView();
+    return;
+  }
+
+  clearInterval(carouselTimer);
+  trackVisit('title');
+  watchTitle = title;
+  watchSeasons = seasons;
+  watchState.season = /^\d+$/.test(seasonParam) && seasons[Number(seasonParam)] ? Number(seasonParam) : 0;
+  watchState.episode = 1;
+  watchState.source = primaryWatchSource(seasons[watchState.season]);
+  watchState.episodeNumbers = null;
+  watchState.listError = false;
+  $('watch-section-label').hidden = !favorite;
+  $('watch-admin-pick').hidden = !favorite;
+  $('watch-admin-next').hidden = true;
+  $('watch-back').hidden = false;
+  $('watch-intro').hidden = !favorite;
+  $('favorites-title').textContent = favorite ? 'Любимые аниме админа' : 'Смотреть на AnimeWoz';
+  $('one-punch-title').textContent = title.name;
+  document.title = title.name + ' — смотреть на AnimeWoz';
+  $('watch-alt').textContent = [title.english,title.year,title.genres.join(', ')].filter(Boolean).join(' · ');
+  $('watch-description').textContent = title.summary;
+  $('watch-meta').hidden = !favorite;
+  const watchCover = $('watch-cover');
+  watchCover.className = 'watch-cover';
+  watchCover.setAttribute('aria-label','Постер «' + title.name + '»');
+  const previous = $('watch-cover-image');
+  const image = previous.cloneNode();
+  image.removeAttribute('src');
+  image.hidden = true;
+  previous.replaceWith(image);
+  cover(image,title,true);
+  setFavorite($('save-one-punch'),title,false);
+  $('episode-selection-title').textContent = seasons[0].film && seasons.length === 1 ? 'Просмотр' : 'Сезоны и серии';
+  watchStatus('');
+  renderSeasonOptions();
+  prepareWatchSeason();
+  $('favorites-title').focus({preventScroll:true});
+  page.scrollIntoView();
+}
+
+$('share-title').addEventListener('click',async event => {
+  const button = event.currentTarget;
+  const url = new URL(location.pathname,location.origin);
+  url.searchParams.set('utm_source','share');
+  url.hash = location.hash;
+  try {
+    if (navigator.share) await navigator.share({title:watchTitle.name,url:url.href});
+    else {
+      await navigator.clipboard.writeText(url.href);
+      button.textContent = 'Ссылка скопирована';
+      setTimeout(() => { button.textContent = 'Поделиться'; },2000);
+    }
+  } catch (error) {
+    if (error.name !== 'AbortError') prompt('Скопируй ссылку',url.href);
+  }
+});
+$('watch-play').addEventListener('click',playSelectedEpisode);
+$('watch-retry').addEventListener('click',playSelectedEpisode);
+$('watch-list-retry').addEventListener('click',() => loadWatchList());
+$('watch-fallback').addEventListener('click',event => selectWatchSource(event.currentTarget.dataset.source));
+$('start-one-punch').addEventListener('click',() => {
+  $('one-punch-player').scrollIntoView();
+  $('episode-selection-title').focus({preventScroll:true});
+  if (!activePlayback) {
+    const season = watchSeasons[watchState.season];
+    if (availableNumbers(season) === null) loadWatchList(true);
+    else playSelectedEpisode();
+  }
+});
+$('save-one-punch').addEventListener('click',() => toggleFavorite(watchTitle,$('save-one-punch'),false));
+$('saved').addEventListener('click',() => { if (!$('admin-favorites').hidden) location.hash = 'catalog'; });
+window.addEventListener('hashchange',updateWatchRoute);
+updateWatchRoute();
