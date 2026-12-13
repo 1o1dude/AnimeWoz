@@ -1,5 +1,6 @@
 import json
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -103,6 +104,7 @@ def collect():
 
 def main():
     output = Path(sys.argv[1])
+    subprocess.run(["node", str(Path(__file__).with_name("seo.cjs")), str(output.parent)], check=True)
     try:
         items = collect()
     except (OSError, ValueError) as error:
