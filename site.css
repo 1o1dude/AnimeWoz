@@ -302,7 +302,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 :root[data-theme="winter"] .count { background:#304867; }
 :root[data-theme="winter"] .primary:hover { background:#ffe9ba; }
 :root[data-theme="winter"] .poster,
-:root[data-theme="winter"] .detail-poster { border-color:#48627d; background:#24384e; }
+:root[data-theme="winter"] .detail-poster { border-color:#48627d; }
 :root[data-theme="winter"] .watch-feature { background:linear-gradient(115deg,#27374a,#19283e); border-color:#526f8d; }
 :root[data-theme="winter"] .watch-settings .quiet,
 :root[data-theme="winter"] .watch-voice select,
@@ -551,7 +551,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 @media(max-width:720px) { .hero h1.news-title { font-size:clamp(22px,6.6vw,32px); } }
 
 .watch-voice { min-width:0; max-width:100%; }
-#watch-voice { max-width:min(63vw,270px); text-overflow:ellipsis; }
+#watch-voice { min-width:0; max-width:min(63vw,310px); text-overflow:ellipsis; }
 #watch-voice:enabled { border-color:var(--lime); cursor:pointer; }
 #watch-voice:disabled { opacity:.9; }
 #voice-note { color:var(--muted); font-size:.82rem; margin:4px 0 12px; }
@@ -559,3 +559,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
   .watch-voice:has(#watch-voice) { width:100%; justify-content:space-between; }
   #watch-voice { flex:1; }
 }
+
+#watch-voice optgroup { background:var(--panel); color:var(--text); }
+
+.voice-provider { color:var(--lime); text-decoration:underline; }

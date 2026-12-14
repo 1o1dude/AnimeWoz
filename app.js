@@ -228,7 +228,7 @@ function matchesView(title) {
   if (state.view === 'watch') return hasWatchPage(title);
   if (state.view === 'voices') {
     const seasons = title === favoriteTitle ? favoriteSeasons : catalogPlayback[title.id];
-    return seasons?.some(season => voiceTracks[season.kodik]?.length > 1);
+    return seasons?.some(season => season.voiceFile || voiceTracks[season.kodik]?.length > 1);
   }
   if (state.view === 'free') return freeEpisode(title);
   if (state.view === 'recent') return ['recent','airing'].includes(status(title));

@@ -87,6 +87,52 @@ function supportsKodik() {
 
 const voiceKey = 'animewoz.voice.v1';
 let preferredVoice = read(voiceKey,'');
+const releaseVoices = new Map();
+async function loadReleaseVoices(season, signal) {
+  if (!season.voiceFile || releaseVoices.has(season.voiceFile)) return;
+  try {
+    const result = await fetch(season.voiceFile,{signal:AbortSignal.any([signal,AbortSignal.timeout(6000)])});
+    if (!result.ok) return;
+    const entries = await result.json();
+    if (signal.aborted) return;
+    if (releaseVoices.size >= 8) releaseVoices.delete(releaseVoices.keys().next().value);
+    releaseVoices.set(season.voiceFile,entries);
+  } catch { /* Native playback remains available if the voice file is offline. */ }
+}
+function additionalVoices(season) {
+  const entries = releaseVoices.get(season.voiceFile);
+  return entries?.[season.film ? 1 : watchState.episode] || [];
+}
+function subscriberTrack(row) { return Number.isSafeInteger(row?.[1]); }
+function renderExtraMenu(season, released) {
+  const menu = $('watch-voice'), note = $('voice-note');
+  const native = watchState.nativeNumbers?.includes(watchState.episode);
+  const rows = additionalVoices(season);
+  const free = rows.filter(r=>!subscriberTrack(r)), premium = rows.filter(subscriberTrack);
+  const selected = rows.find(row=>row[0]===watchState.explicitVoice && subscriberTrack(row)===watchState.explicitPaid) ||
+    free.find(row=>row[0]===preferredVoice) || (!native ? free[0] : null);
+  watchState.track = selected || null;
+  menu.replaceChildren();
+  if (native) menu.add(new Option('AniLibria','AniLibria'));
+  if (!native && !selected) menu.add(new Option('Выбери озвучку',''));
+  for (const [label,choices] of [['Kodik',free],['Anime 365 · по подписке',premium]]) {
+    if (!choices.length) continue;
+    const group = document.createElement('optgroup');
+    group.label = label;
+    for (const row of choices) group.append(new Option(row[0]+(subscriberTrack(row)?' · подписка':''),row[0]));
+    menu.append(group);
+  }
+  menu.value = selected?.[0] || (native?'AniLibria':'');
+  menu.disabled = !released || !rows.length || (menu.options.length===1 && !!selected);
+  note.hidden = !released;
+  note.textContent = !releaseVoices.has(season.voiceFile) ? 'Не удалось загрузить список озвучек. Обнови страницу.' : !rows.length ? 'Для этой серии доступна только AniLibria.' :
+    subscriberTrack(selected) ? 'Anime 365 · Нужна подписка у источника.' :
+    premium.length ? 'Озвучки Anime 365 требуют подписки. При смене озвучки воспроизведение начнётся заново.' :
+    'Вариантов озвучки — '+menu.options.length+'. При смене озвучки воспроизведение начнётся заново.';
+  if (subscriberTrack(selected)) {
+    note.append(' ',link('Открыть на Anime 365 ↗','https://smotret-anime.co/translations/embed/'+selected[1],'voice-provider'));
+  }
+}
 function voiceOptions(season, episode) {
   return (voiceTracks[season.kodik] || []).filter(row => row[2] >= episode);
 }
@@ -95,6 +141,8 @@ function pickVoice(season, episode) {
   return choices.find(row => row[0] === preferredVoice) || choices[0];
 }
 function renderVoices(season, released) {
+  watchState.track = null;
+  if (season.voiceFile) return renderExtraMenu(season,released);
   const menu = $('watch-voice');
   const native = watchState.source === 'aniliberty';
   const tracks = supportsKodik() ? voiceOptions(season,watchState.episode) : [];
@@ -109,6 +157,19 @@ function renderVoices(season, released) {
 $('watch-voice').addEventListener('change',event=>{
   const season = watchSeasons[watchState.season];
   const name = event.target.value;
+  if (season.voiceFile) {
+    const row = additionalVoices(season).find(v=>v[0]===name);
+    if (!row && name!=='AniLibria') return;
+    const play = Boolean(activePlayback);
+    stopWatch();
+    watchStatus('');
+    watchState.explicitVoice = name;
+    watchState.explicitPaid = subscriberTrack(row);
+    if (!subscriberTrack(row)) { preferredVoice=name; remember(voiceKey,name); }
+    renderWatch();
+    if (play) playSelectedEpisode();
+    return;
+  }
   const native = name === 'AniLibria' && season.alias;
   if (!native && !voiceOptions(season,watchState.episode).some(row=>row[0]===name)) return;
   const play = Boolean(activePlayback);
@@ -458,12 +519,16 @@ async function mountLibriaPlayer(current, season, episode, label) {
 }
 
 function mountEmbed(current, season, episode, label) {
-  const url = current.source === 'alloha'
+  const track = current.track;
+  if (track && !subscriberTrack(track) && !/^(serial|video)\/\d+\/[0-9a-f]{32}$/.test(track[1])) throw Error('Bad player link');
+  const url = subscriberTrack(track) ? new URL('https://smotret-anime.co/translations/embed/'+track[1])
+    : track ? new URL('https://kodikplayer.com/'+track[1]+'/720p')
+    : current.source === 'alloha'
     ? new URL(season.alloha[episode])
     : new URL('https://kodikplayer.com/serial/' + (pickVoice(season,episode)?.[1] || season.kodik) + '/720p');
   if (url.protocol !== 'https:') throw new Error('HTTPS required');
   if (current.source === 'kodik') {
-    url.searchParams.set('episode',String(episode));
+    if (!season.film) url.searchParams.set('episode',String(track?.[2] || episode));
     url.searchParams.set('auto_translation','false');
     url.searchParams.set('translations','false');
     url.searchParams.set('hide_selectors','true');
@@ -497,15 +562,19 @@ document.addEventListener('securitypolicyviolation', event => {
 
 async function playSelectedEpisode() {
   const season = watchSeasons[watchState.season];
-  const {episode,source} = watchState;
+  const {episode,track} = watchState;
+  if (season.voiceFile && !track && !watchState.nativeNumbers?.includes(episode)) {
+    watchStatus('Сначала выбери доступную озвучку.'); return;
+  }
+  const source = track ? subscriberTrack(track) ? 'anime365' : 'kodik' : watchState.source;
   const available = availableNumbers(season)?.includes(episode);
   if (!available || sourceAvailability(season)) return;
 
   stopWatch();
-  const provider = watchSources[source];
+  const provider = source === 'anime365' ? 'Anime 365' : watchSources[source];
   const dub = $('watch-voice').selectedOptions[0].textContent;
   const label = [provider,dub,season.name,season.film ? '' : 'серия ' + episode].filter(Boolean).join(' · ');
-  const current = {source,controller:new AbortController()};
+  const current = {source,track,controller:new AbortController()};
   activePlayback = current;
   trackVisit('attempt');
   $('watch-placeholder').hidden = true;
@@ -543,14 +612,14 @@ function renderWatch() {
   showWatchMessage(released ? sourceAvailability(season) : '');
   renderVoices(season,released);
   const entry = libriaEpisodes.get(season.alias)?.episodes.find(e=>Number(e.ordinal)===watchState.episode);
-  $('quality-control').hidden = !released || watchState.source !== 'aniliberty' || !entry;
+  $('quality-control').hidden = !!watchState.track || !released || watchState.source !== 'aniliberty' || !entry;
   if (entry && !activePlayback) configureQuality(entry);
-  if (released && watchState.source === 'aniliberty' && !limitedData()) {
+  if (released && !watchState.track && watchState.source === 'aniliberty' && !limitedData()) {
     loadHls().catch(()=>{});
   }
 
   for (const button of $('watch-sources').children) {
-    button.hidden = !releaseSources(season).includes(button.dataset.source);
+    button.hidden = !!season.voiceFile || !releaseSources(season).includes(button.dataset.source);
     button.setAttribute('aria-pressed',String(button.dataset.source === watchState.source));
   }
   [...$('one-punch-seasons').children].forEach((button,index) =>
@@ -641,8 +710,12 @@ async function loadWatchList(play = false) {
   episodeRequest = request;
   const season = watchSeasons[watchState.season];
   watchState.episodeNumbers = null;
+  watchState.nativeNumbers = [];
+  watchState.explicitVoice = null;
+  watchState.explicitPaid = false;
   watchState.listError = false;
   renderWatch();
+  const extraReady = loadReleaseVoices(season,request.signal);
   try {
     const episodes = await getLibriaEpisodes(season.alias,request.signal);
     if (request.signal.aborted) return;
@@ -663,12 +736,25 @@ async function loadWatchList(play = false) {
     if (!numbers.length && season.film && episodes.some(episode => Number(episode.ordinal) === 0 && episodeStream(episode))) {
       numbers.push(0);
     }
+    watchState.nativeNumbers = numbers;
     watchState.episodeNumbers = [...new Set(numbers)].sort((a,b) => a-b);
-    if (!watchState.episodeNumbers.includes(watchState.episode)) watchState.episode = watchState.episodeNumbers[0];
   } catch {
     if (request.signal.aborted) return;
     watchState.listError = true;
     trackVisit('error');
+  }
+  await extraReady;
+  if (request.signal.aborted) return;
+  const extra = releaseVoices.get(season.voiceFile);
+  if (extra && !(season.film && watchState.nativeNumbers.length)) {
+    const numbers = new Set(watchState.nativeNumbers);
+    for (const [number,rows] of Object.entries(extra)) {
+      if (!watchState.nativeNumbers.length || rows.some(row=>!subscriberTrack(row))) numbers.add(Number(number));
+    }
+    watchState.episodeNumbers = [...numbers].sort((a,b)=>a-b);
+  }
+  if (watchState.episodeNumbers?.length && !watchState.episodeNumbers.includes(watchState.episode)) {
+    watchState.episode = watchState.episodeNumbers[0];
   }
   if (!watchState.episodeNumbers?.length && season.kodik && supportsKodik()) {
     watchState.source = 'kodik';
