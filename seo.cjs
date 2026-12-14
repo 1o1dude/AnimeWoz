@@ -50,6 +50,8 @@ const index='<details class="shell" id="anime-index"><summary style="cursor:poin
 if(!html.includes('<!--anime-index-->'))throw Error('Missing index slot');
 fs.writeFileSync(home,html.replace('art/bg-hero.webp',images['bg-hero']).replace('src="app.js"','src="app.js?v='+jsHash+'"').replace('href="site.css"','href="site.css?v='+cssHash+'"').replace('<!--anime-index-->',()=>index));
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+map.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
+// Plain-text alternative for Search Console, generated from the same canonical URLs.
+fs.writeFileSync(path.join(out,'sitemap.txt'),map.join('\n')+'\n');
 const homeText=fs.readFileSync(home,'utf8');
 if (!homeText.includes('app.js?v=') || !homeText.includes('site.css?v=') ||
     map.length!==titles.length+1 || new Set(map).size!==map.length ||
