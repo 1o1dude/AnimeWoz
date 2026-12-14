@@ -239,6 +239,7 @@ function renderCatalog(append = false) {
       (state.genre === 'Все' || title.genres.includes(state.genre)) && terms.every((term) => search.includes(term));
   });
   const sort = $('sort').value;
+  if (sort === 'featured' && state.view === 'added') filtered.sort((a,b) => (b.batch || 0) - (a.batch || 0));
   if (sort === 'recent') filtered.sort((a,b) => (b.date || String(b.year)).localeCompare(a.date || String(a.year)));
   if (sort === 'title') filtered.sort((a,b) => a.name.localeCompare(b.name,'ru'));
   const visible = filtered.slice(0,state.visible);
@@ -369,23 +370,31 @@ function highlightSlide(entry) {
 }
 function chooseSlides(feed) {
   const pinned = highlights.map(highlightSlide).filter(Boolean);
-  const live = (Array.isArray(feed?.items) ? feed.items : []).filter((item) =>
-    typeof item.title === 'string' && item.title.length <= 165 && webUrl(item.url) &&
-    /^(www\.crunchyroll\.com|www\.netflix\.com|about\.netflix\.com)$/.test(new URL(item.url).hostname)
-  ).slice(0,4).map((item) => ({...item,label:'НОВОСТЬ О РЕЛИЗЕ'}));
+  const now = Date.now();
+  const live = (Array.isArray(feed?.items) ? feed.items : []).filter(item => {
+    const age = now - Date.parse(item?.publishedAt);
+    return age >= 0 && age <= 7 * 86400000 && typeof item.title === 'string' &&
+      item.title.length <= 108 && webUrl(item.url) &&
+      ['shikimori.io','shikimori.one','animecorner.me','anitrendz.net'].includes(new URL(item.url).host);
+  }).slice(0,4).map(item => ({
+    title:item.title, url:item.url, source:item.source, label:'НОВОСТИ АНИМЕ',
+    date:item.publishedAt.slice(0,10)
+  }));
   const recent = pinned.filter((item) => status(byId.get(item.titleId)) !== 'recent');
   const initial = recent.length ? recent : pinned;
-  slides = live.length ? [initial[0],...live,...initial.slice(1,4)].filter(Boolean) : initial;
+  slides = live.length ? [...live,...initial.slice(0,3)].filter(Boolean) : initial;
   slideIndex = 0;
   $('hero-dots').replaceChildren();
   renderSlide();
   restartCarousel();
+  return live.length;
 }
 function renderSlide() {
   const slide = slides[slideIndex];
   if (!slide) return;
   $('hero-label').textContent = slide.label;
   const heading = $('hero-title');
+  heading.classList.toggle('news-title', !slide.titleId);
   heading.textContent = slide.title;
   const date = slide.date ? dateLabel(slide.date,slide.dateUnknown) : '';
   $('hero-date').textContent = [date,slide.source].filter(Boolean).join(' · ');
@@ -524,15 +533,30 @@ function showHome() {
   homeReady = true;
   renderCatalog();
   chooseSlides(null);
-  $('feed-status').textContent = 'Подборка премьер проверена ' + dateLabel(snapshotDate);
-  if (location.protocol === 'file:' || navigator.connection?.saveData) return;
-  fetch('release-feed.json',{priority:'low',signal:AbortSignal.timeout(6000)})
-    .then(response => response.ok ? response.json() : null)
-    .then(feed => {
-      if (!feed?.items?.length || $('home-view').hidden) return;
-      chooseSlides(feed);
-      $('feed-status').textContent = 'Новости Crunchyroll проверены ' + dateLabel(feed.checkedAt?.slice(0,10));
-    }).catch(() => {});
+  const statusLine = $('feed-status');
+  const fallback = 'Подборка премьер от ' + dateLabel(snapshotDate);
+  statusLine.textContent = fallback;
+  if (location.protocol === 'file:') return;
+  let lastCheck = 0, lastEdition = '';
+  async function refreshNews() {
+    if (document.hidden || $('home-view').hidden || Date.now()-lastCheck < 900000) return;
+    lastCheck = Date.now();
+    try {
+      const response = await fetch('release-feed.json',{cache:'no-cache',signal:AbortSignal.timeout(9000)});
+      if (!response.ok) return;
+      const feed = await response.json();
+      const edition = JSON.stringify(feed.items?.filter(i=>Date.now()-Date.parse(i.publishedAt)<=604800000));
+      if (edition === lastEdition) return;
+      lastEdition = edition;
+      const live = chooseSlides(feed);
+      statusLine.textContent = live ? 'Новости · ' + slides[0].source + ' · ' +
+        (feed.cached ? 'сохранены ' : 'проверены ') + dateLabel(feed.checkedAt.slice(0,10)) : fallback;
+    } catch { /* Leave the catalog carousel usable offline. */ }
+  }
+  refreshNews();
+  document.addEventListener('visibilitychange',refreshNews);
+  window.addEventListener('hashchange',refreshNews);
+  setInterval(refreshNews,1800000);
 }
 
 // Anonymous daily tab counts. No title, search text or full page URL is sent.

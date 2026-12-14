@@ -188,12 +188,6 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 .detail-section p { color:#e1e9df; }
 .watch-guide { padding:11px 13px; border-left:2px solid #91b56f; background:#233023; border-radius:0 8px 8px 0; }
 .provider-note { margin-top:7px; font-size:.88rem; color:var(--muted); }
-.update { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 28px; align-items:center; padding:19px 24px; margin-top:21px; border:1px solid #3c5235; border-radius:13px; background:linear-gradient(115deg,#273a24,#1a251c 50%,#19221a); }
-.update .eyebrow { font-size:.78rem; }
-.update h2 { margin:5px 0; font-size:clamp(1.26rem,2.4vw,1.58rem); letter-spacing:-.025em; }
-.update p:last-child { color:#c2d0c0; font-size:.94rem; max-width:640px; }
-.update .quiet { white-space:nowrap; }
-@media (max-width:720px) { .update { grid-template-columns:1fr; padding:17px; margin-top:14px; } .update .quiet { justify-self:start; } }
 @media (max-width:420px) { .detail-info, .detail-info.no-poster { grid-template-columns:84px minmax(0,1fr); gap:12px; } .detail-pill { padding:2px 5px; } }
 
 .hero-cover { position:absolute; z-index:-1; top:10%; right:9%; height:76%; aspect-ratio:2/3; overflow:hidden; transform:rotate(5deg); border:1px solid #aeb9a179; border-radius:12px; box-shadow:0 12px 54px #08130bc4; }
@@ -307,11 +301,6 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 :root[data-theme="winter"] .hero-control:hover,
 :root[data-theme="winter"] .count { background:#304867; }
 :root[data-theme="winter"] .primary:hover { background:#ffe9ba; }
-:root[data-theme="winter"] .update {
-  background:linear-gradient(112deg,#253b53,#1a293f 72%);
-  border-color:#65819d;
-}
-:root[data-theme="winter"] .update p:last-child { color:#d6e5f6; }
 :root[data-theme="winter"] .poster,
 :root[data-theme="winter"] .detail-poster { border-color:#48627d; background:#24384e; }
 :root[data-theme="winter"] .watch-feature { background:linear-gradient(115deg,#27374a,#19283e); border-color:#526f8d; }
@@ -557,3 +546,6 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
   .sponsor strong { font-size:clamp(16px,5vw,21px); }
   .sponsor-link { margin:0; justify-self:start; font-size:13px; gap:6px; padding:8px 11px; }
 }
+
+.hero h1.news-title { font-size:clamp(25px,3.55vw,48px); line-height:1.09; letter-spacing:-.04em; text-wrap:balance; margin-top:12px; }
+@media(max-width:720px) { .hero h1.news-title { font-size:clamp(22px,6.6vw,32px); } }
