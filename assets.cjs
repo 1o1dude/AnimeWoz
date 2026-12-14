@@ -20,6 +20,7 @@ module.exports = function buildAssets(out) {
   }
   for(const name of ['hls-1.6.13.js','hls-LICENSE.txt']) fs.copyFileSync(file(name),path.join(out,name));
   const catalog = JSON.parse(read('catalog.json'));
+  catalog.voiceTracks = JSON.parse(read('voices.json'));
   for (const t of catalog.titles) if (images[t.id]) t.localCover = images[t.id];
   const js = ["'use strict';", ...Object.entries(catalog).map(([key,data])=>'const '+key+'='+JSON.stringify(data)+';'),read('app.js'),read('player.js')].join('\n');
   new vm.Script(js);

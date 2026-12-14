@@ -85,7 +85,50 @@ function supportsKodik() {
   return !isWatchPreview() && window.origin !== 'null' && /^https?:$/.test(location.protocol);
 }
 
+const voiceKey = 'animewoz.voice.v1';
+let preferredVoice = read(voiceKey,'');
+function voiceOptions(season, episode) {
+  return (voiceTracks[season.kodik] || []).filter(row => row[2] >= episode);
+}
+function pickVoice(season, episode) {
+  const choices = voiceOptions(season, episode);
+  return choices.find(row => row[0] === preferredVoice) || choices[0];
+}
+function renderVoices(season, released) {
+  const menu = $('watch-voice');
+  const native = watchState.source === 'aniliberty';
+  const tracks = supportsKodik() ? voiceOptions(season,watchState.episode) : [];
+  const selected = native ? 'AniLibria' : pickVoice(season,watchState.episode)?.[0] || season.kodikVoice || 'AniLibria';
+  const names = new Set([...(season.alias ? ['AniLibria'] : []),...tracks.map(row=>row[0]),selected]);
+  menu.replaceChildren(...Array.from(names,name => new Option(name,name,false,name===selected)));
+  menu.disabled = !released || names.size < 2;
+  const note = $('voice-note');
+  note.hidden = !released || names.size < 2;
+  note.textContent = 'Озвучки (' + names.size + ') · Запомним выбор на этом устройстве. При смене озвучки серия начнётся заново.';
+}
+$('watch-voice').addEventListener('change',event=>{
+  const season = watchSeasons[watchState.season];
+  const name = event.target.value;
+  const native = name === 'AniLibria' && season.alias;
+  if (!native && !voiceOptions(season,watchState.episode).some(row=>row[0]===name)) return;
+  const play = Boolean(activePlayback);
+  preferredVoice = name;
+  remember(voiceKey,name);
+  episodeRequest?.abort();
+  stopWatch();
+  watchStatus('');
+  watchState.source = native ? 'aniliberty' : 'kodik';
+  if (native && watchTitle !== favoriteTitle && !watchState.episodeNumbers?.length) {
+    loadWatchList(play);
+    return;
+  }
+  renderWatch();
+  if (play) playSelectedEpisode();
+});
+
 function primaryWatchSource(season) {
+  if (preferredVoice && preferredVoice !== 'AniLibria' && supportsKodik() &&
+      voiceOptions(season,1).some(row=>row[0]===preferredVoice)) return 'kodik';
   return season.alias ? 'aniliberty' : 'kodik';
 }
 
@@ -417,10 +460,11 @@ async function mountLibriaPlayer(current, season, episode, label) {
 function mountEmbed(current, season, episode, label) {
   const url = current.source === 'alloha'
     ? new URL(season.alloha[episode])
-    : new URL('https://kodikplayer.com/serial/' + season.kodik + '/720p');
+    : new URL('https://kodikplayer.com/serial/' + (pickVoice(season,episode)?.[1] || season.kodik) + '/720p');
   if (url.protocol !== 'https:') throw new Error('HTTPS required');
   if (current.source === 'kodik') {
     url.searchParams.set('episode',String(episode));
+    url.searchParams.set('auto_translation','false');
     url.searchParams.set('translations','false');
     url.searchParams.set('hide_selectors','true');
   }
@@ -497,8 +541,7 @@ function renderWatch() {
     : numbers ? 'Сейчас у источника нет доступных видео.' : 'Загружаю список серий…';
   $('watch-play-label').textContent = season.film ? 'Смотреть фильм' : 'Смотреть серию ' + watchState.episode;
   showWatchMessage(released ? sourceAvailability(season) : '');
-  const dub = watchState.source === 'kodik' ? season.kodikVoice || 'AniLibria' : 'AniLibria';
-  $('watch-voice').options[0].textContent = dub;
+  renderVoices(season,released);
   const entry = libriaEpisodes.get(season.alias)?.episodes.find(e=>Number(e.ordinal)===watchState.episode);
   $('quality-control').hidden = !released || watchState.source !== 'aniliberty' || !entry;
   if (entry && !activePlayback) configureQuality(entry);
@@ -538,6 +581,7 @@ function selectWatchSource(source) {
   episodeRequest?.abort();
   stopWatch();
   watchState.source = source;
+  if (source === 'aniliberty') { preferredVoice = 'AniLibria'; remember(voiceKey,preferredVoice); }
   watchStatus('');
   if (watchTitle !== favoriteTitle && source === 'aniliberty' && !watchState.episodeNumbers?.length) {
     loadWatchList(true);
@@ -571,7 +615,7 @@ function renderSeasonOptions() {
       watchState.listError = false;
       episodeRequest?.abort();
       watchStatus('');
-      if (!releaseSources(season).includes(watchState.source)) watchState.source = primaryWatchSource(season);
+      watchState.source = primaryWatchSource(season);
       prepareWatchSeason(wasPlaying);
     });
     return button;
@@ -675,6 +719,14 @@ function updateWatchRoute() {
       if (index) { index.open = true; index.scrollIntoView(); }
     }
     else if (location.hash === '#watch-catalog') showWatchCatalog();
+    else if (location.hash === '#voices') {
+      state.savedOnly = false;
+      state.view = 'voices';
+      state.genre = 'Все';
+      $('search').value = '';
+      updateCatalog();
+      $('catalog').scrollIntoView({behavior:'instant'});
+    }
     else if (location.hash === '#find-us') $('find-us').scrollIntoView();
     else if (location.hash === '#catalog') $('catalog').scrollIntoView();
     return;

@@ -226,6 +226,10 @@ function matchesView(title) {
   if (state.view === 'all') return true;
   if (state.view === 'added') return title.added || ["haikyu","mha","vinland","oshi","wind-breaker","mashle","sakamoto","golden-kamuy","code-geass","steins","cyberpunk","bocchi","gundam","kenshin","jjk"].includes(title.id);
   if (state.view === 'watch') return hasWatchPage(title);
+  if (state.view === 'voices') {
+    const seasons = title === favoriteTitle ? favoriteSeasons : catalogPlayback[title.id];
+    return seasons?.some(season => voiceTracks[season.kodik]?.length > 1);
+  }
   if (state.view === 'free') return freeEpisode(title);
   if (state.view === 'recent') return ['recent','airing'].includes(status(title));
   return status(title) === state.view;
@@ -477,6 +481,9 @@ for (const genre of genres) {
   $('genres').append(button);
 }
 document.querySelectorAll('.view-filter').forEach((button) => button.addEventListener('click',() => {
+  if (button.dataset.view === 'voices' || location.hash === '#voices') {
+    history.replaceState(null,'',button.dataset.view === 'voices' ? '#voices' : '#catalog');
+  }
   state.view = button.dataset.view;
   updateCatalog();
 }));
@@ -495,7 +502,7 @@ $('saved').addEventListener('click',() => {
 });
 document.querySelector('nav a[href="#catalog"]').addEventListener('click',() => {
   state.savedOnly = false;
-  if (['watch','added'].includes(state.view)) state.view = 'all';
+  if (['watch','added','voices'].includes(state.view)) state.view = 'all';
   updateCatalog();
 });
 $('reset').addEventListener('click',() => {
