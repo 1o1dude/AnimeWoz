@@ -1,3 +1,4 @@
+const animeWozHomeTitle = document.title;
 function measurePlayback(current) {
   let previous, elapsed = 0;
   function progress(time) {
@@ -796,7 +797,7 @@ function updateWatchRoute() {
   episodeRequest?.abort();
   stopWatch();
   if (!selected) {
-    document.title = 'AnimeWoz — каталог аниме и премьеры';
+    document.title = animeWozHomeTitle;
     showHome();
     const info = byId.get(/^#info=([a-z0-9-]+)$/.exec(route)?.[1]);
     if (info) openTitle(info);
