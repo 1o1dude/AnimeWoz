@@ -293,6 +293,25 @@
   const duo=document.createElement('button');duo.className='quiet';duo.textContent='Собрать дуэт за 5 монет';duo.onclick=team;
   answers.append(watch,duo,share,again);note.textContent='';title.focus()
  };
+ function dawn(){
+  const stages=[
+   ['01:00 · Пустая площадь','Аказа в 20 метрах. Спаси прохожего до рассвета. Кого берёшь?','В этом фанатском сценарии телепортация и территория недоступны.',[['Годзё без Бесконечности',1],['Канеки на пике сил',2]]],
+   ['00:45 · Годзё','Аказа рванул к прохожему. Куда направить «Синий»?','Справа от площади — пустой переулок.',[['Увести Аказу в сторону переулка',3],['Притянуть Аказу к себе и прохожему',5]]],
+   ['00:45 · Канеки','Канеки успевает развернуть кагуне. Твой ход?','Аказе достаточно одного удара по человеку.',[['Броситься в лобовую атаку',5],['Прикрыть прохожего и отступить',3]]],
+   ['00:05 · Первые лучи','Аказа отступает под навес. Прохожий у края тени.','Ты уже почти у цели.',[['Погнаться за Аказой',5],['Вывести человека на свет',4]]],
+   ['Рассвет · Спасён','Ты выиграл без единого смертельного удара.','Аказа остался в тени. Прохожий успел выйти на свет. Как справится второй герой?',[]],
+   ['Попытка не удалась','Аказа добрался до прохожего.','Ты отвлёкся на бой. Попробуй удержать дистанцию между Аказой и человеком.',[]]
+  ];
+  function go(i){
+   const [label,prompt,hint,opts]=stages[i];
+   next.hidden=true;step.textContent=label;title.textContent=prompt;note.textContent=hint;answers.replaceChildren();
+   function add(caption,fn){const b=document.createElement('button');b.type='button';b.className='quiet';b.textContent=caption;b.onclick=fn;answers.append(b)}
+   for(const [name,target] of opts)add(name,()=>go(target));
+   if(!opts.length){add('Сыграть заново',dawn);add('Угадать 5 аниме',start);add('Собрать дуэт',team)}
+   title.focus()
+  }
+  go(0)
+ }
  function team(){
   const roster=['Гию','Канеки','Рэнгоку','Годзё'];
   let chosen=[];
@@ -308,13 +327,13 @@
     action('Вызвать друга',async()=>{const text='Мой дуэт — '+title.textContent+'. Кого возьмёшь за 5 монет? '+location.origin+location.pathname+'?utm_source=share#duo';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note.textContent='Ссылка скопирована'}}catch(e){if(e.name!=='AbortError')note.textContent=text}});
     action('Сменить дуэт',team);
    }
-   action('Играть в квиз',start);title.focus()
+   action('Спасти прохожего до рассвета',dawn);action('Играть в квиз',start);title.focus()
   }
   render()
  }
  el('-close').onclick=()=>d.close();
- d.onclose=()=>{if(['#quiz','#duo'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
- function route(){if(['#quiz','#duo'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#duo'?team():start()}else if(d.open)d.close()}
+ d.onclose=()=>{if(['#quiz','#duo','#dawn'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+ function route(){if(['#quiz','#duo','#dawn'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#dawn'?dawn():location.hash==='#duo'?team():start()}else if(d.open)d.close()}
  window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route)
 })();
 </script>
