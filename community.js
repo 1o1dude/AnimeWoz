@@ -5,13 +5,45 @@ function action(text,fn,style='quiet'){
 }
 const communityHost='https://animewoz.adeptghost4096.chatgpt.site';
 const pagesHost=location.origin==='https://1o1dude.github.io';
+// Private mode fallback stays in this page's memory only.
+let tabSession='';
 async function requestApi(route,body){
- const res=await fetch((pagesHost?communityHost:'')+'/api/'+route,{credentials:pagesHost?'include':'same-origin',cache:'no-store',signal:AbortSignal.timeout(8000),
-  ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})}).catch(()=>{throw Error('Нет ответа от сервера. Проверь подключение и повтори попытку.')});
- if(!res.headers.get('Content-Type')?.includes('application/json')) throw Error('Сервер профилей не подключён');
- const data=await res.json();
- if(!res.ok)throw Error(data.error||'Попробуй ещё раз');
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+ const headers={};
+ if(body)headers['Content-Type']='application/json';
+ if(tabSession)headers.Authorization='Bearer '+tabSession;
+ let res,data;
+ try{
+  res=await fetch((pagesHost?communityHost:'')+'/api/'+route,{
+   method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,
+   credentials:tabSession||body?.sessionMode==='tab'?'omit':pagesHost?'include':'same-origin',
+   cache:'no-store',signal:ctrl.signal,redirect:'error'
+  });
+  if(!res.headers.get('Content-Type')?.includes('application/json'))throw Error();
+  data=await res.json();
+ }catch{throw Error('Нет ответа от сервера. Проверь подключение и повтори попытку.')}
+ finally{clearTimeout(timer)}
+ if(!res.ok){
+  if(res.status===401&&accountUser&&route!=='login'){
+   tabSession='';applyProfile({});refreshDiscussion();if(profileDialog.open)showProfile();
+   notice('Сеанс завершён. Войди снова.');
+  }
+  throw Error(data.error||'Попробуй ещё раз');
+ }
  return data;
+}
+async function authenticate(registering,credentials){
+ const data=await requestApi(registering?'register':'login',credentials);
+ const verified=await requestApi('me');
+ if(verified.name===data.name)return verified;
+ const temp=await requestApi('login',{...credentials,sessionMode:'tab'});
+ if(!/^[a-f0-9]{64}$/.test(temp.tabSession||''))throw Error('Браузер не сохранил вход. Обнови страницу.');
+ tabSession=temp.tabSession;
+ try{
+  const profile=await requestApi('me');
+  if(profile.name!==data.name)throw Error('Не удалось подтвердить вход.');
+  return profile;
+ }catch(e){tabSession='';throw e}
 }
 function applyProfile(data){
  accountUser=data.name||null;shelf=data.items||[];
@@ -79,20 +111,15 @@ function showProfile(){
   form.append(node('p','Сохраняй любимые аниме, возвращайся к сериям и обсуждай их. Ник виден в комментариях.'),help,user,pass,submit,mode,msg);
   form.onsubmit=async e=>{
    e.preventDefault();validate();if(!form.reportValidity())return;submit.disabled=mode.disabled=true;
-   try{const data=await requestApi(registering?'register':'login',{name:user.value,password:pass.value});
-    if(pagesHost){
-     const verified=await requestApi('me');
-     if(verified.name!==data.name){
-      msg.textContent=(registering?'Аккаунт создан. ':'')+'Браузер не сохранил вход. Открой AnimeWoz на сервере профилей и войди там. ';
-      const link=node('a','Открыть AnimeWoz');link.href=communityHost+'/'+location.hash;msg.append(link);return;
-     }
-    }
+   try{const data=await authenticate(registering,{name:user.value,password:pass.value});
+    pass.value='';
     applyProfile(data);refreshDiscussion();showProfile()}
    catch(err){msg.textContent=err.message}finally{submit.disabled=mode.disabled=false}
   };
   panel.append(form);user.focus();return;
  }
- panel.append(action('Выйти',async()=>{try{await queue;await requestApi('logout',{});applyProfile({});refreshDiscussion();profileDialog.close()}catch{notice('Не удалось выйти')}}));
+ if(tabSession)panel.append(node('p','Вход действует в этой вкладке до 6 часов. После обновления страницы войди снова. Список и история сохраняются в аккаунте.'));
+ panel.append(action('Выйти',async()=>{try{await queue;await requestApi('logout',{});tabSession='';applyProfile({});refreshDiscussion();profileDialog.close()}catch{notice('Не удалось выйти')}}));
  for(const [key,label,empty] of [['pin','Закреплено','Закрепи тайтл из списка или истории.'],['view','История просмотра','Серия появится здесь после 30 секунд просмотра.'],['heart','Мой список','Добавляй аниме сердечком на карточке.']]){
   const list=shelf.filter(r=>r.kind===key&&byId.has(r.item));
   panel.append(node('h3',label+' · '+list.length));
