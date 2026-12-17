@@ -327,6 +327,14 @@
     action('Вызвать друга',async()=>{const text='Мой дуэт — '+title.textContent+'. Кого возьмёшь за 5 монет? '+location.origin+location.pathname+'?utm_source=share#duo';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note.textContent='Ссылка скопирована'}}catch(e){if(e.name!=='AbortError')note.textContent=text}});
     action('Сменить дуэт',team);
    }
+   if(new URLSearchParams(location.search).get('utm_source')==='telegram'){
+    action('Ответы к ролику «По деталям»',()=>{
+     answers.replaceChildren();step.textContent='Бонус для @AnimeWoz';
+     title.textContent='Сколько угадал из трёх?';
+     note.textContent='Вода — «Клинок, рассекающий демонов». Белые волосы — «Токийский гуль». Свет — «Атака титанов».';
+     action('Угадать ещё 5 аниме',start);action('Сыграть до рассвета',dawn);action('К выбору дуэта',team);title.focus()
+    });
+   }
    action('Спасти прохожего до рассвета',dawn);action('Играть в квиз',start);title.focus()
   }
   render()
