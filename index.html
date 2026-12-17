@@ -228,11 +228,15 @@
 <div id="wq-answers"></div>
 <div id="wq-note" role="status"></div>
 <button type="button" id="wq-next" class="primary">Дальше</button>
+<div style="margin-top:18px;border-top:1px solid #77889955;padding-top:14px;font-size:14px;line-height:1.55">
+<div id="wq-score"></div>
+<a href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer" style="color:#8edbff;display:block;padding:9px 0">Новости аниме в Telegram · @AnimeWoz ↗</a>
+</div>
 </dialog>
 <script>
 (()=>{
  const bank=[
- ['Шпион, наёмная убийца и телепат живут под одной крышей. Кто они?','Семья шпиона','spy-family','Семья падшего ангела','Бродячие псы'],
+ ['Шпион, наёмная убийца и телепат живут под одной крышей. Кто они?','Семья шпиона','spy-family','Папаши-дружбаны','Бродячие псы'],
  ['Лучшие нападающие страны рискуют карьерой ради одного места в сборной.','Блю Лок','blue-lock','Волейбол!!','Баскетбол Куроко'],
  ['Сначала герои победили короля демонов. Только потом началась сама история.','Фрирен','frieren','Чёрный клевер','Реинкарнация безработного'],
  ['Его напарник похож на пса с ручкой стартера. Вместе они мечтали о хлебе с джемом.','Человек-бензопила','chainsaw','Токийский гуль','Магическая битва'],
@@ -246,6 +250,21 @@
  const el=id=>document.getElementById('wq'+id),d=el(''),title=el('-title'),step=el('-step'),answers=el('-answers'),note=el('-note'),next=el('-next');
  function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  let set,i,points,miss;
+ const score=el('-score'), key='animewoz.quiz.v1';
+ let record={best:0,run:0,day:0};
+ try{const x=JSON.parse(localStorage.getItem(key));if(x&&['best','run','day'].every(k=>Number.isSafeInteger(x[k])))record=x}catch{}
+ const day=()=>Math.floor((Date.now()+10800000)/86400000);
+ function showScore(done){
+  const now=day();
+  if(done){
+   record.best=Math.max(record.best,points);
+   if(now!==record.day)record.run=now===record.day+1?record.run+1:1;
+   record.day=now;
+   try{localStorage.setItem(key,JSON.stringify(record))}catch{}
+  }
+  score.textContent=record.day?'Рекорд на устройстве '+record.best+'/5 · Дней подряд '+(now-record.day>1?0:record.run)+(record.day===now?' · Завтра продолжим!':''):'Сыграй сегодня и начни серию дней подряд.';
+ }
+ showScore(false);
  function start(){set=mix(bank).slice(0,5);i=points=0;miss=null;draw()}
  function draw(){
   answers.replaceChildren();note.textContent='';next.hidden=true;
@@ -263,6 +282,7 @@
  }
  next.onclick=()=>{
   if(++i<5)return draw();
+  showScore(true);
   const pick=miss||set[0];answers.replaceChildren();next.hidden=true;step.textContent='Твой результат';
   title.textContent=points+' из 5'+(points===5?' — без промаха!':'');
   const watch=document.createElement('a');watch.className='primary';watch.href='#watch='+pick[2];watch.textContent='▶ Смотреть «'+pick[1]+'»';
@@ -270,11 +290,31 @@
   const share=document.createElement('button');share.className='quiet';share.textContent='Бросить вызов другу';
   const msg='У меня '+points+' из 5 в аниме-квизе. Сколько наберёшь ты? '+location.origin+location.pathname+'?utm_source=share#quiz';
   share.onclick=async()=>{try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);note.textContent='Вызов скопирован!'}}catch(e){if(e.name!=='AbortError')note.textContent=msg}};
-  answers.append(watch,share,again);note.textContent='';title.focus()
+  const duo=document.createElement('button');duo.className='quiet';duo.textContent='Собрать дуэт за 5 монет';duo.onclick=team;
+  answers.append(watch,duo,share,again);note.textContent='';title.focus()
  };
+ function team(){
+  const roster=['Гию','Канеки','Рэнгоку','Годзё'];
+  let chosen=[];
+  function render(){
+   const coins=5-chosen.reduce((a,x)=>a+x,0),ready=chosen.length===2;
+   answers.replaceChildren();next.hidden=true;note.textContent='';
+   step.textContent='Дуэт · Осталось монет — '+coins;
+   title.textContent=ready?chosen.map(x=>roster[x-1]).join(' + '):'Выбери двоих за 5 монет';
+   function action(text,fn,off=false){const b=document.createElement('button');b.className='quiet';b.textContent=text;b.onclick=fn;b.disabled=off;answers.append(b)}
+   if(!ready)roster.forEach((name,i)=>{const n=i+1,has=chosen.includes(n);action((has?'✓ ':'')+name+' · '+n,()=>{chosen=has?[]:chosen.concat(n);render()},!has&&n>coins)});
+   else{
+    note.textContent='Остальные идут за тобой. У твоей пары есть шанс?';
+    action('Вызвать друга',async()=>{const text='Мой дуэт — '+title.textContent+'. Кого возьмёшь за 5 монет? '+location.origin+location.pathname+'?utm_source=share#duo';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note.textContent='Ссылка скопирована'}}catch(e){if(e.name!=='AbortError')note.textContent=text}});
+    action('Сменить дуэт',team);
+   }
+   action('Играть в квиз',start);title.focus()
+  }
+  render()
+ }
  el('-close').onclick=()=>d.close();
- d.onclose=()=>{if(location.hash==='#quiz')history.replaceState(null,'',location.pathname+location.search)};
- function route(){if(location.hash==='#quiz'){if(!d.open){d.showModal();start()}}else if(d.open)d.close()}
+ d.onclose=()=>{if(['#quiz','#duo'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+ function route(){if(['#quiz','#duo'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#duo'?team():start()}else if(d.open)d.close()}
  window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route)
 })();
 </script>
