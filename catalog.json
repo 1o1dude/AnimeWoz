@@ -5046,6 +5046,125 @@
       "providers": [],
       "added": true,
       "batch": 20261214
+    },
+    {
+      "id": "bakuman",
+      "name": "Бакуман",
+      "english": "Bakuman",
+      "year": 2010,
+      "mal": 7674,
+      "genres": [
+        "Драма"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Один рисует, второй пишет. Два школьника решают пробиться в журнал манги и узнают, чего стоит каждую неделю начинать с чистого листа.",
+      "providers": [],
+      "batch": 100,
+      "added": true
+    },
+    {
+      "id": "astra",
+      "name": "Астра, затерянная в космосе",
+      "english": "Astra Lost in Space",
+      "year": 2019,
+      "mal": 39198,
+      "genres": [
+        "Фантастика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Девять школьников оказываются в тысячах световых лет от дома. На борту пустого корабля им предстоит выяснить, кто отправил их так далеко.",
+      "providers": [],
+      "batch": 100,
+      "added": true
+    },
+    {
+      "id": "bartender",
+      "name": "Бармен: Бокал бога",
+      "english": "Bartender: Glass of God",
+      "year": 2024,
+      "mal": 53407,
+      "genres": [
+        "Драма"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "В тихом баре Гиндзы Рю Сасакура подбирает напиток для каждого гостя и помогает людям решиться на трудный разговор.",
+      "providers": [],
+      "batch": 100,
+      "added": true
+    },
+    {
+      "id": "wolf-merchant",
+      "name": "Волчица и пряности: Торговец встречает мудрую волчицу",
+      "english": "Spice and Wolf: Merchant Meets the Wise Wolf",
+      "year": 2024,
+      "mal": 51122,
+      "genres": [
+        "Фэнтези"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Странствующий торговец Лоуренс берётся проводить волчицу Холо домой на север. Вместе они торгуются, спорят и учатся доверять друг другу.",
+      "providers": [],
+      "batch": 100,
+      "added": true
+    },
+    {
+      "id": "natsume-seven",
+      "name": "Тетрадь дружбы Нацумэ 7",
+      "english": "Natsume Yuujinchou Shichi",
+      "year": 2024,
+      "mal": 55823,
+      "genres": [
+        "Фэнтези"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Седьмой сезон. Нацумэ возвращает духам имена из тетради бабушки и узнаёт, какие обещания связывали её с миром ёкаев.",
+      "providers": [],
+      "batch": 100,
+      "added": true
+    },
+    {
+      "id": "lazarus",
+      "name": "Лазарь",
+      "english": "Lazarus",
+      "year": 2025,
+      "mal": 56038,
+      "genres": [
+        "Фантастика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Чудо-препарат оборачивается смертельной угрозой. У команды «Лазарь» есть месяц на поиски его создателя и противоядия.",
+      "providers": [],
+      "batch": 100,
+      "added": true
+    },
+    {
+      "id": "immortal-blade",
+      "name": "Клинок бессмертного",
+      "english": "Blade of the Immortal",
+      "year": 2019,
+      "mal": 39806,
+      "genres": [
+        "Экшен"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Рин ищет защитника и встречает бессмертного мечника Мандзи. Дорога к мести заставит обоих усомниться в цене возмездия.",
+      "providers": [],
+      "batch": 100,
+      "added": true
     }
   ],
   "highlights": [
@@ -6851,6 +6970,48 @@
       {
         "alias": "yumemiru-danshi-wa-genjitsushugisha",
         "name": "Сезон 1"
+      }
+    ],
+    "bakuman": [
+      {
+        "alias": "bakuman",
+        "name": "Бакуман"
+      }
+    ],
+    "astra": [
+      {
+        "alias": "kanata-no-astra",
+        "name": "Астра, затерянная в космосе"
+      }
+    ],
+    "bartender": [
+      {
+        "alias": "bartender-kami-no-glass",
+        "name": "Бармен: Бокал бога"
+      }
+    ],
+    "wolf-merchant": [
+      {
+        "alias": "ookami-to-koushinryou-merchant-meets-the-wise-wolf",
+        "name": "Волчица и пряности: Торговец встречает мудрую волчицу"
+      }
+    ],
+    "natsume-seven": [
+      {
+        "alias": "natsume-yuujinchou-shichi",
+        "name": "Тетрадь дружбы Нацумэ 7"
+      }
+    ],
+    "lazarus": [
+      {
+        "alias": "lazarus",
+        "name": "Лазарь"
+      }
+    ],
+    "immortal-blade": [
+      {
+        "alias": "mugen-no-juunin-immortal",
+        "name": "Клинок бессмертного"
       }
     ]
   },

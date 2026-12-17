@@ -108,7 +108,7 @@ function setFavorite(button, title, compact) {
 function toggleFavorite(title, button, compact) {
   if (favorites.has(title.id)) favorites.delete(title.id);
   else favorites.add(title.id);
-  remember(storageKey, [...favorites]);
+  if (accountUser) syncFavorite(title.id, favorites.has(title.id)); else remember(storageKey, [...favorites]);
   $('saved-count').textContent = favorites.size;
   if (state.savedOnly) renderCatalog();
   else {
@@ -226,6 +226,7 @@ function matchesView(title) {
   if (state.view === 'all') return true;
   if (state.view === 'added') return title.added || ["haikyu","mha","vinland","oshi","wind-breaker","mashle","sakamoto","golden-kamuy","code-geass","steins","cyberpunk","bocchi","gundam","kenshin","jjk"].includes(title.id);
   if (state.view === 'watch') return hasWatchPage(title);
+  if (state.view === 'kodik') return (title===favoriteTitle?favoriteSeasons:catalogPlayback[title.id])?.some(s=>s.kodik||s.hasKodik);
   if (state.view === 'voices') {
     const seasons = title === favoriteTitle ? favoriteSeasons : catalogPlayback[title.id];
     return seasons?.some(season => season.voiceFile || voiceTracks[season.kodik]?.length > 1);
@@ -254,7 +255,7 @@ function renderCatalog(append = false) {
     $('grid').replaceChildren(...visible.map(card));
   }
   $('catalog-title').textContent = state.savedOnly ? 'Мой список'
-    : state.view === 'watch' ? 'Уже можно смотреть на AnimeWoz' : 'Каталог аниме';
+    : state.view === 'kodik' ? 'Есть в Kodik' : state.view === 'watch' ? 'Уже можно смотреть на AnimeWoz' : 'Каталог аниме';
   $('results').textContent = filtered.length ? 'Показано ' + visible.length + ' из ' + filtered.length : 'Ничего не найдено';
   $('saved').setAttribute('aria-pressed',String(state.savedOnly));
   $('saved-count').textContent = favorites.size;
@@ -481,8 +482,8 @@ for (const genre of genres) {
   $('genres').append(button);
 }
 document.querySelectorAll('.view-filter').forEach((button) => button.addEventListener('click',() => {
-  if (button.dataset.view === 'voices' || location.hash === '#voices') {
-    history.replaceState(null,'',button.dataset.view === 'voices' ? '#voices' : '#catalog');
+  if (['voices','kodik'].includes(button.dataset.view) || ['#voices','#kodik'].includes(location.hash)) {
+    history.replaceState(null,'',['voices','kodik'].includes(button.dataset.view) ? '#'+button.dataset.view : '#catalog');
   }
   state.view = button.dataset.view;
   updateCatalog();

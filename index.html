@@ -42,6 +42,7 @@
       <a class="brand" href="#" aria-label="AnimeWoz, главная"><span class="mark" aria-hidden="true"></span>Anime<span>Woz</span></a>
       <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#watch-catalog" class="watch-catalog-link">Уже можно смотреть на AnimeWoz</a><a href="#premieres">Премьеры</a><a href="#admin-favorites" class="favorites-link">Любимые аниме админа</a><a class="find-link" href="#find-us">Найти нас</a></nav>
       <div class="top-actions">
+        <button class="quiet" id="account" type="button">Профиль</button>
         <button class="quiet theme-toggle" id="theme-toggle" type="button" aria-label="Зимняя тема" aria-pressed="false"><span aria-hidden="true">❄</span><span class="theme-label">Зима</span></button>
         <button class="saved quiet" id="saved" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> <span class="saved-label">Мой список</span> <span id="saved-count" class="count">0</span></button>
       </div>
@@ -80,6 +81,7 @@
         <div class="watch-layout" id="watch-layout">
           <div class="watch-media">
             <div class="watch-settings">
+              <div id="fast-sources" class="watch-sources"></div>
               <div id="watch-sources" class="watch-sources" role="group" aria-label="Источник видео"></div>
               <label class="watch-voice" id="quality-control" for="quality">Качество
                 <select id="quality"><option value="auto">Авто</option></select>
@@ -91,6 +93,7 @@
             </div>
             <p id="voice-note" role="status" hidden></p>
             <div class="watch-screen" id="watch-screen">
+              <button type="button" id="expand-screen" class="quiet" hidden>На весь экран</button>
               <div id="watch-placeholder" class="watch-placeholder">
                 <button type="button" class="primary watch-play" id="watch-play"><span class="play" aria-hidden="true"></span><span id="watch-play-label"></span></button>
                 <p id="watch-message" class="watch-message" hidden></p>
@@ -105,6 +108,10 @@
           <div class="watch-episodes" id="one-punch-episodes" role="group" aria-label="Серии"></div>
         </div>
         <div id="watch-upcoming" class="watch-upcoming" hidden><h3>Третий сезон · часть 2</h3><p>Премьера в Японии объявлена на <time datetime="2027-01-09">9 января 2027 года</time>. Для этого сезона пока нет подключённых серий.</p><a class="quiet" href="https://onepunchman-anime.net/news/archives/7997" target="_blank" rel="noopener noreferrer">Официальный анонс</a></div>
+      </section>
+      <section class="watch-panel" id="talk">
+        <h2>Обсуждение</h2><p id="talk-context"></p>
+        <div id="composer"></div><div id="thread"></div>
       </section>
       <p class="favorites-next" id="watch-admin-next"></p>
     </section>
@@ -159,6 +166,7 @@
           <button class="view-filter" type="button" aria-pressed="true" data-view="all">Все тайтлы</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="watch">С сериями</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="voices">Выбор озвучки</button>
+          <button class="view-filter" type="button" aria-pressed="false" data-view="kodik">Kodik</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="added">Недавно добавлено</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="classic">Классика</button>
           <button class="view-filter" type="button" aria-pressed="false" data-view="popular">Популярное</button>
@@ -189,6 +197,7 @@
       </div>
     </footer>
   </main>
+  <dialog id="profile" aria-label="Личный кабинет"><button class="quiet" id="close-profile">Закрыть</button><div id="profile-body"></div></dialog>
   <dialog id="details" aria-labelledby="detail-title">
     <button class="close quiet" id="close" type="button" aria-label="Закрыть">×</button>
     <div id="detail-body"></div>

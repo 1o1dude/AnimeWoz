@@ -1,7 +1,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const out=process.argv[2];
-const base='https://1o1dude.github.io/AnimeWoz/';
+const base=process.env.AW_BASE || 'https://1o1dude.github.io/AnimeWoz/';
 const home=path.join(out,'index.html');
 const html=fs.readFileSync(home,'utf8');
 const {titles,catalogPlayback:playback,catalogPosters:posters}=require('./catalog.json');
@@ -21,7 +21,7 @@ for(const t of titles){
  if(!/^[a-z0-9-]+$/.test(t.id)||!t.summary||!t.name)throw Error(t.id);
  const seasons=playback[t.id]||[];
  const player=base+'#'+(t.watchPage||'watch='+t.id);
- const art=images[t.id]?base+images[t.id]:[...(posters[t.id]||[]),t.poster].find(p=>/^https:\/\//.test(p));
+ const art=images[t.id]?new URL(images[t.id],base).href:[...(posters[t.id]||[]),t.poster].find(p=>/^https:\/\//.test(p));
  const name=t.name+(t.year?' ('+t.year+')':'');
  const title=name+(seasons.length?(t.format==='Фильм'?' — смотреть фильм':' — смотреть аниме онлайн'):' — описание аниме')+' | AnimeWoz';
  const summary=t.summary.replace(/\s+/g,' ').trim();
@@ -48,7 +48,7 @@ ${seasons.length>1?'<h2>Сезоны и выпуски</h2><div class="links">'+
 }
 const index='<details class="shell" id="anime-index"><summary style="cursor:pointer;padding:18px 0">Все аниме по алфавиту · '+titles.length+'</summary><div style="columns:240px;line-height:1.6">'+titles.sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(t=>'<div style="break-inside:avoid;padding:5px 0">'+link(t)+'</div>').join('')+'</div></details>';
 if(!html.includes('<!--anime-index-->'))throw Error('Missing index slot');
-fs.writeFileSync(home,html.replace('art/bg-hero.webp',images['bg-hero']).replace('src="app.js"','src="app.js?v='+jsHash+'"').replace('href="site.css"','href="site.css?v='+cssHash+'"').replace('<!--anime-index-->',()=>index));
+fs.writeFileSync(home,html.replace('art/haikyu.webp',images.haikyu||'art/haikyu.webp').replace('art/bg-hero.webp',images['bg-hero']).replace('src="app.js"','src="app.js?v='+jsHash+'"').replace('href="site.css"','href="site.css?v='+cssHash+'"').replace('<!--anime-index-->',()=>index));
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+map.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
 // Plain-text alternative for Search Console, generated from the same canonical URLs.
 fs.writeFileSync(path.join(out,'sitemap.txt'),map.join('\n')+'\n');

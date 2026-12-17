@@ -11,7 +11,9 @@ module.exports = function buildAssets(out) {
   const version = data => crypto.createHash('sha256').update(data).digest('hex').slice(0,12);
   const images = {};
   fs.mkdirSync(path.join(out, 'art'), {recursive:true});
-  for (const [id, encoded] of Object.entries(require('./covers.json'))) {
+  const local=fs.existsSync(file('covers.json'));
+  if(!local) for(const id of ['bg-hero','bg-one-punch-man','haikyu']) images[id]='https://1o1dude.github.io/AnimeWoz/art/'+id+'.webp';
+  for (const [id, encoded] of Object.entries(local?require('./covers.json'):{})) {
     const data = Buffer.from(encoded,'base64');
     if (!/^[a-z0-9-]+$/.test(id) || data.toString('ascii',8,12) !== 'WEBP') throw Error('Invalid image '+id);
     const name = 'art/'+id+'.webp';
@@ -28,13 +30,20 @@ module.exports = function buildAssets(out) {
     for (const season of seasons) {
       const entries = extra[season.alias];
       if (!entries) continue;
-      const data = JSON.stringify(entries);
+      season.hasKodik = Object.values(entries).some(rows=>rows.some(r=>typeof r[1]==='string'));
+      const tracks=[], keys=new Map(), episodes={};
+      for(const [number,rows] of Object.entries(entries)) episodes[number]=rows.map(([name,id,n])=>{
+        const key=JSON.stringify([name,id]);
+        if(!keys.has(key)) keys.set(key,tracks.push([name,id])-1);
+        return n==null ? keys.get(key) : [keys.get(key),n];
+      });
+      const data = JSON.stringify({tracks,episodes});
       season.voiceFile = 'voices/'+version(data)+'.json';
       write(season.voiceFile,data);
     }
   }
   for (const t of catalog.titles) if (images[t.id]) t.localCover = images[t.id];
-  const js = ["'use strict';", ...Object.entries(catalog).map(([key,data])=>'const '+key+'='+JSON.stringify(data)+';'),read('app.js'),read('player.js')].join('\n');
+  const js = ["'use strict';", ...Object.entries(catalog).map(([key,data])=>'const '+key+'='+JSON.stringify(data)+';'),read('app.js'),read('community.js'),read('player.js')].join('\n');
   new vm.Script(js);
   write('app.js',js);
   const css = read('site.css').replace(/art\/(bg-[a-z-]+)\.webp/g,(_,id)=>images[id] || (()=>{throw Error(id)})());
