@@ -6,6 +6,7 @@ function measurePlayback(current) {
     const delta = time - previous;
     previous = time;
     if (delta > 0 && delta <= 3) {
+      current.started = true;
       trackVisit('play');
       elapsed += delta;
       if (elapsed >= 30 && !current.logged) {
@@ -193,7 +194,7 @@ $('watch-voice').addEventListener('change',event=>{
 });
 
 function primaryWatchSource(season) {
-  if (season.kodik && supportsKodik() && state.view==='kodik') return 'kodik';
+  if (season.kodik && supportsKodik() && state.view==='kodik' && !(season.alias && preferredVoice==='AniLibria')) return 'kodik';
   if (preferredVoice && preferredVoice !== 'AniLibria' && supportsKodik() &&
       voiceOptions(season,1).some(row=>row[0]===preferredVoice)) return 'kodik';
   return season.alias ? 'aniliberty' : 'kodik';
@@ -544,6 +545,48 @@ function screenControls(current) {
   b.addEventListener('click',toggle,options);
   current.video?.addEventListener('dblclick',e=>{ e.preventDefault();toggle(); },options);
 }
+// A frame load is not proof of playback. Bound redirects before the first
+// time updates, and never retry the same embed automatically.
+function repeatedKodikLoad(current, now) {
+  if (current.source !== 'kodik' || current.started) return false;
+  current.loads = (current.loads || []).filter(t => now - t < 15000);
+  current.loads.push(now);
+  current.loadCount = (current.loadCount || 0) + 1;
+  return current.loads.length >= 3 || current.loadCount >= 5;
+}
+
+async function embedFailure(current, season, episode, message) {
+  if (current !== activePlayback || current.recovering) return;
+  if (current.source !== 'kodik' || current.started || !season.alias ||
+      !/^AniLibria(?:$|[. ])/i.test(current.dub)) {
+    playbackError(current,message+' Выбери другую озвучку или источник.');
+    return;
+  }
+  current.recovering = true;
+  clearTimeout(current.timer);
+  current.frame?.remove();
+  watchStatus('Kodik не запустился. Проверяю эту серию на AniLiberty…');
+  try {
+    const episodes = await getLibriaEpisodes(season.alias,current.controller.signal);
+    if (activePlayback !== current) return;
+    const numbers = episodes.filter(episodeStream).map(e=>Number(e.ordinal))
+      .filter(n=>Number.isInteger(n) && (n>0 || (season.film && n===0)));
+    if (!numbers.includes(episode)) throw Error('No matching stream');
+    episodeRequest?.abort();
+    stopWatch();
+    watchState.nativeNumbers = numbers;
+    watchState.episodeNumbers = [...new Set([...numbers,...(season.voiceFile ? watchState.episodeNumbers || [] : [])])].sort((a,b)=>a-b);
+    watchState.explicitVoice = 'AniLibria';
+    watchState.explicitPaid = false;
+    watchState.source = 'aniliberty';
+    watchState.listError = false;
+    renderWatch();
+    playSelectedEpisode();
+  } catch {
+    playbackError(current,message+' Выбери другую озвучку.');
+  }
+}
+
 function mountEmbed(current, season, episode, label) {
   const track = current.track;
   if (track && !subscriberTrack(track) && !/^(serial|video)\/\d+\/[0-9a-f]{32}$/.test(track[1])) throw Error('Bad player link');
@@ -570,11 +613,15 @@ function mountEmbed(current, season, episode, label) {
   current.frame = frame;
   measurePlayback(current);
   frame.addEventListener('load',() => {
-    if (activePlayback !== current) return;
+    if (activePlayback !== current || current.recovering) return;
+    if (repeatedKodikLoad(current,performance.now())) {
+      embedFailure(current,season,episode,'Kodik повторно загружает плеер.');
+      return;
+    }
     clearTimeout(current.timer);
     watchStatus(label);
-  });
-  frame.addEventListener('error',() => playbackError(current,'Встроенный источник недоступен.'));
+  },{signal:current.controller.signal});
+  frame.addEventListener('error',() => embedFailure(current,season,episode,'Встроенный источник недоступен.'),{signal:current.controller.signal});
   offerWatchFallback(true);
   $('watch-screen').append(frame);
   screenControls(current);
@@ -601,13 +648,16 @@ async function playSelectedEpisode() {
   const provider = source === 'anime365' ? 'Anime 365' : watchSources[source];
   const dub = $('watch-voice').selectedOptions[0].textContent;
   const label = [provider,dub,season.name,season.film ? '' : 'серия ' + episode].filter(Boolean).join(' · ');
-  const current = {source,track,item:[watchTitle.id,watchState.season,episode],controller:new AbortController()};
+  const current = {source,track,dub,item:[watchTitle.id,watchState.season,episode],controller:new AbortController()};
   activePlayback = current;
   trackVisit('attempt');
   $('watch-placeholder').hidden = true;
   $('watch-retry').hidden = false;
   watchStatus('Загружаю ' + provider + '…');
-  current.timer = setTimeout(() => playbackError(current,provider + ' не ответил. Попробуй перезапустить.'),24000);
+  current.timer = setTimeout(() => {
+    if (source === 'kodik') embedFailure(current,season,episode,'Kodik не ответил.');
+    else playbackError(current,provider + ' не ответил. Попробуй перезапустить.');
+  },24000);
   try {
     if (source === 'aniliberty') await mountLibriaPlayer(current,season,episode,label);
     else mountEmbed(current,season,episode,label);

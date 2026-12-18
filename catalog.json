@@ -5437,7 +5437,8 @@
       {
         "name": "Сезон 1",
         "kodik": "78383/5b1af6dac27f3addd091abd80df07b5a",
-        "kodikCount": 24
+        "kodikCount": 24,
+        "alias": "kusuriya-no-hitorigoto"
       }
     ],
     "spy-family": [
@@ -5658,7 +5659,8 @@
       {
         "name": "Сезон 1",
         "kodik": "29602/0b8ef757e0bf12bc2660f06c698ef4c9",
-        "kodikCount": 24
+        "kodikCount": 24,
+        "alias": "jujutsu-kaisen"
       },
       {
         "alias": "jujutsu-kaisen-season-2",
@@ -5678,7 +5680,8 @@
       {
         "name": "Сезон 1",
         "kodik": "16245/18e7db02606529e85b789048229456ca",
-        "kodikCount": 26
+        "kodikCount": 26,
+        "alias": "kimetsu-no-yaiba"
       },
       {
         "alias": "kimetsu-no-yaiba-mugen-ressha-hen-tv",
@@ -5701,7 +5704,8 @@
       {
         "name": "Сезон 1",
         "kodik": "56409/d2566bdf9c1f487cc5ac9774ca1acbfb",
-        "kodikCount": 12
+        "kodikCount": 12,
+        "alias": "ore-dake-level-up-na-ken"
       },
       {
         "alias": "ore-dake-level-up-na-ken-season-2-arise-from-the-shadow",
