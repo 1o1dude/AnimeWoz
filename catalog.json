@@ -5165,6 +5165,227 @@
       "providers": [],
       "batch": 100,
       "added": true
+    },
+    {
+      "id": "ani-35737",
+      "name": "Плутон",
+      "english": "Pluto",
+      "year": 2023,
+      "mal": 35737,
+      "genres": [
+        "Детектив"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Детектив Гезихт ищет убийцу сильнейших роботов мира. Его собственное имя тоже есть в списке целей.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-42923",
+      "name": "Скейт: Бесконечность",
+      "english": "SK8 the Infinity",
+      "year": 2021,
+      "mal": 42923,
+      "genres": [
+        "Спорт"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Рэки приводит друга на подпольную гонку в заброшенной шахте. Новичок впервые встаёт на скейт, зато на сноуборде он с детства.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-53887",
+      "name": "Семья шпиона: Код «Белый»",
+      "english": "Spy x Family Movie: Code White",
+      "year": 2023,
+      "mal": 53887,
+      "genres": [
+        "Комедия"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Поездка за рецептом десерта для школьного конкурса превращается в шпионскую операцию, когда Аня съедает чужую шоколадку.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-41433",
+      "name": "Акудама Драйв",
+      "english": "Akudama Drive",
+      "year": 2020,
+      "mal": 41433,
+      "genres": [
+        "Экшен"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Из-за одной монетки обычная девушка оказывается в компании самых опасных преступников Кансая. Чтобы выжить, ей приходится выдать себя за мошенницу.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-22789",
+      "name": "Баракамон",
+      "english": "Barakamon",
+      "year": 2014,
+      "mal": 22789,
+      "genres": [
+        "Комедия"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 4,
+      "summary": "Каллиграф Ханда уезжает на остров в поисках собственного стиля. Местные дети быстро объясняют, почему в его доме не бывает тихо.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-36563",
+      "name": "Мегалобокс",
+      "english": "Megalo Box",
+      "year": 2018,
+      "mal": 36563,
+      "genres": [
+        "Спорт"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Боец подпольного ринга решает попасть на престижный турнир. Соперники выходят в экзоскелетах, а он делает ставку на собственные кулаки.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-40056",
+      "name": "Дека-данс",
+      "english": "Deca-Dence",
+      "year": 2020,
+      "mal": 40056,
+      "genres": [
+        "Фантастика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Нацумэ мечтает защищать передвижную крепость от чудовищ. Пока ей доверяют только чистить броню, но её наставник знает о крепости больше, чем говорит.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-53411",
+      "name": "Папаши-дружбаны",
+      "english": "Buddy Daddies",
+      "year": 2023,
+      "mal": 53411,
+      "genres": [
+        "Комедия"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Двое наёмных убийц возвращаются с задания с четырёхлетней девочкой. Теперь им предстоит самое сложное — устроить её в детский сад.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-48849",
+      "name": "Сонни Бой",
+      "english": "Sonny Boy",
+      "year": 2021,
+      "mal": 48849,
+      "genres": [
+        "Фантастика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 4,
+      "summary": "Школа с тридцатью шестью учениками дрейфует между мирами. У каждого мира свои правила, и выяснить их можно только на собственном опыте.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-50709",
+      "name": "Ликорис Рикоил",
+      "english": "Lycoris Recoil",
+      "year": 2022,
+      "mal": 50709,
+      "genres": [
+        "Экшен"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 4,
+      "summary": "После проваленной операции Такину переводят в кафе. Её новая напарница одинаково ловко готовит кофе и уворачивается от пуль.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-35079",
+      "name": "Путешествие Кино: Прекрасный мир",
+      "english": "Kino no Tabi: The Beautiful World",
+      "year": 2017,
+      "mal": 35079,
+      "genres": [
+        "Приключения"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 4,
+      "summary": "Кино и говорящий мотоцикл Гермес путешествуют по странам с необычными законами. В каждой они проводят не больше трёх дней.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-43690",
+      "name": "Небесное вторжение",
+      "english": "High-Rise Invasion",
+      "year": 2021,
+      "mal": 43690,
+      "genres": [
+        "Экшен"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Юри оказывается на крыше высотки. Путь вниз закрыт, между домами висят шаткие мосты, а за ней уже идёт человек в маске.",
+      "providers": [],
+      "batch": 101,
+      "added": true
+    },
+    {
+      "id": "ani-59897",
+      "name": "Дракон-горничная госпожи Кобаяши: Одинокий дракон",
+      "english": "Miss Kobayashi’s Dragon Maid: A Lonely Dragon Wants to Be Loved",
+      "year": 2025,
+      "mal": 59897,
+      "genres": [
+        "Фэнтези"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Отец Канны приезжает за дочерью. Кобаяши и Тору пытаются понять, чего хочет сама Канна и где теперь её дом.",
+      "providers": [],
+      "batch": 101,
+      "added": true
     }
   ],
   "highlights": [
@@ -7012,6 +7233,86 @@
       {
         "alias": "mugen-no-juunin-immortal",
         "name": "Клинок бессмертного"
+      }
+    ],
+    "ani-35737": [
+      {
+        "alias": "pluto",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-42923": [
+      {
+        "alias": "sk",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-53887": [
+      {
+        "alias": "spy-x-family-movie-code-white",
+        "name": "Фильм",
+        "film": true
+      }
+    ],
+    "ani-41433": [
+      {
+        "alias": "akudama-drive",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-22789": [
+      {
+        "alias": "barakamon",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-36563": [
+      {
+        "alias": "megalo-box",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-40056": [
+      {
+        "alias": "deca-dence",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-53411": [
+      {
+        "alias": "buddy-daddies",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-48849": [
+      {
+        "alias": "sonny-boy",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-50709": [
+      {
+        "alias": "lycoris-recoil",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-35079": [
+      {
+        "alias": "kino-no-tabi",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-43690": [
+      {
+        "alias": "tenkuu-shinpan",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-59897": [
+      {
+        "alias": "kobayashi-san-chi-no-maid-dragon-samishigariya-no-ryuu",
+        "name": "Фильм",
+        "film": true
       }
     ]
   },

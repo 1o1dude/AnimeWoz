@@ -198,7 +198,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 /* Editorial favorites and episode player. */
 .favorites-link { color:var(--lime); }
 .favorites-link[aria-current=page] { box-shadow:inset 0 -2px var(--lime); }
-.favorites-mobile { display:none; }
+
 .favorites-view { margin-block:35px 75px; }
 .favorites-head h1 { margin:.12em 0; font-size:clamp(2.4rem,6.2vw,5.1rem); line-height:1.04; letter-spacing:-.07em; }
 .favorites-head p:last-child { color:var(--muted); }
@@ -232,7 +232,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 .favorites-next { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); }
 @media (max-width:980px) { .top-inner { gap:22px; } nav { gap:17px; } }
 @media (max-width:740px) { .watch-layout { grid-template-columns:1fr; } .watch-episodes { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-@media (max-width:720px) { .favorites-mobile { display:flex; padding-bottom:10px; } .favorites-mobile .favorites-link { font-size:.87rem; } .favorites-view { margin-top:22px; } .watch-panel-heading { display:grid; } .watch-panel-heading button { justify-self:start; } }
+@media (max-width:720px) {   .favorites-view { margin-top:22px; } .watch-panel-heading { display:grid; } .watch-panel-heading button { justify-self:start; } }
 @media (max-width:480px) { .watch-feature { grid-template-columns:1fr; } .watch-cover { width:min(155px,100%); margin-inline:auto; } .watch-meta { margin-top:10px; } }
 
 :root { --opm-cover: var(--inline-one-punch-man); }
@@ -245,7 +245,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 .catalog-watch .watch-episodes { max-height:clamp(240px,55vh,520px); overflow:auto; align-content:start; }
 #watch-back { display:inline-flex; margin-top:10px; }
 .watch-catalog-link[aria-current="page"], nav .watch-catalog-link { color:var(--lime); }
-@media (max-width:720px) { .favorites-mobile { flex-wrap:wrap; gap:7px 16px; } }
+@media (max-width:720px) {  }
 
 .top-actions { display:flex; margin-left:auto; align-items:center; gap:8px; }
 .top-actions .saved { margin-left:0; }
@@ -486,8 +486,8 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 }
 @media (max-width:720px) {
   .top-inner { gap:8px; flex-wrap:wrap; padding-block:8px; }
-  .top-inner nav { display:none; }
-  .favorites-mobile { font-size:.9rem; }
+  
+  
   .top-actions .quiet { min-height:40px; padding:7px 10px; }
   .watch-media, .watch-overview { min-width:0; overflow-wrap:anywhere; }
   .watch-layout, .watch-feature { grid-template-columns:minmax(0,1fr); }
@@ -515,7 +515,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 .socials strong{display:block;color:white;font-size:16px}
 .socials a span:last-child{margin-left:auto;font-size:19px}
 .find-link{white-space:nowrap}
-@media(max-width:720px){.favorites-mobile .find-link{font-size:.84rem;color:#97d7ff}.socials a{width:min(100%,240px)}}
+@media(max-width:720px){.socials a{width:min(100%,240px)}}
 
 .sponsor { margin-top:16px; }
 .sponsor a {
@@ -565,7 +565,13 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 .voice-provider { color:var(--lime); text-decoration:underline; }
 .watch-screen:fullscreen {width:100%;height:100%;background:#000;border:0;border-radius:0}
 #expand-screen {position:absolute;top:10px;right:10px;z-index:3;background:#08121fe6;color:#fff;padding:7px 12px;font-size:.86rem}
-#expand-screen:not(:hover):not(:focus){opacity:.75}
+#expand-screen {transition:opacity .2s ease}
+.watch-screen:fullscreen #expand-screen:not(:focus-visible) {
+  opacity:0;visibility:hidden;transition:opacity .2s 1.8s,visibility 0s 2s;
+}
+@media (prefers-reduced-motion:reduce) {
+  #expand-screen {transition-duration:0s}
+}
 #profile{background:var(--bg,#11181f);color:var(--text);max-height:85dvh}
 #close-profile{float:right}
 #profile-body h2{overflow-wrap:anywhere}
@@ -583,3 +589,28 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 .aw-toast{position:fixed;bottom:22px;left:5%;z-index:200;background:#202733;color:white;padding:14px;border-radius:12px}
 @media(max-width:540px){.top-actions .saved-label,.top-actions .theme-label{display:none}.top-inner{flex-wrap:wrap}#account{font-size:.8rem}#profile{padding:14px}.watch-skip{bottom:50px;min-height:34px}}
 .episode-jump {grid-column:1/-1;width:100%;min-width:0} .watch-screen:fullscreen .watch-skip{bottom:calc(68px + env(safe-area-inset-bottom))}
+
+/* Keep the five destinations together without clipping long labels. */
+.top-inner nav {display:flex;flex-wrap:nowrap;white-space:nowrap;gap:clamp(12px,1.3vw,20px)}
+.top-inner nav a {display:flex;align-items:center;min-height:40px}
+.socials p {max-width:62ch;color:var(--muted);margin-top:6px;line-height:1.5}
+@media(max-width:1300px) {
+  .top-inner {flex-wrap:wrap;gap:4px 12px;padding-block:10px}
+  .top-inner nav {order:3;flex-basis:100%;justify-content:space-between}
+}
+@media(max-width:760px) {
+  .top-inner nav {display:grid;grid-template-columns:repeat(3,1fr);gap:0 6px;font-size:.88rem}
+  .top-inner nav a {justify-content:center}
+  .top-inner nav .favorites-link {grid-column:span 2}
+  .top-actions .theme-label,.top-actions .saved-label {display:none}
+}
+@media(max-width:450px) {
+  .top-inner {gap:4px}
+  .top-inner .brand {font-size:1.2rem}
+  .top-actions .quiet {padding-inline:6px}
+}
+@media(max-width:380px) {
+  .top-inner {justify-content:center}
+  .top-actions {margin-inline:auto}
+  .top-inner nav {font-size:.8rem}
+}

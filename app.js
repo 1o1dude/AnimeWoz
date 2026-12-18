@@ -498,12 +498,15 @@ $('search').addEventListener('input',updateCatalog);
 $('sort').addEventListener('change',updateCatalog);
 $('more').addEventListener('click',() => { state.visible += pageSize; renderCatalog(true); });
 $('saved').addEventListener('click',() => {
-  state.savedOnly = !state.savedOnly; state.view = 'all'; state.genre = 'Все'; $('search').value = '';
-  updateCatalog(); $('catalog').scrollIntoView();
+  const fromWatch = $('home-view').hidden;
+  state.savedOnly = fromWatch || !state.savedOnly; state.view = 'all'; state.genre = 'Все'; $('search').value = '';
+  updateCatalog();
+  if (fromWatch) location.hash = '#catalog';
+  else $('catalog').scrollIntoView();
 });
 document.querySelector('nav a[href="#catalog"]').addEventListener('click',() => {
   state.savedOnly = false;
-  if (['watch','added','voices'].includes(state.view)) state.view = 'all';
+  if (['watch','added','voices','kodik'].includes(state.view)) state.view = 'all';
   updateCatalog();
 });
 $('reset').addEventListener('click',() => {

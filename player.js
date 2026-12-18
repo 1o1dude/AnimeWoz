@@ -530,7 +530,11 @@ function screenControls(current) {
   const box=$('watch-screen'), b=$('expand-screen'), options={signal:current.controller.signal};
   if (!box.requestFullscreen || !document.fullscreenEnabled) return;
   b.hidden=false;
-  const label=()=>b.textContent=document.fullscreenElement===box?'Свернуть':'На весь экран';
+  const label=()=>{
+    const full=document.fullscreenElement===box;
+    b.textContent=full?'Свернуть':'На весь экран';
+    if (full && document.activeElement===b) b.blur();
+  };
   label();
   document.addEventListener('fullscreenchange',label,options);
   const toggle=async()=>{
@@ -897,6 +901,7 @@ function updateWatchRoute() {
       $('catalog').scrollIntoView({behavior:'instant'});
     }
     else if (location.hash === '#find-us') $('find-us').scrollIntoView();
+    else if (location.hash === '#premieres') $('premieres').scrollIntoView();
     else if (location.hash === '#catalog') $('catalog').scrollIntoView();
     return;
   }
