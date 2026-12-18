@@ -482,9 +482,10 @@ for (const genre of genres) {
   $('genres').append(button);
 }
 document.querySelectorAll('.view-filter').forEach((button) => button.addEventListener('click',() => {
-  if (['voices','kodik'].includes(button.dataset.view) || ['#voices','#kodik'].includes(location.hash)) {
-    history.replaceState(null,'',['voices','kodik'].includes(button.dataset.view) ? '#'+button.dataset.view : '#catalog');
+  if (['voices','kodik','added'].includes(button.dataset.view) || ['#voices','#kodik','#added'].includes(location.hash)) {
+    history.replaceState(null,'',['voices','kodik','added'].includes(button.dataset.view) ? '#'+button.dataset.view : '#catalog');
   }
+  if (button.dataset.view === 'added') state.savedOnly = false;
   state.view = button.dataset.view;
   updateCatalog();
 }));

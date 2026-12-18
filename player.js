@@ -892,9 +892,10 @@ function updateWatchRoute() {
       if (index) { index.open = true; index.scrollIntoView(); }
     }
     else if (location.hash === '#watch-catalog') showWatchCatalog();
-    else if (['#voices','#kodik'].includes(location.hash)) {
+    else if (['#voices','#kodik','#added'].includes(location.hash)) {
       state.savedOnly = false;
       state.view = location.hash.slice(1);
+      if (state.view === 'added') $('sort').value = 'featured';
       state.genre = 'Все';
       $('search').value = '';
       updateCatalog();
