@@ -43,6 +43,11 @@
 #wq-answers{display:grid;gap:10px}#wq-answers>*{min-height:48px;white-space:normal;text-align:left;justify-content:flex-start}
 #wq-answers .right{border:1px solid #c9fc75;color:#c9fc75;opacity:1}#wq-note{margin:12px 0;overflow-wrap:anywhere}#wq-next[hidden]{display:none}
 </style>
+<style>
+.aw-news{display:inline-flex;align-items:center;gap:8px;color:#90dafe;font-size:14px;line-height:1.35;font-weight:600;min-height:44px;text-decoration:none;margin:0 0 10px}
+.aw-news svg{flex:none}.aw-news:hover span,.aw-news:focus-visible span{text-decoration:underline}
+#wq-answers .aw-news{background:#12354c;color:#b8eaff;padding:10px 14px;border-radius:14px;margin:0}
+</style>
 </head>
 <body>
   <div class="winter-snow" id="winter-snow" aria-hidden="true"></div>
@@ -119,6 +124,7 @@
       </section>
       <section class="watch-panel" id="talk">
         <h2>Обсуждение</h2><p id="talk-context"></p>
+        <a class="aw-news" href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11 21 3q2-1 1.5 1L19 20q-.3 1.5-2 .4L10 15l8-8-10 7-6-2q-1-.5 0-1Z"/></svg><span>Обсудить аниме в Telegram</span> ↗</a>
         <div id="composer"></div><div id="thread"></div>
       </section>
       <p class="favorites-next" id="watch-admin-next"></p>
@@ -186,6 +192,7 @@
         <label class="sort"><span class="sr-only">Сортировка</span><select id="sort"><option value="featured">По подборке</option><option value="recent">Сначала новые</option><option value="title">По названию</option></select></label>
       </div>
       <div id="genres" class="genres" role="group" aria-label="Фильтр по жанру"></div>
+      <a class="aw-news" href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11 21 3q2-1 1.5 1L19 20q-.3 1.5-2 .4L10 15l8-8-10 7-6-2q-1-.5 0-1Z"/></svg><span>Анонсы и обсуждения в Telegram</span> ↗</a>
       <div id="grid" class="grid"></div>
       <div id="empty" class="empty" hidden><p id="empty-copy"></p><button id="reset" class="quiet" type="button">Сбросить фильтры</button></div>
       <div class="catalog-more"><button id="more" class="quiet" type="button" hidden>Показать ещё</button></div>
@@ -229,7 +236,7 @@
 <button type="button" id="wq-next" class="primary">Дальше</button>
 <div style="margin-top:18px;border-top:1px solid #77889955;padding-top:14px;font-size:14px;line-height:1.55">
 <div id="wq-score"></div>
-<a href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer" style="color:#8edbff;display:block;padding:9px 0">Новости аниме в Telegram · @AnimeWoz ↗</a>
+<a id="wq-tg" href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer" style="color:#8edbff;display:block;padding:9px 0">Новости аниме в Telegram · @AnimeWoz ↗</a>
 </div>
 </dialog>
 <script>
@@ -248,6 +255,15 @@
  ];
  const el=id=>document.getElementById('wq'+id),d=el(''),title=el('-title'),step=el('-step'),answers=el('-answers'),note=el('-note'),next=el('-next');
  function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ const channel=el('-tg');
+ function invite(label){
+  channel.hidden=!!label;
+  channel.style.display=label?'none':'block';
+  if(!label)return;
+  const a=channel.cloneNode(false);
+  a.removeAttribute('id');a.removeAttribute('style');a.hidden=false;
+  a.className='aw-news';a.textContent=label+' ↗';answers.append(a)
+ }
  let set,i,points,miss;
  const score=el('-score'), key='animewoz.quiz.v1';
  let record={best:0,run:0,day:0};
@@ -265,7 +281,7 @@
  }
  showScore(false);
  function start(){set=mix(bank).slice(0,5);i=points=0;miss=null;draw()}
- function draw(){
+ function draw(){invite();
   answers.replaceChildren();note.textContent='';next.hidden=true;
   step.textContent='Вопрос '+(i+1)+' / 5　 ·　 Верно '+points;
   const [prompt,correct,id,a,b]=set[i];title.textContent=prompt;
@@ -290,7 +306,7 @@
   const msg='У меня '+points+' из 5 в аниме-квизе. Сколько наберёшь ты? '+location.origin+location.pathname+'?utm_source=share#quiz';
   share.onclick=async()=>{try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);note.textContent='Вызов скопирован!'}}catch(e){if(e.name!=='AbortError')note.textContent=msg}};
   const duo=document.createElement('button');duo.className='quiet';duo.textContent='Собрать дуэт за 5 монет';duo.onclick=team;
-  answers.append(watch,duo,share,again);note.textContent='';title.focus()
+  invite('Обсудить результат в Telegram');answers.append(watch,duo,share,again);note.textContent='';title.focus()
  };
  function dawn(){
   const stages=[
@@ -306,7 +322,13 @@
    next.hidden=true;step.textContent=label;title.textContent=prompt;note.textContent=hint;answers.replaceChildren();
    function add(caption,fn){const b=document.createElement('button');b.type='button';b.className='quiet';b.textContent=caption;b.onclick=fn;answers.append(b)}
    for(const [name,target] of opts)add(name,()=>go(target));
-   if(!opts.length){add('Сыграть заново',dawn);add('Угадать 5 аниме',start);add('Собрать дуэт',team)}
+   invite(opts.length?null:'Кого бы ты взял? Обсудить в Telegram');
+   if(!opts.length){
+    add('Бросить вызов другу',async()=>{
+     const text=(i===4?'У меня получилось спасти прохожего.':'У меня Аказа добрался до прохожего.')+' А ты продержишься до рассвета? '+location.origin+location.pathname+'?utm_source=share#dawn';
+     try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note.textContent='Ссылка скопирована'}}catch(e){if(e.name!=='AbortError')note.textContent=text}
+    });
+    add('Сыграть заново',dawn);add('Угадать 5 аниме',start);add('Собрать дуэт',team)}
    title.focus()
   }
   go(0)
@@ -320,6 +342,7 @@
    step.textContent='Дуэт · Осталось монет — '+coins;
    title.textContent=ready?chosen.map(x=>roster[x-1]).join(' + '):'Выбери двоих за 5 монет';
    function action(text,fn,off=false){const b=document.createElement('button');b.className='quiet';b.textContent=text;b.onclick=fn;b.disabled=off;answers.append(b)}
+   invite(ready?"Обсудить дуэт в Telegram":null);
    if(!ready)roster.forEach((name,i)=>{const n=i+1,has=chosen.includes(n);action((has?'✓ ':'')+name+' · '+n,()=>{chosen=has?[]:chosen.concat(n);render()},!has&&n>coins)});
    else{
     note.textContent='Остальные идут за тобой. У твоей пары есть шанс?';
@@ -328,7 +351,7 @@
    }
    if(new URLSearchParams(location.search).get('utm_source')==='telegram'){
     action('Ответы к ролику «По деталям»',()=>{
-     answers.replaceChildren();step.textContent='Бонус для @AnimeWoz';
+     answers.replaceChildren();invite();step.textContent='Бонус для @AnimeWoz';
      title.textContent='Сколько угадал из трёх?';
      note.textContent='Вода — «Клинок, рассекающий демонов». Белые волосы — «Токийский гуль». Свет — «Атака титанов».';
      action('Угадать ещё 5 аниме',start);action('Сыграть до рассвета',dawn);action('К выбору дуэта',team);title.focus()
