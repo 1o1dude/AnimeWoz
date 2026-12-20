@@ -242,11 +242,44 @@
 #dad footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:0}
 #dad footer a{color:#98dcff;font-size:14px}
 </style>
+<dialog id="trost" aria-labelledby="tr-question" style="width:min(92vw,480px);box-sizing:border-box;padding:24px;border-radius:22px;border:1px solid #6c5744;color:#fff;background:linear-gradient(145deg,#32241e,#121823 65%);line-height:1.55">
+<button type="button" class="quiet" style="float:right" aria-label="Закрыть вопрос">×</button>
+<small style="color:#ffc789">АТАКА ТИТАНОВ · СПОЙЛЕРЫ 1 СЕЗОНА</small>
+<h2 id="tr-question" style="line-height:1.2;margin:16px 0">Где был Эрен в своём видении, пока за Трост шёл бой?</h2>
+<div id="tr-picks" style="display:grid;gap:10px">
+<button class="quiet">У моря с Армином</button>
+<button class="quiet">Дома с семьёй</button>
+<button class="quiet">В подвале отца</button>
+</div>
+<div id="tr-answer" hidden>
+<strong style="color:#ffc789" role="status"></strong>
+<p>Эрен видит свой дом. Мама жива, а Армин за окном напоминает ему, что они мечтали увидеть мир за стенами.</p>
+<p><b>Версия</b> · Может, Эрену было проще остаться в этом сне, чем ещё раз потерять семью?</p>
+<a class="primary" href="#watch=aot">Открыть первый сезон</a>
+<p><a href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer" style="color:#9edbff">AnimeWoz в Telegram ↗</a></p>
+</div>
+</dialog>
+<script>
+(()=>{
+ const d=document.getElementById('trost'),answers=d.querySelector('#tr-picks'),reveal=d.querySelector('#tr-answer');
+ function openQuestion(){
+  if(location.hash!=='#trost'){if(d.open)d.close();return}
+  answers.style.display='grid';reveal.hidden=true;if(!d.open)d.showModal()
+ }
+ d.querySelector('button').onclick=()=>d.close();
+ d.onclose=()=>{if(location.hash==='#trost')history.replaceState(null,'',location.pathname+location.search)};
+ Array.from(answers.children).forEach((btn,i)=>btn.onclick=()=>{
+  answers.style.display='none';reveal.hidden=false;reveal.querySelector('strong').textContent=i===1?'Верно! Он снова дома.':'Он был дома с семьёй.';reveal.querySelector('a').focus({preventScroll:true})
+ });
+ window.addEventListener('DOMContentLoaded',openQuestion);window.addEventListener('hashchange',openQuestion)
+})();
+</script>
 <dialog id="dad" aria-labelledby="dad-title">
 <button type="button" class="quiet" style="float:right" aria-label="Закрыть подборку">×</button>
 <small>ANIMEWOZ / НА ВЕЧЕР</small>
 <h2 id="dad-title">Что показать бате?</h2>
 <div id="dad-list"></div>
+<a href="#trost" style="display:block;margin:16px 0 0;color:#ffca91;font-size:15px">Что видел Эрен внутри титана? Проверить себя →</a>
 <footer><button type="button" class="quiet" id="dad-send">Отправить бате</button><a href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer">Telegram AnimeWoz ↗</a></footer>
 <div role="status" style="overflow-wrap:anywhere;font-size:14px"></div>
 </dialog>
@@ -260,7 +293,7 @@
    const item=titles.find(t=>pattern.test(t.name)&&hasWatchPage(t));
    if(!item)continue;
    const a=document.createElement('a'),img=document.createElement('img'),copy=document.createElement('div');
-   a.href=item.id==='one-punch-man'?'#admin-favorites':'#watch='+item.id+'&season=1';
+   a.href=item.id==='one-punch-man'?'#admin-favorites':'#watch='+item.id;
    img.alt='';copy.innerHTML='<strong></strong><span></span><em>▶ К первой серии</em>';
    copy.children[0].textContent=item.name;copy.children[1].textContent=line;
    a.append(img,copy);list.append(a);cover(img,item,true)
