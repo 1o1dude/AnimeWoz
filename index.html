@@ -226,6 +226,57 @@
     </article>
   </template>
 
+<style>
+#dad{box-sizing:border-box;width:min(94vw,520px);padding:22px;max-height:92dvh;overflow:auto;background:#111921;border:1px solid #43505c;border-radius:22px;color:#fff;text-align:left}
+#dad::backdrop{background:#04080ed9}
+#dad h2{font-size:clamp(23px,6vw,32px);line-height:1.12;margin:14px 0 18px}
+#dad small{color:#c9fc75;letter-spacing:1px;font-weight:700}
+#dad-list{display:grid;gap:10px}
+#dad-list a{display:flex;align-items:center;text-decoration:none;background:#1e2935;padding:8px;gap:12px;border-radius:14px;color:#fff}
+#dad-list a:hover,#dad-list a:focus-visible{background:#304155}
+#dad-list img{width:55px;height:78px;border-radius:8px;object-fit:cover;flex:none}
+#dad-list strong,#dad-list em{display:block;font-style:normal}
+#dad-list strong{font-size:17px}
+#dad-list span{font-size:14px;line-height:1.4;color:#c1cedc}
+#dad-list em{font-size:13px;font-weight:bold;color:#c9fc75;margin-top:3px}
+#dad footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:0}
+#dad footer a{color:#98dcff;font-size:14px}
+</style>
+<dialog id="dad" aria-labelledby="dad-title">
+<button type="button" class="quiet" style="float:right" aria-label="Закрыть подборку">×</button>
+<small>ANIMEWOZ / НА ВЕЧЕР</small>
+<h2 id="dad-title">Что показать бате?</h2>
+<div id="dad-list"></div>
+<footer><button type="button" class="quiet" id="dad-send">Отправить бате</button><a href="https://t.me/AnimeWoz" target="_blank" rel="noopener noreferrer">Telegram AnimeWoz ↗</a></footer>
+<div role="status" style="overflow-wrap:anywhere;font-size:14px"></div>
+</dialog>
+<script>
+(()=>{
+ const box=document.getElementById('dad'),list=document.getElementById('dad-list');
+ function show(){
+  if(location.hash!=='#dad'){if(box.open)box.close();return}
+  list.replaceChildren();
+  for(const [pattern,line] of [[/^Атака титанов$/i,'«А что там за стеной?»'],[/^Тетрадь смерти$/i,'«Я бы его за пять минут вычислил»'],[/^Ванпанчмен$/i,'«Так он всех с одного удара? И в чём прикол?»'],[/^Семья шпиона$/i,'«Тихо, я за мелкую переживаю»']]){
+   const item=titles.find(t=>pattern.test(t.name)&&hasWatchPage(t));
+   if(!item)continue;
+   const a=document.createElement('a'),img=document.createElement('img'),copy=document.createElement('div');
+   a.href=item.id==='one-punch-man'?'#admin-favorites':'#watch='+item.id+'&season=1';
+   img.alt='';copy.innerHTML='<strong></strong><span></span><em>▶ К первой серии</em>';
+   copy.children[0].textContent=item.name;copy.children[1].textContent=line;
+   a.append(img,copy);list.append(a);cover(img,item,true)
+  }
+  if(!box.open)box.showModal();
+ }
+ box.querySelector('button').onclick=()=>box.close();
+ box.onclose=()=>{if(location.hash==='#dad')history.replaceState(null,'',location.pathname+location.search)};
+ document.getElementById('dad-send').onclick=async()=>{
+  const text='Пап, выбирай. Только одну серию, договорились? '+location.origin+location.pathname+'?utm_source=share#dad';
+  const status=box.querySelector('[role=status]');
+  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);status.textContent='Ссылка скопирована'}}catch(e){if(e.name!=='AbortError')status.textContent=text}
+ };
+ window.addEventListener('hashchange',show);window.addEventListener('DOMContentLoaded',show)
+})();
+</script>
 <dialog id="wq" aria-labelledby="wq-title">
 <button type="button" class="quiet" id="wq-close" aria-label="Закрыть викторину">×</button>
 <b>▶ AnimeWoz　 /　 КВИЗ</b>
@@ -260,6 +311,7 @@
   channel.hidden=!!label;
   channel.style.display=label?'none':'block';
   if(!label)return;
+  const pickDad=document.createElement('a');pickDad.href='#dad';pickDad.className='primary';pickDad.textContent='Что показать бате? Выбрать сериал';answers.append(pickDad);
   const a=channel.cloneNode(false);
   a.removeAttribute('id');a.removeAttribute('style');a.hidden=false;
   a.className='aw-news';a.textContent=label+' ↗';answers.append(a)
