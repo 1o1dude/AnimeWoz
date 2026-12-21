@@ -564,14 +564,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
 
 .voice-provider { color:var(--lime); text-decoration:underline; }
 .watch-screen:fullscreen {width:100%;height:100%;background:#000;border:0;border-radius:0}
-#expand-screen {position:absolute;top:10px;right:10px;z-index:3;background:#08121fe6;color:#fff;padding:7px 12px;font-size:.86rem}
-#expand-screen {transition:opacity .2s ease}
-.watch-screen:fullscreen #expand-screen:not(:focus-visible) {
-  opacity:0;visibility:hidden;transition:opacity .2s 1.8s,visibility 0s 2s;
-}
-@media (prefers-reduced-motion:reduce) {
-  #expand-screen {transition-duration:0s}
-}
+
 #profile{background:var(--bg,#11181f);color:var(--text);max-height:85dvh}
 #close-profile{float:right}
 #profile-body h2{overflow-wrap:anywhere}

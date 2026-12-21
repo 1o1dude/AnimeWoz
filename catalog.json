@@ -7380,6 +7380,676 @@
       "providers": [],
       "batch": 20261218,
       "added": true
+    },
+    {
+      "id": "ani-40456",
+      "name": "Клинок, рассекающий демонов: Бесконечный поезд",
+      "english": "Kimetsu no Yaiba Movie: Mugen Ressha-hen",
+      "year": 2020,
+      "mal": 40456,
+      "genres": [
+        "Экшен",
+        "Фэнтези",
+        "Приключения"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Тандзиро и его друзья садятся на поезд, где один за другим исчезают пассажиры. Им предстоит проснуться раньше, чем демон закончит охоту.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9002/GxkqbKvDVGD12WQszuGvSctLQ71EF2n6.jpg"
+    },
+    {
+      "id": "ani-33674",
+      "name": "Без игры — нет жизни: Начало",
+      "english": "No Game No Life: Zero",
+      "year": 2017,
+      "mal": 33674,
+      "genres": [
+        "Приключения",
+        "Фэнтези"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Задолго до появления Соры и Сиро люди едва выживают среди враждующих рас. Разведчик Рику встречает машину, которая хочет понять человеческое сердце.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/6163/geKh6MDXnT7ybuLyyseC9CBr7fS9bpo0.jpg"
+    },
+    {
+      "id": "ani-36896",
+      "name": "Моя геройская академия: Два героя",
+      "english": "Boku no Hero Academia the Movie: Futari no Hero",
+      "year": 2018,
+      "mal": 36896,
+      "genres": [
+        "Экшен",
+        "Приключения"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Деку отправляется со Всемогущим на остров изобретателей. Когда злодеи захватывают выставку, ученикам приходится действовать без наставников.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8393/s4gclu8P3VpPcbqAWtyjDlT2aGljaTpG.jpg"
+    },
+    {
+      "id": "ani-31765",
+      "name": "Мастера меча онлайн: Порядковый ранг",
+      "english": "Sword Art Online Movie: Ordinal Scale",
+      "year": 2017,
+      "mal": 31765,
+      "genres": [
+        "Экшен",
+        "Фэнтези",
+        "Приключения",
+        "Романтика"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Новая игра переносит бои на улицы реальных городов. Кирито замечает, что после поражений игроки забывают события прошлого.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/5162/v7uXRN3Iqil52OazkixuydoQnzTz68ew.jpg"
+    },
+    {
+      "id": "ani-11577",
+      "name": "Врата Штейна: Зона загрузки дежавю",
+      "english": "Gekijouban Steins;Gate: Fuka Ryouiki no Deja vu",
+      "year": 2013,
+      "mal": 11577,
+      "genres": [
+        "Драма",
+        "Фантастика"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "После долгой борьбы за нужное будущее Окабэ исчезает из памяти друзей. Курису пытается вернуть его.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/543/ehLkq1TFL4oKMy8RT6CoPoOQzHEk8pIv.jpg"
+    },
+    {
+      "id": "ani-36475",
+      "name": "Мастера меча онлайн: Альтернатива — Призрачная пуля",
+      "english": "Sword Art Online Alternative: Gun Gale Online",
+      "year": 2018,
+      "mal": 36475,
+      "genres": [
+        "Экшен",
+        "Фэнтези",
+        "Фантастика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "В виртуальной перестрелке Карэн выбирает крошечного розового аватара. Под именем Лленн она выходит на командный турнир.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/6190/fTj9KBcQMsDM01LaobloW6Dzi4VbJ78d.jpg"
+    },
+    {
+      "id": "ani-39565",
+      "name": "Моя геройская академия: Восхождение героев",
+      "english": "My Hero Academia - Heroes Rising",
+      "year": 2019,
+      "mal": 39565,
+      "genres": [
+        "Экшен"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Класс Деку отправляют на тихий остров помогать местным жителям. Появление злодея Найна превращает практику в настоящее сражение.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9206/WzOnuYDZgVURIE8QXRjTB3xzr75X9dyj.jpg"
+    },
+    {
+      "id": "ani-3784",
+      "name": "Евангелион: 2.22 Ты (не) пройдёшь",
+      "english": "Evangelion: 2.22 You Can (Not) Advance",
+      "year": 2009,
+      "mal": 3784,
+      "genres": [
+        "Экшен",
+        "Фантастика"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "В Токио-3 прибывает Аска. Пока пилоты учатся работать вместе, очередное испытание ставит Синдзи перед тяжёлым выбором.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/5009/ghMcOjACNntkTlgdJK5dg7dWfwnT0sev.jpg"
+    },
+    {
+      "id": "ani-28755",
+      "name": "Боруто: Наруто. Фильм",
+      "english": "Boruto: Naruto the Movie",
+      "year": 2015,
+      "mal": 28755,
+      "genres": [
+        "Комедия",
+        "Экшен"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Боруто хочет привлечь внимание отца и ищет короткий путь к победе на экзамене. Праздник прерывают незваные гости.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/2495/f5aUK7U6t16UXDs9g9otVnF1ycVbgtj7.jpg"
+    },
+    {
+      "id": "ani-9260",
+      "name": "Истории Ран. Часть 1: Железная кровь",
+      "english": "Kizumonogatari I: Tekketsu-hen",
+      "year": 2016,
+      "mal": 9260,
+      "genres": [
+        "Детектив",
+        "Экшен"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "На весенних каникулах Коёми встречает раненую вампиршу и отдаёт ей свою кровь. Утром он обнаруживает, что сам боится солнца.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8998/4PBNU7LW4DzGk2bZuPupZisSnZ7XPu9M.jpg"
+    },
+    {
+      "id": "ani-31758",
+      "name": "Истории Ран. Часть 3: Холодная кровь",
+      "english": "Kizumonogatari III: Reiketsu-hen",
+      "year": 2017,
+      "mal": 31758,
+      "genres": [
+        "Экшен",
+        "Детектив"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Коёми узнаёт цену возвращения к человеческой жизни и решает, что делать с Киссшот.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9000/sUDdmC9hOLEZwazN6vN9tuCUSD4iAc0A.jpg"
+    },
+    {
+      "id": "ani-31757",
+      "name": "Истории Ран. Часть 2: Горячая кровь",
+      "english": "Kizumonogatari II: Nekketsu-hen",
+      "year": 2016,
+      "mal": 31757,
+      "genres": [
+        "Экшен",
+        "Детектив"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Чтобы снова стать человеком, Коёми должен по очереди победить троих охотников на вампиров.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8999/N16huWTBIinuXABlJ3OWiP3X4wonsAxY.jpg"
+    },
+    {
+      "id": "ani-25537",
+      "name": "Судьба/Ночь схватки: Прикосновение небес I. Цветок предзнаменования",
+      "english": "Fate/stay night : Heaven&#039;s Feel I. Presage Flower",
+      "year": 2017,
+      "mal": 25537,
+      "genres": [
+        "Экшен",
+        "Фэнтези"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "В Фуюки начинается новая война за Святой Грааль. След исчезновений в городе ведёт Сиро к семье Сакуры.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/7709/NOM7cmUuyEubfDHV3F64Tp2Tc8tG4AXH.jpg"
+    },
+    {
+      "id": "ani-39741",
+      "name": "Виолетта Эвергарден: Вечность и автозапоминающая кукла",
+      "english": "Violet Evergarden Gaiden: Eien to Jidou Shuki Ningyou",
+      "year": 2019,
+      "mal": 39741,
+      "genres": [
+        "Фэнтези",
+        "Драма"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Вайолетта становится наставницей замкнутой ученицы пансиона. Одно письмо связывает две разлучённые судьбы.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8641/opMKdOhg1BmHk0hBabRlwNJEVKU5nczK.jpg"
+    },
+    {
+      "id": "ani-43692",
+      "name": "Путь домохозяина",
+      "english": "Gokushufudou",
+      "year": 2021,
+      "mal": 43692,
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Бывший якудза Тацу оставил преступный мир. Теперь с прежней серьёзностью он выбирает продукты и выбивает скидки.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9001/TLwxmtTnsk661X8YXhhKDQjZeZ8wKuxY.jpg"
+    },
+    {
+      "id": "ani-33049",
+      "name": "Судьба/Ночь схватки: Прикосновение небес II. Потерявшаяся бабочка",
+      "english": "Fate/stay night Movie: Heaven&#039;s Feel - II. Lost Butterfly",
+      "year": 2019,
+      "mal": 33049,
+      "genres": [
+        "Экшен",
+        "Фэнтези"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Сиро пытается защитить Сакуру, пока таинственная тень поглощает участников войны за Грааль.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9104/bmUBv9pDMJA3KzRc3jEbPXcgeaJfkPve.jpg"
+    },
+    {
+      "id": "ani-59192",
+      "name": "Клинок, рассекающий демонов: Бесконечный замок — Возвращение Аказы",
+      "english": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+      "year": 2025,
+      "mal": 59192,
+      "genres": [
+        "Фэнтези",
+        "Приключения"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Охотники попадают в меняющий форму замок Мудзана. Тандзиро и Гию сталкиваются с Аказой.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/10144/FKwzAUU6kIKzo5ns7yZ3bbOo5PaUWJdr.jpg"
+    },
+    {
+      "id": "ani-28805",
+      "name": "Дитя чудовища",
+      "english": "Bakemono no Ko",
+      "year": 2015,
+      "mal": 28805,
+      "genres": [
+        "Приключения"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Беспризорник Рэн следует за странным незнакомцем в мир зверей и становится учеником вспыльчивого бойца.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/4477/NSH0E6bbwsAPvjkdS8Yd6HbymK9fElO1.jpg"
+    },
+    {
+      "id": "ani-38472",
+      "name": "Квартет из другого мира",
+      "english": "Isekai Quartet",
+      "year": 2019,
+      "mal": 38472,
+      "genres": [
+        "Фэнтези",
+        "Комедия"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Герои разных фэнтезийных миров нажимают загадочную кнопку и оказываются за партами одного класса.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8320/kme6CC1gbwPTq9cJSBWODNjYVNhddnJT.jpg"
+    },
+    {
+      "id": "ani-52198",
+      "name": "Кагуя хочет, чтобы ей признались: Первый поцелуй никогда не заканчивается",
+      "english": "Kaguya-sama wa Kokurasetai: First Kiss wa Owaranai",
+      "year": 2023,
+      "mal": 52198,
+      "genres": [
+        "Комедия",
+        "Драма",
+        "Романтика"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "После школьного фестиваля Кагуя и Миюки пытаются разобраться, что теперь значит их первый поцелуй.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9459/5rVkX0ArEo1WUrxPE0yw4NHkgG9cCzIb.jpg"
+    },
+    {
+      "id": "ani-6675",
+      "name": "Красная черта",
+      "english": "Redline",
+      "year": 2009,
+      "mal": 6675,
+      "genres": [
+        "Экшен",
+        "Фантастика",
+        "Спорт"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Гонщик Джей Пи попадает на старт самой опасной гонки в галактике. Принимающая планета намерена сорвать заезд.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8640/W1rOd0JfxBRjREPS6yyGEY22AwtS0MVw.jpg"
+    },
+    {
+      "id": "ani-33050",
+      "name": "Судьба/Ночь схватки: Прикосновение небес III. Весенняя Песня",
+      "english": "Fate/stay night Movie: Heaven's Feel - III. Spring Song",
+      "year": 2020,
+      "mal": 33050,
+      "genres": [
+        "Экшен",
+        "Фэнтези"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Сиро и Рин отправляются за Сакурой, пока в пещере под городом близится развязка войны за Грааль.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9395/8d4I5Byt3Awpd1RshxYBNV3jcYR01aez.jpg"
+    },
+    {
+      "id": "ani-31658",
+      "name": "Баскетбол Куроко: Последняя игра",
+      "english": "Kuroko no Basket: Last Game",
+      "year": 2017,
+      "mal": 31658,
+      "genres": [
+        "Спорт"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Поколение чудес снова играет в одной команде. Вместе с Куроко и Кагами им предстоит матч против уличных баскетболистов из США.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/5216/XBG3FIF7WzJPpzvs08AbmiCgO8Ziriqe.jpg"
+    },
+    {
+      "id": "ani-31636",
+      "name": "Магазинчик сладостей",
+      "english": "Dagashi Kashi",
+      "year": 2016,
+      "mal": 31636,
+      "genres": [
+        "Комедия"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Коконоцу мечтает рисовать мангу, а отец хочет передать ему лавку сладостей. Хотару берётся убедить парня остаться.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/1756/L96yVNF8dXp4EDEiXs1YvT6I4S9AqAWn.jpg"
+    },
+    {
+      "id": "ani-21603",
+      "name": "Актёры города Мекаку",
+      "english": "Mekakucity Actors",
+      "year": 2014,
+      "mal": 21603,
+      "genres": [
+        "Комедия",
+        "Романтика",
+        "Фантастика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Шинтаро выбирается за новой клавиатурой и попадает в заложники. В торговом центре ему встречается компания с необычными способностями.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/1663/84YLZ2IIg7eS2smdK417DZzRAxvbWEq6.jpg"
+    },
+    {
+      "id": "ani-21405",
+      "name": "Все мы живём в общежитии Кавай",
+      "english": "Bokura wa Minna Kawaisou",
+      "year": 2014,
+      "mal": 21405,
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Старшеклассник Уса переезжает в пансион, где живёт понравившаяся ему девушка. Остальные соседи тоже требуют внимания.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/516/RJTAEn8Jbf0yb9pg1v6EJpC5XW2RI1My.jpg"
+    },
+    {
+      "id": "ani-37475",
+      "name": "Джульетта из школы-интерната",
+      "english": "Kishuku Gakkou no Juliet",
+      "year": 2018,
+      "mal": 37475,
+      "genres": [
+        "Экшен",
+        "Комедия",
+        "Романтика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Лидеры двух враждующих школьных общежитий тайно встречаются. Каждое свидание грозит выдать их друзьям.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/7436/nK5nQGbF8YW7B0uaALEm8aj12LEwVhVv.jpg"
+    },
+    {
+      "id": "ani-3786",
+      "name": "Евангелион 3.0+1.01: Как-то раз",
+      "english": "Evangelion 3.0+1.01: Thrice Upon a Time",
+      "year": 2021,
+      "mal": 3786,
+      "genres": [
+        "Экшен",
+        "Драма",
+        "Фантастика"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Пережившие катастрофу пилоты находят убежище в деревне. Синдзи предстоит вернуться к отцу и завершить их спор.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/9148/qvL0xyeqIhoWdMhfQjhejEyNn958Lwdc.jpg"
+    },
+    {
+      "id": "ani-32379",
+      "name": "Берсерк (2016)",
+      "english": "Berserk (2016)",
+      "year": 2016,
+      "mal": 32379,
+      "genres": [
+        "Драма",
+        "Приключения",
+        "Фэнтези",
+        "Экшен"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Вооружённый огромным мечом Гатс скитается по миру, где по ночам его преследуют чудовища.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/2637/5q6TcLgyh4r0DuI4UhPupeboqXaveOvZ.jpg"
+    },
+    {
+      "id": "ani-38759",
+      "name": "Непоседливая лисица Сэнко",
+      "english": "Sewayaki Kitsune no Senko-san",
+      "year": 2019,
+      "mal": 38759,
+      "genres": [
+        "Комедия",
+        "Романтика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "К уставшему от переработок Накано приходит лисица Сэнко. Она собирается вернуть ему радость домашних вечеров.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8339/yKl7oD4UjtHL8jcstzMjph0JMGK2p9BP.jpg"
+    },
+    {
+      "id": "ani-16417",
+      "name": "Магазинчик Тамако",
+      "english": "Tamako Market",
+      "year": 2013,
+      "mal": 16417,
+      "genres": [
+        "Комедия"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Дочь владельца лавки моти знакомится с говорящей птицей. Пернатый гость ищет невесту для принца.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8355/AiLpYdqdXsSZryiIdzo5TCKbPDdGGa0q.jpg"
+    },
+    {
+      "id": "ani-40908",
+      "name": "Инцидент Кэмоно",
+      "english": "Kemono Jihen",
+      "year": 2021,
+      "mal": 40908,
+      "genres": [
+        "Экшен"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 3,
+      "summary": "Детектив расследует гибель животных в деревне и встречает мальчика, которого сторонятся местные дети.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/8870/0IFQKmvKqBDqg82eNnTs9wHHnh0oh6ry.jpg"
+    },
+    {
+      "id": "ani-21843",
+      "name": "Ярость Багамута: Генезис",
+      "english": "Shingeki no Bahamut: Genesis",
+      "year": 2014,
+      "mal": 21843,
+      "genres": [
+        "Фэнтези",
+        "Экшен",
+        "Приключения"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 0,
+      "summary": "Охотник за головами Фаваро выдаёт себя за проводника и связывается с девушкой, за которой гонятся боги и демоны.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/439/GzNwDmXfDDSaZHKbkJAgADlZqlvRPcte.jpg"
+    },
+    {
+      "id": "ani-32827",
+      "name": "Би: Начало",
+      "english": "B: The Beginning",
+      "year": 2018,
+      "mal": 32827,
+      "genres": [
+        "Фантастика"
+      ],
+      "format": "Сериал",
+      "section": "popular",
+      "artTile": 1,
+      "summary": "Следователь Кит возвращается на службу ради дела загадочного убийцы. В городе тем временем ищет пропавшую подругу юноша Коку.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/6011/GEQxHfIQ24b1Whdi8l8TUuGgc4OgDKpi.jpg"
+    },
+    {
+      "id": "ani-21557",
+      "name": "Воспоминания Марни",
+      "english": "Omoide no Marnie",
+      "year": 2014,
+      "mal": 21557,
+      "genres": [
+        "Детектив",
+        "Драма"
+      ],
+      "format": "Фильм",
+      "section": "popular",
+      "artTile": 2,
+      "summary": "Летом Анна приезжает на побережье и знакомится с Марни из старого особняка. При свете дня дом кажется пустым.",
+      "providers": [],
+      "batch": 20261221,
+      "added": true,
+      "poster": "https://aniliberty.top/storage/releases/posters/4673/MsNjm5kkLE70MsKMydSsbGDtyAK02keX.jpg"
     }
   ],
   "highlights": [
@@ -10016,6 +10686,216 @@
       {
         "alias": "gin-no-saji",
         "name": "Сезон 1"
+      }
+    ],
+    "ani-40456": [
+      {
+        "alias": "kimetsu-no-yaiba-movie-mugen-ressha-hen",
+        "name": "Фильм"
+      }
+    ],
+    "ani-33674": [
+      {
+        "alias": "no-game-no-life-zero",
+        "name": "Фильм"
+      }
+    ],
+    "ani-36896": [
+      {
+        "alias": "boku-no-hero-academia-the-movie-futari-no-hero",
+        "name": "Фильм"
+      }
+    ],
+    "ani-31765": [
+      {
+        "alias": "sword-art-online-movie-ordinal-scale",
+        "name": "Фильм"
+      }
+    ],
+    "ani-11577": [
+      {
+        "alias": "gekijouban-steins-gate-fuka-ryouiki-no-deja-vu-vrata-shteyna-film",
+        "name": "Фильм"
+      }
+    ],
+    "ani-36475": [
+      {
+        "alias": "sword-art-online-alternative-gun-gale-online",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-39565": [
+      {
+        "alias": "my-hero-academia-heroes-rising",
+        "name": "Фильм"
+      }
+    ],
+    "ani-3784": [
+      {
+        "alias": "evangelion-2-22-you-can-not-advance",
+        "name": "Фильм"
+      }
+    ],
+    "ani-28755": [
+      {
+        "alias": "boruto-naruto-the-movie",
+        "name": "Фильм"
+      }
+    ],
+    "ani-9260": [
+      {
+        "alias": "kizumonogatari-i-tekketsu-hen",
+        "name": "Фильм"
+      }
+    ],
+    "ani-31758": [
+      {
+        "alias": "kizumonogatari-iii-reiketsu-hen",
+        "name": "Фильм"
+      }
+    ],
+    "ani-31757": [
+      {
+        "alias": "kizumonogatari-ii-nekketsu-hen",
+        "name": "Фильм"
+      }
+    ],
+    "ani-25537": [
+      {
+        "alias": "fate-stay-night-heaven-s-feel-i-presage-flower",
+        "name": "Фильм"
+      }
+    ],
+    "ani-39741": [
+      {
+        "alias": "violet-evergarden-gaiden-eien-to-jidou-shuki-ningyou",
+        "name": "Фильм"
+      }
+    ],
+    "ani-43692": [
+      {
+        "alias": "gokushufudou",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-33049": [
+      {
+        "alias": "fatestay-night-movie-heaven039s-feel---ii-lost-butterfly",
+        "name": "Фильм"
+      }
+    ],
+    "ani-59192": [
+      {
+        "alias": "kimetsu-no-yaiba-movie-1-mugenjou-hen-akaza-sairai",
+        "name": "Фильм"
+      }
+    ],
+    "ani-28805": [
+      {
+        "alias": "bakemono-no-ko",
+        "name": "Фильм"
+      }
+    ],
+    "ani-38472": [
+      {
+        "alias": "isekai-quartet",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-52198": [
+      {
+        "alias": "kaguya-sama-wa-kokurasetai-first-kiss-wa-owaranai",
+        "name": "Фильм"
+      }
+    ],
+    "ani-6675": [
+      {
+        "alias": "redline",
+        "name": "Фильм"
+      }
+    ],
+    "ani-33050": [
+      {
+        "alias": "fatestay-night-movie-heavens-feel-iii-spring-song",
+        "name": "Фильм"
+      }
+    ],
+    "ani-31658": [
+      {
+        "alias": "kuroko-no-basket-last-game",
+        "name": "Фильм"
+      }
+    ],
+    "ani-31636": [
+      {
+        "alias": "dagashi-kashi",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-21603": [
+      {
+        "alias": "mekakucity-actors",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-21405": [
+      {
+        "alias": "bokura-wa-minna-kawaisou-vse-my-zhivem-v-obshchezhitii-kavay",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-37475": [
+      {
+        "alias": "kishuku-gakkou-no-juliet",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-3786": [
+      {
+        "alias": "evangelion-3010-thrice-upon-a-time",
+        "name": "Фильм"
+      }
+    ],
+    "ani-32379": [
+      {
+        "alias": "berserk-2016",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-38759": [
+      {
+        "alias": "sewayaki-kitsune-no-senko-san",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-16417": [
+      {
+        "alias": "tamako-market",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-40908": [
+      {
+        "alias": "kemono-jihen",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-21843": [
+      {
+        "alias": "shingeki-no-bahamut-genesis",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-32827": [
+      {
+        "alias": "b-the-beginning",
+        "name": "Сезон 1"
+      }
+    ],
+    "ani-21557": [
+      {
+        "alias": "omoide-no-marnie",
+        "name": "Фильм"
       }
     ]
   },

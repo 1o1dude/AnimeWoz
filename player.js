@@ -79,7 +79,6 @@ function stopWatch() {
   }
   current.frame?.remove();
   current.skipButton?.remove();
-  $('expand-screen').hidden=true;
 }
 
 function isWatchPreview() {
@@ -502,7 +501,6 @@ async function mountLibriaPlayer(current, season, episode, label) {
 
   const video = document.createElement('video');
   video.controls = true;
-  if (document.fullscreenEnabled && $('watch-screen').requestFullscreen) video.controlsList?.add('nofullscreen');
   video.playsInline = true;
   video.preload = 'auto';
   video.setAttribute('aria-label',watchTitle.name + ' · ' + label);
@@ -521,30 +519,11 @@ async function mountLibriaPlayer(current, season, episode, label) {
   video.addEventListener('error',() => playbackError(current,'Видео AniLiberty недоступно. Попробуй перезапустить.'));
   $('watch-screen').append(video);
   mountEpisodeSkip(current,entry);
-  screenControls(current);
 
   const Hls = await loadHls().catch(() => null);
   if (activePlayback === current) attachStream(current,Hls);
 }
 
-function screenControls(current) {
-  const box=$('watch-screen'), b=$('expand-screen'), options={signal:current.controller.signal};
-  if (!box.requestFullscreen || !document.fullscreenEnabled) return;
-  b.hidden=false;
-  const label=()=>{
-    const full=document.fullscreenElement===box;
-    b.textContent=full?'Свернуть':'На весь экран';
-    if (full && document.activeElement===b) b.blur();
-  };
-  label();
-  document.addEventListener('fullscreenchange',label,options);
-  const toggle=async()=>{
-    try { if(document.fullscreenElement===box) await document.exitFullscreen(); else await box.requestFullscreen(); }
-    catch { watchStatus('Браузер ограничил полноэкранный режим.'); }
-  };
-  b.addEventListener('click',toggle,options);
-  current.video?.addEventListener('dblclick',e=>{ e.preventDefault();toggle(); },options);
-}
 // A frame load is not proof of playback. Bound redirects before the first
 // time updates, and never retry the same embed automatically.
 function repeatedKodikLoad(current, now) {
@@ -624,7 +603,6 @@ function mountEmbed(current, season, episode, label) {
   frame.addEventListener('error',() => embedFailure(current,season,episode,'Встроенный источник недоступен.'),{signal:current.controller.signal});
   offerWatchFallback(true);
   $('watch-screen').append(frame);
-  screenControls(current);
 }
 
 document.addEventListener('securitypolicyviolation', event => {
