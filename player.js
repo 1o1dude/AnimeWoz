@@ -922,7 +922,7 @@ function openWatchRoute(title) {
 
 function updateWatchRoute() {
   routeTouched=false;
-  const [route, seasonParam] = location.hash.split('&season=');
+  const [route, seasonParam, episodeParam] = location.hash.split(/&season=|&episode=/);
   const favorite = route === '#admin-favorites';
   const id = /^#watch=([a-z0-9-]+)$/.exec(route)?.[1];
   const title = favorite ? favoriteTitle : byId.get(id);
@@ -979,6 +979,12 @@ function updateWatchRoute() {
   else if(seasonParam===undefined && state.view==='kodik')
     watchState.season=Math.max(0,seasons.findIndex(s=>s.hasKodik||s.kodik));
   watchState.episode = target?.season===watchState.season ? target.episode : 1;
+  // A scene link explicitly selects an episode without starting playback.
+  if (/^#watch=[a-z0-9-]+&season=\d+&episode=[1-9]\d{0,3}$/.test(location.hash) && seasons[Number(seasonParam)]) {
+    watchState.episode = Number(episodeParam);
+    routeTouched = true;
+    history.replaceState(history.state,'',route+'&season='+seasonParam);
+  }
   resumeTarget=null;
   watchState.source = primaryWatchSource(seasons[watchState.season]);
   watchState.episodeNumbers = null;
