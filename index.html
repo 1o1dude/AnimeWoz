@@ -140,7 +140,7 @@
         <h1 id="hero-title">AnimeWoz<span>.</span></h1>
         <p id="hero-date" class="hero-meta"></p>
         <p id="hero-description" class="hero-description">Культовые сериалы, новинки и анонсы новых сезонов.</p>
-        <div class="actions"><a id="hero-source" class="primary" href="#catalog">Открыть каталог</a><button id="hero-details" class="quiet hero-save" type="button" hidden>Карточка аниме</button><a class="quiet" href="#facts">5 деталей из Shorts</a><a class="quiet" href="#quiz">Угадай аниме</a></div>
+        <div class="actions"><a id="hero-source" class="primary" href="#catalog">Открыть каталог</a><button id="hero-details" class="quiet hero-save" type="button" hidden>Карточка аниме</button><a class="quiet" href="#gojo">Тест Годжо</a><a class="quiet" href="#facts">5 деталей из Shorts</a><a class="quiet" href="#quiz">Угадай аниме</a></div>
       </div>
       <div class="winter-scene" aria-hidden="true"><span class="winter-tree"></span><span class="winter-tree"></span><span class="winter-snowman"></span></div>
       <div class="hero-controls" id="hero-controls" hidden>
@@ -344,6 +344,7 @@
  function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
  const channel=el('-tg');
  function invite(label){
+  d.querySelectorAll('[data-scene]').forEach(a=>a.remove());
   channel.hidden=!!label;
   channel.style.display=label?'none':'block';
   if(!label)return;
@@ -384,6 +385,14 @@
  ['Какое дыхание использует Гию Томиока?','Дыхание воды','demon-slayer','Дыхание тумана','Дыхание ветра','Гию — Столп воды. Он создал одиннадцатую форму этого дыхания.','Клинок, рассекающий демонов']
  ];
  function start(){set=mix(location.hash==='#gojo'?gojoBank:location.hash==='#facts'?detailBank:bank).slice(0,5);i=points=0;miss=null;draw()}
+ function scene(ep){
+  const a=document.createElement('a');
+  a.dataset.scene='true';a.href='#watch=jjk&season=1&episode='+ep;
+  a.className='quiet';
+  a.style.cssText='display:flex;align-items:center;gap:10px;justify-content:space-between;white-space:normal;text-align:left;min-height:44px;margin-top:8px;color:#cefa94';
+  a.textContent=(ep===5?'Ластик и ручка':'Станция в Сибуе')+' · 2 сезон, '+ep+' серия →';
+  return a
+ }
  function draw(){invite();
   answers.replaceChildren();note.textContent='';next.hidden=true;
   step.textContent='Вопрос '+(i+1)+' / 5　 ·　 Верно '+points;
@@ -393,7 +402,12 @@
    btn.onclick=()=>{
     for(const opt of answers.children){opt.disabled=true;if(opt.textContent===correct)opt.classList.add('right')}
     if(name===correct){points++;note.textContent='Верно!'}else{miss=miss||set[i];note.textContent='Ответ — «'+correct+'».'}
-    if(set[i][5])note.textContent+=' '+set[i][5];next.hidden=false;next.textContent=i===4?'Узнать результат':'Дальше';next.focus()
+    if(set[i][5])note.textContent+=' '+set[i][5];next.hidden=false;next.textContent=i===4?'Узнать результат':'Дальше';
+    if(location.hash==='#gojo'){
+   const n=gojoBank.indexOf(set[i]);
+   if(n!==4)next.after(scene(n===0||n===3?5:9));
+  }
+    next.focus()
    };answers.append(btn)
   }
   title.focus()
@@ -406,10 +420,19 @@
   const watch=document.createElement('a');watch.className='primary';watch.href='#watch='+pick[2];watch.textContent='▶ Смотреть «'+(pick[6]||pick[1])+'»';
   const again=document.createElement('button');again.className='quiet';again.textContent='Сыграть ещё';again.onclick=start;
   const share=document.createElement('button');share.className='quiet';share.textContent='Бросить вызов другу';
-  const msg='У меня '+points+' из 5 в аниме-квизе. Сколько наберёшь ты? '+location.origin+location.pathname+'?utm_source=share'+(location.hash==='#gojo'?'#gojo':location.hash==='#facts'?'#facts':'#quiz');
+  const msg='У меня '+points+' из 5 '+(location.hash==='#gojo'?'в тесте про Годжо. ':'в аниме-квизе. ')+'Сколько наберёшь ты? '+location.origin+location.pathname+'?utm_source=share'+(location.hash==='#gojo'?'#gojo':location.hash==='#facts'?'#facts':'#quiz');
   share.onclick=async()=>{try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);note.textContent='Вызов скопирован!'}}catch(e){if(e.name!=='AbortError')note.textContent=msg}};
   const duo=document.createElement('button');duo.className='quiet';duo.textContent='Собрать дуэт за 5 монет';duo.onclick=team;
-  invite(location.hash==='#gojo'?'Аниме-новости в Telegram · @AnimeWoz':location.hash==='#facts'?'Больше аниме в Telegram · @AnimeWoz':'Обсудить результат в Telegram');answers.append(watch,duo,share,again);note.textContent='';title.focus()
+  if(location.hash==='#gojo'){
+   invite('Премьеры и подборки в Telegram · @AnimeWoz');
+   const scenes=[scene(5),scene(9)];
+   scenes[0].className='primary';scenes[0].style.color='';
+   answers.prepend(...scenes);
+   answers.append(share,again);
+   step.textContent='Тест Годжо · Где найти сцены';
+   note.textContent='';title.focus();return
+  }
+  invite(location.hash==='#facts'?'Больше аниме в Telegram · @AnimeWoz':'Обсудить результат в Telegram');answers.append(watch,duo,share,again);note.textContent='';title.focus()
  };
  function dawn(){
   const stages=[
