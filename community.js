@@ -6,6 +6,12 @@ function action(text,fn,style='quiet'){
 const communityHost='https://animewoz.adeptghost4096.chatgpt.site';
 const pagesHost=location.origin==='https://1o1dude.github.io';
 // Private mode fallback stays in this page's memory only.
+const pendingViews=new Map();
+function lastView(id) {
+ if(!accountUser)return null;
+ const row=pendingViews.get(id)||shelf.find(r=>r.kind==='view'&&r.item===id);
+ return Number.isInteger(row?.season)&&row.season>=0&&Number.isInteger(row.episode)&&row.episode>0?row:null;
+}
 let tabSession='';
 async function requestApi(route,body){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
@@ -17,7 +23,7 @@ async function requestApi(route,body){
   res=await fetch((pagesHost?communityHost:'')+'/api/'+route,{
    method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined,
    credentials:tabSession||body?.sessionMode==='tab'?'omit':pagesHost?'include':'same-origin',
-   cache:'no-store',signal:ctrl.signal,redirect:'error'
+   keepalive:route==='shelf',cache:'no-store',signal:ctrl.signal,redirect:'error'
   });
   if(!res.headers.get('Content-Type')?.includes('application/json'))throw Error();
   data=await res.json();
@@ -46,11 +52,14 @@ async function authenticate(registering,credentials){
  }catch(e){tabSession='';throw e}
 }
 function applyProfile(data){
+ const previousUser=accountUser;
+ if(previousUser!==(data.name||null)){pendingViews.clear();resumeTarget=null}
  accountUser=data.name||null;shelf=data.items||[];
  $('account').textContent=accountUser?'Мой профиль':'Войти';
  favorites.clear();
  for(const id of accountUser?shelf.filter(r=>r.kind==='heart').map(r=>r.item):read(storageKey,[]))if(byId.has(id))favorites.add(id);
  $('saved-count').textContent=favorites.size;
+ if(previousUser!==accountUser)syncWatchProfile(previousUser);
  if(homeReady)renderCatalog();
  if(watchTitle)setFavorite($('save-one-punch'),watchTitle,false);
  for(const b of document.querySelectorAll('[data-favorite]'))if(byId.has(b.dataset.favorite))setFavorite(b,byId.get(b.dataset.favorite),true);
@@ -72,11 +81,19 @@ function notice(text){
  const toast=node('div',text,'aw-toast');toast.role='status';document.body.append(toast);setTimeout(()=>toast.remove(),4800);
 }
 function syncFavorite(id,on){changeShelf(id,'heart',on)}
-function recordView(id,season,episode){if(accountUser)changeShelf(id,'view',true,season,episode)}
+function recordView(id,season,episode){
+ if(!accountUser||!Number.isInteger(episode)||episode<1)return;
+ const row={item:id,season,episode,kind:'view'};
+ pendingViews.set(id,row);
+ changeShelf(id,'view',true,season,episode).finally(()=>{
+   if(pendingViews.get(id)===row)pendingViews.delete(id);
+ });
+}
 function reopen(item){
  profileDialog.close();
  const title=byId.get(item.item);
  if(!hasWatchPage(title)){openTitle(title);return}
+ item=lastView(item.item)||item;
  resumeTarget={id:item.item,season:item.season,episode:item.episode};
  const hash='#'+(title===favoriteTitle?'admin-favorites':'watch='+title.id)+'&season='+item.season;
  if(location.hash===hash)updateWatchRoute();else location.hash=hash;
@@ -120,13 +137,13 @@ function showProfile(){
  }
  if(tabSession)panel.append(node('p','Вход действует в этой вкладке до 6 часов. После обновления страницы войди снова. Список и история сохраняются в аккаунте.'));
  panel.append(action('Выйти',async()=>{try{await queue;await requestApi('logout',{});tabSession='';applyProfile({});refreshDiscussion();profileDialog.close()}catch{notice('Не удалось выйти')}}));
- for(const [key,label,empty] of [['pin','Закреплено','Закрепи тайтл из списка или истории.'],['view','История просмотра','Серия появится здесь после 30 секунд просмотра.'],['heart','Мой список','Добавляй аниме сердечком на карточке.']]){
+ for(const [key,label,empty] of [['pin','Закреплено','Закрепи тайтл из списка или истории.'],['view','История просмотра','Здесь появятся запущенные серии. Сезон и серия сохраняются при смене плеера.'],['heart','Мой список','Добавляй аниме сердечком на карточке.']]){
   const list=shelf.filter(r=>r.kind===key&&byId.has(r.item));
   panel.append(node('h3',label+' · '+list.length));
   if(!list.length)panel.append(node('p',empty));
   for(const row of list){
    const line=node('div','','aw-line'),pin=shelf.some(r=>r.item===row.item&&r.kind==='pin');
-   const name=byId.get(row.item).name+(key==='view'?' · '+(row.season+1)+' сезон · '+row.episode+' серия':'');
+   const name=byId.get(row.item).name+(key==='view'?' · '+(catalogPlayback[row.item]?.[row.season]?.name||('Сезон '+(row.season+1)))+' · Серия '+row.episode:'');
    line.append(action(name,()=>reopen(row)),action(pin?'Открепить':'Закрепить',()=>changeShelf(row.item,'pin',!pin)));
    if(key==='view')line.append(action('Убрать',()=>changeShelf(row.item,'view',false)));
    panel.append(line);

@@ -10,7 +10,7 @@ function measurePlayback(current) {
       trackVisit('play');
       elapsed += delta;
       if (elapsed >= 30 && !current.logged) {
-        current.logged=true; trackVisit('watch'); recordView(...current.item);
+        current.logged=true; trackVisit('watch');
       }
     }
   }
@@ -55,6 +55,35 @@ let watchSeasons = favoriteSeasons;
 let episodeRequest = null;
 let activePlayback = null;
 let hlsLibrary = null;
+let routeTouched=false;
+function syncWatchProfile(previousUser) {
+  if ($('admin-favorites').hidden) return;
+  if (previousUser) { updateWatchRoute(); return; }
+  // An initial /me response can arrive after the viewer has pressed Play.
+  if (activePlayback) { recordView(...activePlayback.item); return; }
+  if (!routeTouched && lastView(watchTitle.id)) updateWatchRoute();
+}
+function moveToEpisode(episode) {
+  routeTouched=true;
+  stopWatch();
+  watchState.episode=episode;
+  watchStatus('');
+  renderWatch();
+  playSelectedEpisode();
+}
+function renderNext(numbers,season) {
+  const button=$('watch-next');
+  const index=numbers?.indexOf(watchState.episode)??-1;
+  const next=index>=0&&!season.film?numbers[index+1]:null;
+  button.parentElement.hidden=button.hidden=next==null;
+  button.onclick=null;
+  if(next==null)return;
+  button.textContent='Следующая серия · '+next+' →';
+  button.onclick=()=>{
+    moveToEpisode(next);
+    if(button.hidden)$('one-punch-episodes').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  };
+}
 
 function watchStatus(text) {
   $('watch-status').textContent = text;
@@ -628,6 +657,8 @@ async function playSelectedEpisode() {
   const label = [provider,dub,season.name,season.film ? '' : 'серия ' + episode].filter(Boolean).join(' · ');
   const current = {source,track,dub,item:[watchTitle.id,watchState.season,episode],controller:new AbortController()};
   activePlayback = current;
+  routeTouched=true;
+  recordView(...current.item);
   trackVisit('attempt');
   $('watch-placeholder').hidden = true;
   $('watch-retry').hidden = false;
@@ -652,6 +683,7 @@ function renderWatch() {
   const favorite = watchTitle === favoriteTitle;
   const numbers = availableNumbers(season);
   const released = Boolean(numbers?.length);
+  renderNext(numbers,season);
   $('watch-layout').hidden = favorite && !released;
   $('watch-screen').hidden = !released;
   $('one-punch-episodes').hidden = !released;
@@ -663,7 +695,10 @@ function renderWatch() {
     : favorite ? 'Премьера ещё не состоялась.'
     : watchState.listError ? 'Не удалось получить список серий.'
     : numbers ? 'Сейчас у источника нет доступных видео.' : 'Загружаю список серий…';
-  $('watch-play-label').textContent = season.film ? 'Смотреть фильм' : 'Смотреть серию ' + watchState.episode;
+  const saved=lastView(watchTitle.id);
+  const resume=saved?.season===watchState.season&&saved.episode===watchState.episode;
+  $('watch-play-label').textContent = season.film ? 'Смотреть фильм' : (resume?'Продолжить · серия ':'Смотреть серию ') + watchState.episode;
+  $('start-one-punch').textContent=resume&&!season.film?'Продолжить · серия '+watchState.episode:'Смотреть';
   showWatchMessage(released ? sourceAvailability(season) : '');
   renderVoices(season,released);
   const quick=$('fast-sources');
@@ -706,6 +741,7 @@ function renderWatch() {
       picker.add(new Option('Серии '+series[i]+' – '+series[Math.min(i+size,series.length)-1],i,false,i===offset));
     }
     picker.onchange=()=>{
+      routeTouched=true;
       const target=series[Number(picker.value)];
       stopWatch(); watchState.episode=target; watchStatus('');renderWatch();
       container.scrollTop=0;container.querySelector('button')?.focus({preventScroll:true});
@@ -719,11 +755,7 @@ function renderWatch() {
     button.dataset.episode = String(episode);
     button.addEventListener('click',() => {
       if (watchState.episode === episode && activePlayback) return;
-      stopWatch();
-      watchState.episode = episode;
-      watchStatus('');
-      renderWatch();
-      playSelectedEpisode();
+      moveToEpisode(episode);
       container.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
     });
     options.push(button);
@@ -764,8 +796,10 @@ function renderSeasonOptions() {
       if (watchState.season === index) return;
       const wasPlaying = Boolean(activePlayback);
       stopWatch();
+      routeTouched=true;
       watchState.season = index;
-      watchState.episode = 1;
+      const saved=lastView(watchTitle.id);
+      watchState.episode = saved?.season===index?saved.episode:1;
       history.replaceState(null,'',location.hash.split('&season=')[0]+'&season='+index);
       watchState.episodeNumbers = null;
       watchState.listError = false;
@@ -845,8 +879,7 @@ async function loadWatchList(play = false) {
     watchState.listError = true;
     trackVisit('error');
   }
-  if(watchState.nativeNumbers.length && !presented && !releaseVoices.has(season.voiceFile) && season.voiceFile){
-    if(!watchState.nativeNumbers.includes(watchState.episode))watchState.episode=watchState.nativeNumbers[0];
+  if(watchState.nativeNumbers.includes(watchState.episode) && !presented && !releaseVoices.has(season.voiceFile) && season.voiceFile){
     renderWatch();
     $('voice-note').textContent='Загружаю дополнительные озвучки…';
     if(play && (!preferredVoice||preferredVoice==='AniLibria')){playSelectedEpisode();play=false}
@@ -888,6 +921,7 @@ function openWatchRoute(title) {
 }
 
 function updateWatchRoute() {
+  routeTouched=false;
   const [route, seasonParam] = location.hash.split('&season=');
   const favorite = route === '#admin-favorites';
   const id = /^#watch=([a-z0-9-]+)$/.exec(route)?.[1];
@@ -917,7 +951,7 @@ function updateWatchRoute() {
     if (info) openTitle(info);
     else if (route === '#anime-index') {
       const index = $('anime-index');
-      if (index) { index.open = true; index.scrollIntoView(); }
+      if (index) { index.scrollIntoView(); }
     }
     else if (location.hash === '#watch-catalog') showWatchCatalog();
     else if (['#voices','#kodik','#added'].includes(location.hash)) {
@@ -940,9 +974,11 @@ function updateWatchRoute() {
   watchTitle = title;
   watchSeasons = seasons;
   watchState.season = /^\d+$/.test(seasonParam) && seasons[Number(seasonParam)] ? Number(seasonParam) : 0;
-  if(seasonParam===undefined && state.view==='kodik' && resumeTarget?.id!==title.id)
+  const target=resumeTarget?.id===title.id?resumeTarget:lastView(title.id);
+  if(seasonParam===undefined && target && seasons[target.season])watchState.season=target.season;
+  else if(seasonParam===undefined && state.view==='kodik')
     watchState.season=Math.max(0,seasons.findIndex(s=>s.hasKodik||s.kodik));
-  watchState.episode = resumeTarget?.id===title.id && resumeTarget.season===watchState.season ? resumeTarget.episode : 1;
+  watchState.episode = target?.season===watchState.season ? target.episode : 1;
   resumeTarget=null;
   watchState.source = primaryWatchSource(seasons[watchState.season]);
   watchState.episodeNumbers = null;

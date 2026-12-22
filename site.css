@@ -462,7 +462,7 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
   position:absolute;
   z-index:1;
   bottom:calc(58px + env(safe-area-inset-bottom));
-  left:calc(12px + env(safe-area-inset-left));
+  right:calc(12px + env(safe-area-inset-right));
   min-height:40px;
   max-width:calc(100% - 24px);
   padding:7px 12px;
@@ -607,3 +607,11 @@ dialog::backdrop { background: #070b08d1; backdrop-filter: blur(7px); }
   .top-actions {margin-inline:auto}
   .top-inner nav {font-size:.8rem}
 }
+
+.watch-navigation {display:flex;justify-content:flex-end;margin-top:8px}
+#watch-next {min-height:44px;padding:8px 15px;color:var(--text);font-weight:600}
+#watch-next:hover,#watch-next:focus-visible {color:#12170c;background:#c9fc75}
+#anime-index {padding-block:20px}
+#anime-index h2 {font-size:1.1rem;margin:0 0 12px}
+.alphabet-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 20px;max-height:min(42vh,340px);overflow:auto;line-height:1.45;padding:4px 12px 4px 0;scrollbar-width:thin}
+.alphabet-grid a {display:block;overflow-wrap:anywhere}

@@ -46,7 +46,7 @@ ${seasons.length>1?'<h2>Сезоны и выпуски</h2><div class="links">'+
  fs.writeFileSync(path.join(dir,'index.html'),page);
  map.push(url(t));
 }
-const index='<details class="shell" id="anime-index"><summary style="cursor:pointer;padding:18px 0">Все аниме по алфавиту · '+titles.length+'</summary><div style="columns:240px;line-height:1.6">'+titles.sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(t=>'<div style="break-inside:avoid;padding:5px 0">'+link(t)+'</div>').join('')+'</div></details>';
+const index='<section class="shell" id="anime-index" aria-labelledby="index-name"><h2 id="index-name">Все аниме по алфавиту · '+titles.length+'</h2><div class="alphabet-grid" tabindex="0" role="region" aria-label="Аниме по алфавиту">'+titles.sort((a,b)=>a.name.localeCompare(b.name,'ru')).map(t=>'<div style="break-inside:avoid;padding:5px 0">'+link(t)+'</div>').join('')+'</div></section>';
 if(!html.includes('<!--anime-index-->'))throw Error('Missing index slot');
 fs.writeFileSync(home,html.replace('art/haikyu.webp',images.haikyu||'art/haikyu.webp').replace('art/bg-hero.webp',images['bg-hero']).replace('src="app.js"','src="app.js?v='+jsHash+'"').replace('href="site.css"','href="site.css?v='+cssHash+'"').replace('<!--anime-index-->',()=>index));
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+map.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
