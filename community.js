@@ -7,6 +7,24 @@ const communityHost='https://animewoz.adeptghost4096.chatgpt.site';
 const pagesHost=location.origin==='https://1o1dude.github.io';
 // Private mode fallback stays in this page's memory only.
 const pendingViews=new Map();
+function offlineViews() {
+ if(!accountUser)return [];
+ const rows=read('animewoz.retry.v1.'+accountUser,[]);
+ return Array.isArray(rows)?rows.filter(r=>r?.kind==='view'&&byId.has(r.item)&&Number.isSafeInteger(r.season)&&Number.isSafeInteger(r.episode)):[];
+}
+function cacheFailedView(item,row){
+ if(!accountUser)return false;
+ const key='animewoz.retry.v1.'+accountUser;
+ const list=offlineViews().filter(r=>r.item!==item);
+ if(row)list.unshift(row);
+ try{
+   if(list.length)localStorage.setItem(key,JSON.stringify(list));else localStorage.removeItem(key);
+   return true;
+ }catch{return false}
+}
+function includeOffline(){
+ for(const row of offlineViews().reverse())shelf=[row,...shelf.filter(r=>r.kind!=='view'||r.item!==row.item)];
+}
 function lastView(id) {
  if(!accountUser)return null;
  const row=pendingViews.get(id)||shelf.find(r=>r.kind==='view'&&r.item===id);
@@ -54,12 +72,15 @@ async function authenticate(registering,credentials){
 function applyProfile(data){
  const previousUser=accountUser;
  if(previousUser!==(data.name||null)){pendingViews.clear();resumeTarget=null}
- accountUser=data.name||null;shelf=data.items||[];
+ accountUser=data.name||null;shelf=data.items||[];includeOffline();
  $('account').textContent=accountUser?'Мой профиль':'Войти';
  favorites.clear();
  for(const id of accountUser?shelf.filter(r=>r.kind==='heart').map(r=>r.item):read(storageKey,[]))if(byId.has(id))favorites.add(id);
  $('saved-count').textContent=favorites.size;
- if(previousUser!==accountUser)syncWatchProfile(previousUser);
+ if(previousUser!==accountUser){
+   retryViews();
+   syncWatchProfile(previousUser);
+ }
  if(homeReady)renderCatalog();
  if(watchTitle)setFavorite($('save-one-punch'),watchTitle,false);
  for(const b of document.querySelectorAll('[data-favorite]'))if(byId.has(b.dataset.favorite))setFavorite(b,byId.get(b.dataset.favorite),true);
@@ -70,8 +91,14 @@ function changeShelf(item,kind,on,season=0,episode=1){
   if(!actor||actor!==accountUser)return;
   try{
    const data=await requestApi('shelf',{actor,item,kind,on,season,episode});
-   if(actor===accountUser){shelf=data.items;if(profileDialog.open)showProfile()}
+   if(actor===accountUser){if(kind==='view')cacheFailedView(item,null);shelf=data.items;includeOffline();if(profileDialog.open)showProfile()}
   }catch{
+   if(actor===accountUser&&kind==='view'&&on&&cacheFailedView(item,{item,kind,season,episode})){
+    includeOffline();
+    notice('Серия сохранена на этом устройстве. Повторим синхронизацию при подключении.');
+    if(profileDialog.open)showProfile();
+    return;
+   }
    if(actor===accountUser){applyProfile({name:actor,items:shelf});notice('Изменение не сохранено. Проверь подключение.')}
   }
  });
@@ -81,6 +108,10 @@ function notice(text){
  const toast=node('div',text,'aw-toast');toast.role='status';document.body.append(toast);setTimeout(()=>toast.remove(),4800);
 }
 function syncFavorite(id,on){changeShelf(id,'heart',on)}
+function retryViews(){
+ for(const row of offlineViews().reverse())if(!pendingViews.has(row.item))recordView(row.item,row.season,row.episode);
+}
+window.addEventListener('online',retryViews);
 function recordView(id,season,episode){
  if(!accountUser||!Number.isInteger(episode)||episode<1)return;
  const row={item:id,season,episode,kind:'view'};
