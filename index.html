@@ -278,6 +278,7 @@
 </script>
 <dialog id="dad" aria-labelledby="dad-title">
 <button type="button" class="quiet" style="float:right" aria-label="Закрыть подборку">×</button>
+<a href="#gojo" class="primary" style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 18px;margin:12px 0;white-space:normal"><strong>Тест Годжо →</strong><span style="font-size:.87rem">5 вопросов по «Магической битве»</span></a>
 <a class="quiet" href="#facts" style="display:inline-flex;margin:0 0 16px;color:#c9fc75">5 деталей из Shorts →</a><br><small>ANIMEWOZ / НА ВЕЧЕР</small>
 <h2 id="dad-title">Что показать бате?</h2>
 <div id="dad-list"></div>
@@ -346,7 +347,8 @@
   channel.hidden=!!label;
   channel.style.display=label?'none':'block';
   if(!label)return;
-  const pickDad=document.createElement('a');pickDad.href='#dad';pickDad.className='primary';pickDad.textContent='Что показать бате? Выбрать сериал';answers.append(pickDad);
+  if(location.hash!=='#gojo'){
+  const pickDad=document.createElement('a');pickDad.href='#dad';pickDad.className='primary';pickDad.textContent='Что показать бате? Выбрать сериал';answers.append(pickDad); }
   const a=channel.cloneNode(false);
   a.removeAttribute('id');a.removeAttribute('style');a.hidden=false;
   a.className='aw-news';a.textContent=label+' ↗';answers.append(a)
@@ -367,14 +369,21 @@
   score.textContent=record.day?'Рекорд на устройстве '+record.best+'/5 · Дней подряд '+(now-record.day>1?0:record.run)+(record.day===now?' · Завтра продолжим!':''):'Сыграй сегодня и начни серию дней подряд.';
  }
  showScore(false);
-  const detailBank=[
+  const gojoBank=[
+ ['Что пролетело сквозь защиту Годжо на тренировке?','Ластик','jjk','Ручка','Оба предмета','Годжо показал, как его техника сама отсеивает опасные предметы.','Магическая битва'],
+ ['Сколько длилось раскрытие территории Годжо на станции в Сибуе?','0,2 секунды','jjk','2 секунды','0,02 секунды','Годжо выбирал длительность с учётом людей на платформе.','Магическая битва'],
+ ['Какой объём информации получили люди в Сибуе?','Примерно за полгода','jjk','За один день','За шесть лет','Всё это обрушилось на них за долю секунды.','Магическая битва'],
+ ['Что Годжо ещё было трудно распознавать автоматически, когда он показывал защиту друзьям?','Яды','jjk','Скорость предмета','Форму предмета','В пятой серии второго сезона он отдельно упоминает яды.','Магическая битва'],
+ ['С чем автор сравнил зрение Годжо под повязкой?','С тепловизором','jjk','С рентгеном','С эхолотом','Вместо тепла Годжо различает проклятую энергию.','Магическая битва']
+ ];
+ const detailBank=[
  ['С чем автор манги сравнил зрение Годжо под повязкой?','С тепловизором','jjk','С рентгеном','С эхолотом','Он различает потоки проклятой энергии даже с закрытыми глазами.','Магическая битва'],
  ['Кому принадлежала красная половина хаори Гию?','Его сестре','demon-slayer','Его учителю','Сабито','Красная ткань осталась от Цутако, а узорчатая — от Сабито.','Клинок, рассекающий демонов'],
  ['Какой напиток Канеки может заказать после операции?','Чёрный кофе','ani-22319','Какао','Молочный чай','Кофе — редкое исключение из человеческого меню, которое подходит гулям.','Токийский гуль'],
  ['Как называется кафе, где работает Канеки?','Антейку','ani-22319','Антикуариат','Каной','В Антейку Канеки учится варить кофе и жить среди гулей.','Токийский гуль'],
  ['Какое дыхание использует Гию Томиока?','Дыхание воды','demon-slayer','Дыхание тумана','Дыхание ветра','Гию — Столп воды. Он создал одиннадцатую форму этого дыхания.','Клинок, рассекающий демонов']
  ];
- function start(){set=mix(location.hash==='#facts'?detailBank:bank).slice(0,5);i=points=0;miss=null;draw()}
+ function start(){set=mix(location.hash==='#gojo'?gojoBank:location.hash==='#facts'?detailBank:bank).slice(0,5);i=points=0;miss=null;draw()}
  function draw(){invite();
   answers.replaceChildren();note.textContent='';next.hidden=true;
   step.textContent='Вопрос '+(i+1)+' / 5　 ·　 Верно '+points;
@@ -397,10 +406,10 @@
   const watch=document.createElement('a');watch.className='primary';watch.href='#watch='+pick[2];watch.textContent='▶ Смотреть «'+(pick[6]||pick[1])+'»';
   const again=document.createElement('button');again.className='quiet';again.textContent='Сыграть ещё';again.onclick=start;
   const share=document.createElement('button');share.className='quiet';share.textContent='Бросить вызов другу';
-  const msg='У меня '+points+' из 5 в аниме-квизе. Сколько наберёшь ты? '+location.origin+location.pathname+'?utm_source=share'+(location.hash==='#facts'?'#facts':'#quiz');
+  const msg='У меня '+points+' из 5 в аниме-квизе. Сколько наберёшь ты? '+location.origin+location.pathname+'?utm_source=share'+(location.hash==='#gojo'?'#gojo':location.hash==='#facts'?'#facts':'#quiz');
   share.onclick=async()=>{try{if(navigator.share)await navigator.share({text:msg});else{await navigator.clipboard.writeText(msg);note.textContent='Вызов скопирован!'}}catch(e){if(e.name!=='AbortError')note.textContent=msg}};
   const duo=document.createElement('button');duo.className='quiet';duo.textContent='Собрать дуэт за 5 монет';duo.onclick=team;
-  invite(location.hash==='#facts'?'Больше аниме в Telegram · @AnimeWoz':'Обсудить результат в Telegram');answers.append(watch,duo,share,again);note.textContent='';title.focus()
+  invite(location.hash==='#gojo'?'Аниме-новости в Telegram · @AnimeWoz':location.hash==='#facts'?'Больше аниме в Telegram · @AnimeWoz':'Обсудить результат в Telegram');answers.append(watch,duo,share,again);note.textContent='';title.focus()
  };
  function dawn(){
   const stages=[
@@ -456,8 +465,8 @@
   render()
  }
  el('-close').onclick=()=>d.close();
- d.onclose=()=>{if(['#quiz','#duo','#dawn','#facts'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
- function route(){if(['#quiz','#duo','#dawn','#facts'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#dawn'?dawn():location.hash==='#duo'?team():start()}else if(d.open)d.close()}
+ d.onclose=()=>{if(['#quiz','#duo','#dawn','#facts','#gojo'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+ function route(){if(['#quiz','#duo','#dawn','#facts','#gojo'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#dawn'?dawn():location.hash==='#duo'?team():start()}else if(d.open)d.close()}
  window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route)
 })();
 </script>
