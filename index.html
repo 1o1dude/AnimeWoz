@@ -140,7 +140,7 @@
         <h1 id="hero-title">AnimeWoz<span>.</span></h1>
         <p id="hero-date" class="hero-meta"></p>
         <p id="hero-description" class="hero-description">Культовые сериалы, новинки и анонсы новых сезонов.</p>
-        <div class="actions"><a id="hero-source" class="primary" href="#catalog">Открыть каталог</a><button id="hero-details" class="quiet hero-save" type="button" hidden>Карточка аниме</button><a class="quiet" href="#gojo">Тест Годжо</a><a class="quiet" href="#facts">5 деталей из Shorts</a><a class="quiet" href="#quiz">Угадай аниме</a></div>
+        <div class="actions"><a id="hero-source" class="primary" href="#catalog">Открыть каталог</a><button id="hero-details" class="quiet hero-save" type="button" hidden>Карточка аниме</button><a class="quiet" href="#gojo">Тест Годжо</a><a class="quiet" href="#facts">5 деталей из Shorts</a><a class="quiet" href="#sea">За стену · 12 финалов</a><a class="quiet" href="#quiz">Угадай аниме</a></div>
       </div>
       <div class="winter-scene" aria-hidden="true"><span class="winter-tree"></span><span class="winter-tree"></span><span class="winter-snowman"></span></div>
       <div class="hero-controls" id="hero-controls" hidden>
@@ -348,7 +348,7 @@
   channel.hidden=!!label;
   channel.style.display=label?'none':'block';
   if(!label)return;
-  if(location.hash!=='#gojo'){
+  if(!['#gojo','#sea'].includes(location.hash)){
   const pickDad=document.createElement('a');pickDad.href='#dad';pickDad.className='primary';pickDad.textContent='Что показать бате? Выбрать сериал';answers.append(pickDad); }
   const a=channel.cloneNode(false);
   a.removeAttribute('id');a.removeAttribute('style');a.hidden=false;
@@ -459,6 +459,48 @@
   }
   go(0)
  }
+ function sea(){
+  const crew=['Картограф','Механик','Разведчица'];
+  let mate,road;
+  function screen(n,heading,choices){
+   answers.replaceChildren();next.hidden=true;note.textContent='';score.hidden=true;
+   invite();step.textContent='За стену   /   '+n+' из 3  ·  Фан-история';
+   title.textContent=heading;
+   choices.forEach(([label,fn])=>{const b=document.createElement('button');b.className='quiet';b.textContent=label;b.onclick=fn;answers.append(b)});
+   title.focus();d.scrollTop=0
+  }
+  function path(m){
+   mate=m;
+   screen(2,crew[m]+' с тобой. До заката три часа. Каким путём пойдёте?',[
+    ['Через перевал · в тумане',()=>last(0)],['По старой железной дороге · в обход',()=>last(1)]])
+  }
+  function last(r){
+   road=r;
+   screen(3,r?'Рельсы уходят под воду. У берега дырявая лодка. Вдали мигает огонь.':'Тропа обрывается. Снизу слышен гудок, а выше виднеется башня.',[
+    [r?'Залатать лодку и плыть на огонь':'Спуститься на звук',()=>end(0)],
+    [r?'Подать сигнал фонарём':'Забраться на башню',()=>end(1)]])
+  }
+  function end(p){
+   const endings=[
+    [['Путь по руслу','Картограф сверяет изгиб реки с картой. Вы выходите к рыбацкой пристани до темноты.'],['Последний паром','С башни видно, как паром отходит от причала. Картограф отмечает дорогу на завтра.']],
+    [['Подъёмник','Механик запускает старую лебёдку. Внизу вас ждёт поезд до побережья.'],['Голос в тумане','В башне оживает рация. Смотритель маяка обещает встретить вас утром.']],
+    [['Ложный след','Разведчица замечает, что звук отражается от скал. До темноты вы успеваете вернуться в лагерь.'],['Первый рассвет','Разведчица находит люк на крышу. Туман тает, и впервые до горизонта одна вода.']],
+    [['Обратное течение','Карта промокла, но картограф успевает заметить отмель. Ночевать придётся на песчаной косе.'],['Остров','Картограф узнаёт условный сигнал. За вами приходит лодка с острова, которого нет на карте.']],
+    [['Солёные брызги','Механик вырезает заплату из сапога. Вы встречаете закат за волнорезом.'],['Свет в ответ','Огонь повторяет ваш сигнал. Это отражение в стекле затопленного вагона. Придётся искать другой путь.']],
+    [['Тайный причал','Разведчица замечает канат под водой. Вы подтягиваете лодку к скрытой бухте.'],['Маяк','Разведчица передаёт сигнал бедствия. Катер подбирает вас прямо у рельсов.']]
+   ];
+   const [name,story]=endings[mate+road*3][p];
+   screen(3,name,[]);
+   step.textContent=crew[mate]+'  ·  Финал '+(1+2*(mate+road*3)+p)+' из 12';
+   const copy=document.createElement('p');copy.textContent=story;copy.style.cssText='line-height:1.45;margin:0 0 6px';answers.append(copy);
+   const watch=document.createElement('a');watch.href='#watch=aot';watch.className='primary';watch.textContent='Смотреть «Атаку титанов»';answers.append(watch);
+   invite('Премьеры и подборки в Telegram');
+   const share=document.createElement('button');share.className='quiet';share.textContent='Вызвать друга';
+   share.onclick=async()=>{const text='Мой финал — «'+name+'». Кого возьмёшь за стену? '+location.origin+location.pathname+'?utm_source=share#sea';try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);note.textContent='Ссылка скопирована'}}catch(e){if(e.name!=='AbortError')note.textContent=text}};
+   const retry=document.createElement('button');retry.className='quiet';retry.textContent='Выбрать другой путь';retry.onclick=sea;answers.append(share,retry);
+  }
+  screen(1,'За горами море. Кого возьмёшь за стену?',crew.map((v,i)=>[v,()=>path(i)]))
+ }
  function team(){
   const roster=['Гию','Канеки','Рэнгоку','Годзё'];
   let chosen=[];
@@ -488,8 +530,8 @@
   render()
  }
  el('-close').onclick=()=>d.close();
- d.onclose=()=>{if(['#quiz','#duo','#dawn','#facts','#gojo'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
- function route(){if(['#quiz','#duo','#dawn','#facts','#gojo'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#dawn'?dawn():location.hash==='#duo'?team():start()}else if(d.open)d.close()}
+ d.onclose=()=>{if(['#quiz','#duo','#dawn','#facts','#gojo','#sea'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+ function route(){score.hidden=location.hash==='#sea';if(['#quiz','#duo','#dawn','#facts','#gojo','#sea'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#sea'?sea():location.hash==='#dawn'?dawn():location.hash==='#duo'?team():start()}else if(d.open)d.close()}
  window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route)
 })();
 </script>
