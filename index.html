@@ -35,6 +35,17 @@
   </script>
   <link rel="stylesheet" href="site.css">
 <style>
+#wq[data-shorts] {padding:20px}
+#wq[data-shorts] #wq-step{margin:12px 0 4px;font-size:14px}
+#wq[data-shorts] h2{margin:8px 0 16px;font-size:clamp(22px,6vw,29px)}
+#wq-answers .aw-pick{display:grid;grid-template-columns:48px minmax(0,1fr) 18px;gap:12px;align-items:center;text-decoration:none;background:#1a2936;border:1px solid #364553;border-radius:14px;padding:8px;color:#fff}
+#wq-answers .aw-pick:hover,#wq-answers .aw-pick:focus-visible{border-color:#c9fc75;background:#203541}
+.aw-pick strong,.aw-pick small{display:block;line-height:1.28}
+.aw-pick strong{font-size:16px}.aw-pick small{color:#b9c9d4;font-size:13px;margin-top:3px}
+.aw-pick .aw-tile{position:relative;display:grid;place-items:center;height:63px;background:#0d1924;border-radius:8px;overflow:hidden;color:#cdff80;font-weight:bold}
+.aw-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wq[data-shorts] #wq-answers{gap:7px}
+#wq[data-shorts] #wq-note:empty,#wq[data-shorts] #wq-next+div{display:none}
 #wq{box-sizing:border-box;width:min(92vw,490px);max-height:90dvh;padding:clamp(18px,4vw,32px);border:1px solid #49554c;border-radius:22px;background:#101823;color:#fff;overflow:auto}
 #wq::backdrop{background:#02060ad9}
 #wq b,#wq-note{color:#c9fc75}#wq-close{float:right;font-size:23px}
@@ -348,7 +359,7 @@
   channel.hidden=!!label;
   channel.style.display=label?'none':'block';
   if(!label)return;
-  if(!['#gojo','#sea'].includes(location.hash)){
+  if(!['#gojo','#sea','#shorts'].includes(location.hash)){
   const pickDad=document.createElement('a');pickDad.href='#dad';pickDad.className='primary';pickDad.textContent='Что показать бате? Выбрать сериал';answers.append(pickDad); }
   const a=channel.cloneNode(false);
   a.removeAttribute('id');a.removeAttribute('style');a.hidden=false;
@@ -459,6 +470,31 @@
   }
   go(0)
  }
+ function shortsBoard(){
+  step.textContent='Подборка из Shorts';
+  title.textContent='Чью жизнь выберешь?';
+  note.textContent='';next.hidden=true;answers.replaceChildren();
+  invite('Подборки на вечер в Telegram');
+  const tg=answers.lastElementChild;
+  for(const [idx,[id,name,sub]] of [
+   ['ani-22319','Токийский гуль','Канеки · Голод после свидания'],
+   ['jjk','Магическая битва','Итадори · Двое в одном теле'],
+   ['demon-slayer','Клинок, рассекающий демонов','Тандзиро · Спасти сестру']
+  ].entries()){
+   const a=document.createElement('a');a.href='#watch='+id;a.className='aw-pick';
+   const tile=document.createElement('span');tile.className='aw-tile';tile.textContent='0'+(idx+1);
+   const img=document.createElement('img');img.alt='';img.hidden=true;tile.append(img);
+   const text=document.createElement('span'),head=document.createElement('strong'),small=document.createElement('small');
+   head.textContent=name;small.textContent=sub;text.append(head,small);
+   a.append(tile,text,'▶');answers.insertBefore(a,tg);
+   const item=typeof byId==='undefined'?null:byId.get(id);
+   if(item&&typeof cover==='function')cover(img,item,true)
+  }
+  for(const [href,label] of [['#gojo','Тест Годжо · 5 вопросов'],['#sea','За стену · 12 финалов'],['#facts','5 деталей из Shorts']]){
+   const a=document.createElement('a');a.className='quiet';a.href=href;a.textContent=label+' →';answers.append(a)
+  }
+  title.focus();d.scrollTop=0
+ }
  function sea(){
   const crew=['Картограф','Механик','Разведчица'];
   let mate,road;
@@ -530,8 +566,8 @@
   render()
  }
  el('-close').onclick=()=>d.close();
- d.onclose=()=>{if(['#quiz','#duo','#dawn','#facts','#gojo','#sea'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
- function route(){score.hidden=location.hash==='#sea';if(['#quiz','#duo','#dawn','#facts','#gojo','#sea'].includes(location.hash)){if(!d.open)d.showModal();location.hash==='#sea'?sea():location.hash==='#dawn'?dawn():location.hash==='#duo'?team():start()}else if(d.open)d.close()}
+ d.onclose=()=>{if(['#quiz','#duo','#dawn','#facts','#gojo','#sea','#shorts'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)};
+ function route(){const board=location.hash==='#shorts';d.toggleAttribute('data-shorts',board);d.querySelector('b').textContent=board?'▶ AnimeWoz　 /　 СМОТРЕТЬ':'▶ AnimeWoz　 /　 КВИЗ';score.hidden=board||location.hash==='#sea';if(['#quiz','#duo','#dawn','#facts','#gojo','#sea','#shorts'].includes(location.hash)){if(!d.open)d.showModal();board?shortsBoard():location.hash==='#sea'?sea():location.hash==='#dawn'?dawn():location.hash==='#duo'?team():start()}else if(d.open)d.close()}
  window.addEventListener('hashchange',route);window.addEventListener('DOMContentLoaded',route)
 })();
 </script>
