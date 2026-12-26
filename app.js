@@ -49,7 +49,7 @@ function applyTheme(winter) {
 }
 const themeDate = new Date();
 const isHolidaySeason = themeDate.getMonth() === 11 || (themeDate.getMonth() === 0 && themeDate.getDate() <= 14);
-applyTheme(read(themeKey,isHolidaySeason ? 'winter' : 'classic') === 'winter');
+applyTheme(read(themeKey,'classic') === 'winter');
 $('theme-toggle').addEventListener('click',() => {
   const winter = document.documentElement.dataset.theme !== 'winter';
   remember(themeKey,winter ? 'winter' : 'classic');
@@ -235,12 +235,12 @@ function matchesView(title) {
   if (state.view === 'recent') return ['recent','airing'].includes(status(title));
   return status(title) === state.view;
 }
-const searchIndex = new Map(titles.map(t=>[t.id,normalize([t.name,t.english,t.aliases].join(' '))]));
+const searchIndex = new Map(titles.map(t=>[t.id,normalize([t.name,t.english,t.aliases,t.id].join(' '))]));
 function renderCatalog(append = false) {
   const terms = normalize($('search').value).split(' ').filter(Boolean);
   const filtered = titles.filter((title) => {
     const search = searchIndex.get(title.id);
-    return (!state.savedOnly || favorites.has(title.id)) && matchesView(title) &&
+    return (!state.format||title.format===state.format)&&(!state.year||String(title.year)===state.year)&&(!state.savedOnly || favorites.has(title.id)) && matchesView(title) &&
       (state.genre === 'Все' || title.genres.includes(state.genre)) && terms.every((term) => search.includes(term));
   });
   const sort = $('sort').value;
@@ -465,7 +465,7 @@ function restartCarousel() {
 }
 function updateCatalog() { state.visible = pageSize; renderCatalog(); }
 
-function showWatchCatalog() {
+function showWatchCatalog() {state.format=state.year='';
   state.savedOnly = false;
   state.view = 'watch';
   state.genre = 'Все';

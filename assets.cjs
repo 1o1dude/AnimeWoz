@@ -21,6 +21,10 @@ module.exports = function buildAssets(out) {
     images[id] = name+'?v='+version(data);
   }
   for(const name of ['hls-1.6.13.js','hls-LICENSE.txt']) fs.copyFileSync(file(name),path.join(out,name));
+  for(const name of ['aot','jjk','ghoul','demon-slayer']){
+    const fileName='feature-'+name+'.webp';
+    write('art/'+fileName,fs.readFileSync(file(fileName)));
+  }
   const catalog = JSON.parse(read('catalog.json'));
   catalog.voiceTracks = JSON.parse(read('voices.json'));
   // Only serve the voice index for the selected release.
@@ -43,10 +47,10 @@ module.exports = function buildAssets(out) {
     }
   }
   for (const t of catalog.titles) if (images[t.id]) t.localCover = images[t.id];
-  const js = ["'use strict';", ...Object.entries(catalog).map(([key,data])=>'const '+key+'='+JSON.stringify(data)+';'),read('app.js'),read('community.js'),read('player.js')].join('\n');
+  const js = ["'use strict';", ...Object.entries(catalog).map(([key,data])=>'const '+key+'='+JSON.stringify(data)+';'),read('app.js'),read('community.js'),read('player.js'),read('v3.js')].join('\n');
   new vm.Script(js);
   write('app.js',js);
-  const css = read('site.css').replace(/art\/(bg-[a-z-]+)\.webp/g,(_,id)=>images[id] || (()=>{throw Error(id)})());
+  const css = (read('site.css')+'\n'+read('v3.css')).replace(/art\/(bg-[a-z-]+)\.webp/g,(_,id)=>images[id] || (()=>{throw Error(id)})());
   write('site.css',css);
   return {images, jsHash:version(js), cssHash:version(css)};
 };
